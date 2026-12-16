@@ -2,29 +2,32 @@
 <html lang="de">
 <head>
 <meta charset="utf-8" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>Datenschutzerklärung — OG Nails Simbach am Inn</title>
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="robots" content="noindex, follow" />
 <meta name="description" content="Datenschutzerklärung von OG Nails — Nageldesign in Simbach am Inn." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/fonts/cormorant-garamond.woff2) format('woff2')}
+  @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400 600;font-display:swap;src:url(assets/fonts/cormorant-garamond-italic.woff2) format('woff2')}
+  @font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(assets/fonts/manrope.woff2) format('woff2')}
   :root{
-    --cream:#faf7f4;
+    --cream:#faf6f1;
     --cream-2:#f3ede6;
     --rose:#c9a88c;
-    --rose-deep:#b48d6e;
-    --mocha:#3d3027;
-    --mocha-soft:#7a6e63;
-    --gold:#d4af37;
+    --rose-deep:#8d6446;
+    --mocha:#2a201a;
+    --mocha-soft:#6c5f55;
+    --gold:#c9a25e;
     --line:#3d302714;
     --line-strong:#3d302726;
     --header-h:78px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 20px)}
-  body{margin:0;background:var(--cream);color:var(--mocha);font-family:'Nunito',system-ui,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--cream);color:var(--mocha);font-family:'Manrope',system-ui,sans-serif;font-size:16px;line-height:1.7;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
   a.link{color:var(--rose-deep);border-bottom:1px solid var(--rose);padding-bottom:1px;transition:color .2s, border-color .2s}
   a.link:hover{color:var(--mocha);border-bottom-color:var(--mocha)}
@@ -35,11 +38,8 @@
   header.site{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:50;backdrop-filter:saturate(1.2) blur(14px);-webkit-backdrop-filter:saturate(1.2) blur(14px);background:rgba(250,247,244,.86);border-bottom:1px solid var(--line)}
   header.site .bar{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
   .brand{display:flex;align-items:center;gap:14px;color:var(--mocha)}
-  .brand .mark{width:42px;height:42px;flex:none}
-  .brand .word{display:flex;flex-direction:column;line-height:1}
-  .brand .word .name{font-family:'Playfair Display';font-weight:500;font-size:22px}
-  .brand .word .name em{font-style:italic;color:var(--rose-deep);font-weight:400}
-  .brand .word .loc{font-size:9.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--mocha-soft);margin-top:3px;font-weight:600}
+  .brand .wm{height:48px;width:auto;flex:none;overflow:visible;--mark-spark:#c9a25e}
+  .brand .loc{padding-left:14px;border-left:1px solid currentColor;line-height:1.6;font-size:9.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--mocha-soft);font-weight:600}
   .back{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--mocha);font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid var(--line-strong);transition:background .2s, border-color .2s}
   .back:hover{background:#3d30270a;border-color:var(--mocha)}
   .back svg{transition:transform .2s}
@@ -48,25 +48,25 @@
   /* ===== HERO ===== */
   .legal-hero{padding:calc(var(--header-h) + 90px) 0 60px;text-align:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
   .legal-hero .glow{position:absolute;width:560px;height:560px;border-radius:50%;filter:blur(80px);opacity:.45;background:radial-gradient(circle,#e6d5c4 0%,transparent 70%);top:-260px;left:50%;transform:translateX(-50%);pointer-events:none}
-  .eyebrow{font-family:'Nunito';font-size:11px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--rose-deep);display:inline-flex;align-items:center;gap:10px;position:relative;z-index:1}
+  .eyebrow{font-family:'Manrope';font-size:11px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--rose-deep);display:inline-flex;align-items:center;gap:10px;position:relative;z-index:1}
   .eyebrow::before,.eyebrow::after{content:"";width:22px;height:1px;background:var(--rose)}
-  h1{font-family:'Playfair Display',serif;font-weight:500;letter-spacing:-.012em;font-size:clamp(40px,5.4vw,68px);line-height:1.02;margin:18px 0 14px;position:relative;z-index:1}
+  h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.012em;font-size:clamp(44px,6.2vw,80px);line-height:1.02;margin:18px 0 14px;position:relative;z-index:1}
   h1 em{font-style:italic;color:var(--rose-deep)}
   .legal-hero .meta{font-size:13px;color:var(--mocha-soft);letter-spacing:.04em;position:relative;z-index:1}
 
   /* ===== TOC ===== */
   .toc{background:var(--cream-2);border:1px solid var(--line);border-radius:8px;padding:28px 32px;margin:48px 0 24px}
-  .toc h4{font-family:'Nunito';font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--mocha-soft);margin:0 0 16px;font-weight:600}
+  .toc h4{font-family:'Manrope';font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--mocha-soft);margin:0 0 16px;font-weight:600}
   .toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;counter-reset:toc}
   .toc ol li{counter-increment:toc;font-size:14px}
   .toc ol li a{display:flex;align-items:baseline;gap:12px;padding:6px 0;color:var(--mocha);transition:color .2s}
-  .toc ol li a::before{content:counter(toc,decimal-leading-zero);font-family:'Playfair Display';font-style:italic;color:var(--rose-deep);font-size:13px;min-width:22px}
+  .toc ol li a::before{content:counter(toc,decimal-leading-zero);font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:var(--rose-deep);font-size:13px;min-width:22px}
   .toc ol li a:hover{color:var(--rose-deep)}
 
   /* ===== CONTENT ===== */
   main{padding:40px 0 60px}
-  main h2{font-family:'Playfair Display',serif;font-weight:500;font-size:26px;letter-spacing:-.005em;margin:48px 0 14px;padding-bottom:14px;border-bottom:1px dashed var(--line-strong);display:flex;align-items:baseline;gap:14px;scroll-margin-top:calc(var(--header-h) + 20px)}
-  main h2 .n{font-family:'Playfair Display';font-style:italic;color:var(--rose-deep);font-size:15px;font-weight:400}
+  main h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:31px;letter-spacing:-.005em;margin:48px 0 14px;padding-bottom:14px;border-bottom:1px dashed var(--line-strong);display:flex;align-items:baseline;gap:14px;scroll-margin-top:calc(var(--header-h) + 20px)}
+  main h2 .n{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:var(--rose-deep);font-size:18px;font-weight:400}
   main h2:first-of-type{margin-top:0}
   main p{margin:0 0 16px;color:var(--mocha);max-width:68ch}
   main strong{font-weight:600;color:var(--mocha)}
@@ -79,12 +79,11 @@
   .basis{font-size:13px;color:var(--mocha-soft);font-style:italic;margin:8px 0 16px;padding-left:14px;border-left:1px solid var(--rose)}
 
   /* ===== FOOTER ===== */
-  footer.site{background:var(--mocha);color:var(--cream);padding:64px 0 28px;margin-top:80px}
+  footer.site{background:#1b1410;color:var(--cream);padding:64px 0 28px;margin-top:80px}
   footer.site .top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid #cdbfb226}
   footer.site .brand{color:var(--cream)}
-  footer.site .brand .word .name em{color:var(--rose)}
-  footer.site .brand .word .loc{color:#cdbfb2}
-  footer.site h5{font-family:'Playfair Display';font-weight:500;font-size:16px;margin:0 0 18px;color:var(--cream)}
+  footer.site .brand .loc{color:#cdbfb2}
+  footer.site h5{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:20px;margin:0 0 18px;color:var(--cream)}
   footer.site ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
   footer.site ul a{font-size:14px;color:#cdbfb2;transition:color .2s}
   footer.site ul a:hover{color:var(--rose)}
@@ -96,7 +95,7 @@
 
   @media (max-width:768px){
     .wrap, .wrap-wide{padding:0 22px}
-    main h2{font-size:22px}
+    main h2{font-size:26px}
     .toc ol, main ul.rights{grid-template-columns:1fr}
     footer.site .top{grid-template-columns:1fr 1fr;gap:32px}
     .back .lbl{display:none}
@@ -107,25 +106,16 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="og-mark" viewBox="0 0 200 200">
-      <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="0.6" opacity=".3"/>
-      <ellipse cx="78" cy="100" rx="48" ry="58" fill="none" stroke="currentColor" stroke-width="3.2"/>
-      <ellipse cx="78" cy="100" rx="42" ry="52" fill="none" stroke="currentColor" stroke-width="0.6" opacity=".4"/>
-      <path d="M 175 70 A 48 58 0 1 0 175 130 L 175 100 L 140 100" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/>
-      <line x1="140" y1="96" x2="140" y2="104" stroke="currentColor" stroke-width="3.2"/>
-      <path d="M 122 100 l 4 -4 l 4 4 l -4 4 z" fill="currentColor" opacity=".75"/>
-    </symbol>
+    <symbol id="og-wordmark" viewBox="-8.7 -98.6 208.4 138.7"><path d="M43.9 1.4Q35.3 1.4 28.3 -1.6Q21.2 -4.7 16.3 -10.1Q11.3 -15.5 8.6 -22.5Q5.9 -29.5 5.9 -37.4Q5.9 -47.2 9.7 -54.5Q13.4 -61.8 19.7 -66.7Q25.9 -71.5 33.4 -73.9Q40.8 -76.3 48.1 -76.3Q57 -76.3 64 -73.1Q71 -70 76 -64.6Q80.9 -59.2 83.5 -52.3Q86 -45.5 86 -38.3Q86 -29.9 82.7 -22.7Q79.3 -15.5 73.5 -10.1Q67.7 -4.7 60.1 -1.6Q52.4 1.4 43.9 1.4ZM48.1 -1.2Q55.7 -1.2 61.9 -5.1Q68 -9 71.6 -16.5Q75.2 -24.1 75.2 -34.9Q75.2 -46.1 71.3 -54.8Q67.3 -63.4 60.2 -68.4Q53 -73.4 43.2 -73.4Q30.6 -73.4 23.7 -64.9Q16.7 -56.5 16.7 -41.7Q16.7 -33.1 19 -25.7Q21.3 -18.4 25.5 -12.8Q29.7 -7.3 35.4 -4.3Q41.1 -1.2 48.1 -1.2ZM139.4 1.4Q129 1.4 120.9 -1.6Q112.8 -4.7 107.3 -10.1Q101.7 -15.5 98.7 -22.6Q95.8 -29.6 95.8 -37.6Q95.8 -46.6 99.2 -53.6Q102.6 -60.7 108.9 -65.8Q115.1 -70.9 123.4 -73.6Q131.7 -76.3 141.4 -76.3Q147.6 -76.3 153.2 -75.2Q158.8 -74.2 162.5 -72.1Q163.6 -71.6 163.7 -71.3Q163.8 -70.9 164 -69.4L165.5 -54.5Q165.5 -54.1 164.9 -54Q164.3 -53.9 164.1 -54.4Q162.9 -58.1 160.8 -61.6Q158.8 -65.2 155.7 -68Q152.6 -70.8 148.3 -72.5Q144 -74.2 138.4 -74.2Q129.5 -74.2 122.3 -70Q115.1 -65.9 110.9 -58.1Q106.7 -50.4 106.7 -39.6Q106.7 -31.9 109.1 -24.8Q111.4 -17.8 116 -12.2Q120.5 -6.7 127.2 -3.5Q133.8 -0.4 142.5 -0.4Q147.9 -0.4 151.1 -1.7Q154.2 -3.1 155.7 -6.3Q157.1 -9.5 157.1 -15Q157.1 -20.8 156.4 -23.5Q155.7 -26.2 152.9 -27Q150.2 -27.8 143.9 -27.8Q143.2 -27.8 143.2 -28.8Q143.2 -29.8 143.8 -29.8Q151.7 -29.3 158.1 -29.2Q164.6 -29.2 171.5 -29.5Q172.1 -29.5 172.1 -28.7Q172.1 -28.2 171.9 -28Q171.8 -27.8 171.5 -27.8Q169 -28 167.8 -27.1Q166.6 -26.2 166.3 -23.2Q166 -20.2 166 -13.8Q166 -9.8 166.2 -7.9Q166.5 -6 166.7 -5.1Q166.8 -4.2 166.8 -3.2Q166.8 -2.5 166.6 -2.3Q166.4 -2 165.5 -1.8Q159.3 -0.5 152.4 0.5Q145.5 1.4 139.4 1.4Z" fill="currentColor"/><path d="M40.3 37.8V22H42.9L50.3 33.2V22H53V37.8H50.3L42.9 26.7V37.8ZM64.2 37.8 69.2 22H73.1L78.1 37.8H75.3L74.2 34.4H68L66.9 37.8ZM73.5 31.9 71.1 24.6 68.8 31.9ZM89.5 37.8V22H92.1V37.8ZM104.9 37.8V22H107.6V35.4H114.6V37.8ZM131.5 38.2Q129.8 38.2 128.4 37.6Q127 37 126.1 35.8Q125.2 34.7 125 33.2L127.7 32.7Q128.1 34.1 129.2 34.9Q130.3 35.7 131.7 35.7Q132.5 35.7 133.3 35.4Q134 35.2 134.5 34.6Q135 34.1 135 33.4Q135 33.1 134.9 32.8Q134.8 32.5 134.5 32.3Q134.3 32.1 134 31.9Q133.7 31.7 133.2 31.6L129.1 30.4Q128.6 30.2 128 30Q127.4 29.7 126.8 29.2Q126.3 28.8 125.9 28.1Q125.6 27.4 125.6 26.3Q125.6 24.8 126.4 23.8Q127.1 22.7 128.5 22.2Q129.8 21.7 131.4 21.7Q133 21.7 134.3 22.3Q135.6 22.8 136.4 23.8Q137.3 24.9 137.6 26.3L134.8 26.8Q134.6 26 134.1 25.4Q133.6 24.8 132.9 24.5Q132.2 24.2 131.3 24.2Q130.6 24.2 129.9 24.4Q129.2 24.7 128.8 25.1Q128.4 25.6 128.4 26.2Q128.4 26.8 128.7 27.1Q129.1 27.5 129.6 27.7Q130.1 27.9 130.7 28.1L133.5 28.9Q134.1 29 134.8 29.3Q135.5 29.6 136.2 30Q136.9 30.5 137.3 31.3Q137.7 32 137.7 33.2Q137.7 34.5 137.2 35.4Q136.7 36.3 135.9 36.9Q135 37.6 133.9 37.9Q132.7 38.2 131.5 38.2Z" fill="currentColor"/><path d="M-6.7 28.9H27.3V30.9H-6.7Z" fill="currentColor"/><path d="M150.7 28.9H184.7V30.9H150.7Z" fill="currentColor"/><path d="M182.6 -96.6 186.7 -85.6 197.6 -81.6 186.7 -77.5 182.6 -66.6 178.6 -77.5 167.6 -81.6 178.6 -85.6Z" style="fill:var(--mark-spark,#c9a25e)"/></symbol>
+    <symbol id="og-mono" viewBox="-12.1 -156.6 206 206"><path d="M43.9 1.4Q35.3 1.4 28.3 -1.6Q21.2 -4.7 16.3 -10.1Q11.3 -15.5 8.6 -22.5Q5.9 -29.5 5.9 -37.4Q5.9 -47.2 9.7 -54.5Q13.4 -61.8 19.7 -66.7Q25.9 -71.5 33.4 -73.9Q40.8 -76.3 48.1 -76.3Q57 -76.3 64 -73.1Q71 -70 76 -64.6Q80.9 -59.2 83.5 -52.3Q86 -45.5 86 -38.3Q86 -29.9 82.7 -22.7Q79.3 -15.5 73.5 -10.1Q67.7 -4.7 60.1 -1.6Q52.4 1.4 43.9 1.4ZM48 -1.4Q55.2 -1.4 60.9 -5.3Q66.6 -9.1 69.9 -16.6Q73.2 -24.1 73.2 -34.8Q73.2 -46 69.6 -54.6Q65.9 -63.3 59.2 -68.3Q52.5 -73.2 43.3 -73.2Q31.5 -73.2 25.1 -64.9Q18.7 -56.5 18.7 -41.8Q18.7 -33.1 20.8 -25.7Q23 -18.4 26.9 -12.9Q30.9 -7.4 36.2 -4.4Q41.6 -1.4 48 -1.4ZM137.7 1.4Q127.2 1.4 119 -1.6Q110.8 -4.7 105.1 -10Q99.4 -15.4 96.4 -22.3Q93.5 -29.3 93.5 -37.3Q93.5 -46.1 97 -53.2Q100.5 -60.4 106.7 -65.5Q112.9 -70.7 121.3 -73.5Q129.7 -76.3 139.7 -76.3Q145.6 -76.3 151.3 -75.4Q157 -74.4 160.6 -72.6Q161.8 -72.1 162 -71.8Q162.1 -71.5 162.3 -69.8L163.8 -54.1Q163.8 -53.8 163.2 -53.6Q162.6 -53.5 162.4 -53.9Q161.4 -56.9 159.3 -60.4Q157.2 -63.8 154 -66.9Q150.7 -70 146.2 -72Q141.7 -74 135.9 -74Q127.6 -74 120.9 -69.8Q114.1 -65.6 110.2 -58Q106.2 -50.3 106.2 -39.6Q106.2 -31.3 108.6 -24.3Q111 -17.3 115.5 -11.9Q120 -6.5 126.4 -3.5Q132.7 -0.5 140.7 -0.5Q145.6 -0.5 148.6 -1.7Q151.6 -2.9 152.9 -6.1Q154.2 -9.2 154.2 -15.1Q154.2 -20.9 153.6 -23.6Q152.9 -26.3 150.3 -27.1Q147.6 -28 141.7 -28Q141 -28 141 -28.9Q141 -29.9 141.6 -29.9Q149.8 -29.4 156.3 -29.3Q162.9 -29.3 170.1 -29.6Q170.5 -29.6 170.7 -28.8Q170.7 -28.2 170.4 -28.1Q170.3 -28 170.1 -28Q167.8 -28.1 166.7 -27.2Q165.6 -26.3 165.3 -23.3Q165 -20.3 165 -13.9Q165 -10 165.3 -8Q165.5 -6.1 165.7 -5.2Q165.9 -4.3 165.9 -3.4Q165.9 -2.6 165.6 -2.4Q165.4 -2.2 164.5 -1.9Q158.2 -0.5 151.1 0.5Q144 1.4 137.7 1.4Z" fill="currentColor"/><path d="M160.9 -108.6 165 -97.6 175.9 -93.6 165 -89.5 160.9 -78.6 156.9 -89.5 145.9 -93.6 156.9 -97.6Z" style="fill:var(--mark-spark,#c9a25e)"/></symbol>
   </defs>
 </svg>
 
 <header class="site">
   <div class="wrap-wide bar">
     <a href="index.html" class="brand" aria-label="OG Nails — Startseite">
-      <svg class="mark" aria-hidden="true"><use href="#og-mark"/></svg>
-      <span class="word">
-        <span class="name">OG <em>Nails</em></span>
+      <svg class="wm" viewBox="0 0 208.4 138.7" role="img" aria-label="OG Nails"><use href="#og-wordmark"/></svg>
         <span class="loc">Simbach am Inn</span>
-      </span>
     </a>
     <a href="index.html" class="back">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
@@ -138,8 +128,8 @@
   <div class="glow"></div>
   <div class="wrap">
     <span class="eyebrow">Rechtliches</span>
-    <h1>Datenschutz<em>erklärung.</em></h1>
-    <p class="meta">Stand Mai 2026 · DSGVO-konform</p>
+    <h1>Datenschutz<wbr><em>erklärung.</em></h1>
+    <p class="meta">Stand Dezember 2026</p>
   </div>
 </section>
 
@@ -155,12 +145,11 @@
       <ol>
         <li><a href="#verantwortlich">Verantwortlicher</a></li>
         <li><a href="#hosting">Hosting</a></li>
-        <li><a href="#fonts">Google Fonts</a></li>
-        <li><a href="#karte">Karten-Einbettung</a></li>
-        <li><a href="#formular">Kontaktformular</a></li>
-        <li><a href="#whatsapp">WhatsApp-Button</a></li>
-        <li><a href="#instagram">Instagram-Link</a></li>
-        <li><a href="#cookies">Cookies</a></li>
+        <li><a href="#fonts">Schriftarten</a></li>
+        <li><a href="#karte">Karte &amp; Routenplanung</a></li>
+        <li><a href="#whatsapp">Kontakt per WhatsApp, Telefon &amp; E-Mail</a></li>
+        <li><a href="#instagram">Instagram- &amp; Facebook-Links</a></li>
+        <li><a href="#cookies">Cookies &amp; Sprachwahl</a></li>
         <li><a href="#rechte">Ihre Rechte</a></li>
         <li><a href="#aenderungen">Änderungen</a></li>
       </ol>
@@ -184,33 +173,31 @@
     <p class="basis">Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am störungsfreien Betrieb der Website).</p>
     <p>Vercel hat sich dem EU-US Data Privacy Framework verpflichtet. Weitere Informationen: <a class="link" href="https://vercel.com/legal/privacy-policy">vercel.com/legal/privacy-policy</a></p>
 
-    <h2 id="fonts"><span class="n">iii.</span>Google Fonts</h2>
-    <p>Diese Website verwendet Google Fonts (Anbieter: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) zur Darstellung der Schriftarten <em>Playfair Display</em> und <em>Nunito</em>. Die Schriften werden beim Seitenaufruf von Google-Servern geladen. Dabei wird Ihre IP-Adresse an Google übertragen.</p>
-    <p class="basis">Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer einheitlichen, professionellen Darstellung).</p>
-    <p>Mehr Informationen: <a class="link" href="https://policies.google.com/privacy">policies.google.com/privacy</a></p>
+    <h2 id="fonts"><span class="n">iii.</span>Schriftarten</h2>
+    <p>Diese Website verwendet die Schriftarten <em>Cormorant Garamond</em> und <em>Manrope</em>. Die Schriftdateien sind lokal auf unserem eigenen Webspace gespeichert und werden von dort geladen. Beim Seitenaufruf wird keine Verbindung zu Google oder anderen Schriftanbietern hergestellt.</p>
+    <p>Gleiches gilt für alle Bilder und das Hintergrund-Video auf der Startseite: Sie werden ausschließlich von unserem eigenen Webspace ausgeliefert.</p>
 
     <h2 id="karte"><span class="n">iv.</span>Karten-Einbettung</h2>
-    <p>Diese Website bindet eine interaktive Karte über <strong>OpenStreetMap</strong> (OpenStreetMap Foundation, St John's Innovation Centre, Cowley Road, Cambridge CB4 0WS, Vereinigtes Königreich) ein, um den Standort des Studios anzuzeigen. Beim Laden der Karte wird Ihre IP-Adresse an die Server von OpenStreetMap übertragen.</p>
-    <p class="basis">Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Darstellung des Studio-Standorts).</p>
+    <p>Auf der Startseite können Sie sich eine interaktive Karte von <strong>OpenStreetMap</strong> (OpenStreetMap Foundation, St John's Innovation Centre, Cowley Road, Cambridge CB4 0WS, Vereinigtes Königreich) anzeigen lassen. Die Karte wird <strong>erst geladen, wenn Sie auf „Karte laden“ klicken</strong>. Erst dann wird Ihre IP-Adresse an die Server von OpenStreetMap übertragen; vorher findet keine Verbindung statt.</p>
+    <p class="basis">Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG (Ihre Einwilligung durch Klick auf „Karte laden“).</p>
+    <p>Der Link „Route planen“ ist ein einfacher Link zu Google Maps (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Daten werden erst übertragen, wenn Sie ihn aktiv anklicken; dann gelten die Datenschutzbestimmungen von Google: <a class="link" href="https://policies.google.com/privacy">policies.google.com/privacy</a></p>
     <p>Mehr Informationen: <a class="link" href="https://wiki.osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Privacy Policy</a></p>
 
-    <h2 id="formular"><span class="n">v.</span>Kontaktformular</h2>
-    <p>Wenn Sie über das Kontaktformular auf dieser Website eine Terminanfrage stellen, werden die von Ihnen angegebenen Daten (Name, Telefonnummer, E-Mail-Adresse, gewünschte Leistung, Wunschtermin und optionale Nachricht) ausschließlich zur Bearbeitung Ihrer Anfrage verwendet und per E-Mail an die Inhaberin übermittelt. Eine Weitergabe an Dritte findet nicht statt.</p>
-    <p>Ihre Daten werden gelöscht, sobald sie für die Bearbeitung Ihrer Anfrage nicht mehr erforderlich sind — spätestens jedoch nach Abschluss der Terminanfrage, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+    <h2 id="whatsapp"><span class="n">v.</span>Kontakt per WhatsApp, Telefon &amp; E-Mail</h2>
+    <p>Terminanfragen laufen über WhatsApp, Telefon oder E-Mail — diese Website hat kein Kontaktformular und speichert selbst keine Anfragen.</p>
+    <p>Die WhatsApp-Buttons sind Links zu WhatsApp (Meta Platforms Ireland Limited, 4 Grand Canal Square, Dublin 2, Irland). Wenn Sie in der Preisliste eine Leistung antippen, wird lediglich ein Nachrichtentext in Ihrem Browser vorbereitet. Daten werden erst übertragen, wenn Sie einen Button aktiv anklicken; die Nachricht selbst wird erst verschickt, wenn Sie sie in WhatsApp absenden. Der QR-Code auf der Startseite enthält denselben Link und überträgt beim Anzeigen keine Daten. Es gelten die Datenschutzbestimmungen von Meta: <a class="link" href="https://www.whatsapp.com/legal/privacy-policy">whatsapp.com/legal/privacy-policy</a></p>
+    <p>Die Angaben, die Sie uns per WhatsApp, Telefon oder E-Mail mitteilen (z. B. Name, Telefonnummer, gewünschte Leistung, Wunschtermin), verwenden wir ausschließlich zur Bearbeitung Ihrer Anfrage und zur Terminvereinbarung. Sie werden gelöscht, sobald sie dafür nicht mehr erforderlich sind, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
     <p class="basis">Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Vertragsanbahnung) sowie Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen).</p>
-    <p>Alternativ können Sie uns jederzeit per Telefon, E-Mail oder WhatsApp kontaktieren.</p>
 
-    <h2 id="whatsapp"><span class="n">vi.</span>WhatsApp-Button</h2>
-    <p>Diese Website enthält Links zu WhatsApp (Meta Platforms Ireland Limited, 4 Grand Canal Square, Dublin 2, Irland). Durch Klick auf den Button verlassen Sie unsere Website und werden zu WhatsApp weitergeleitet. Dabei gelten die Datenschutzbestimmungen von Meta: <a class="link" href="https://www.whatsapp.com/legal/privacy-policy">whatsapp.com/legal/privacy-policy</a></p>
-    <p>Daten werden erst übertragen, wenn Sie den Button aktiv anklicken.</p>
+    <h2 id="instagram"><span class="n">vi.</span>Instagram- &amp; Facebook-Links</h2>
+    <p>Diese Website verlinkt auf unseren Instagram-Account <a class="link" href="https://instagram.com/ognails.simbach">@ognails.simbach</a> und unsere <a class="link" href="https://www.facebook.com/olga.gerzen.1">Facebook-Seite</a> (Anbieter jeweils: Meta Platforms Ireland Limited, 4 Grand Canal Square, Dublin 2, Irland). Es handelt sich um einfache Textlinks — Daten werden erst übertragen, wenn Sie einen Link aktiv anklicken und damit zur jeweiligen Plattform wechseln. Es gelten dann die Datenschutzbestimmungen von Meta: <a class="link" href="https://privacycenter.instagram.com/policy">privacycenter.instagram.com/policy</a></p>
 
-    <h2 id="instagram"><span class="n">vii.</span>Instagram-Link</h2>
-    <p>Diese Website verlinkt auf unseren Instagram-Account <a class="link" href="https://instagram.com/ognails.simbach">@ognails.simbach</a> (Anbieter: Meta Platforms Ireland Limited, 4 Grand Canal Square, Dublin 2, Irland). Es handelt sich um einen einfachen Textlink — Daten werden erst übertragen, wenn Sie den Link aktiv anklicken und damit zur Instagram-Plattform wechseln. Es gelten dann die Datenschutzbestimmungen von Meta: <a class="link" href="https://privacycenter.instagram.com/policy">privacycenter.instagram.com/policy</a></p>
+    <h2 id="cookies"><span class="n">vii.</span>Cookies &amp; Sprachwahl</h2>
+    <p>Diese Website setzt keine eigenen Cookies. Erst wenn Sie die Karte aktiv laden, kann OpenStreetMap technisch notwendige Session-Cookies setzen. Diese Session-Cookies werden beim Schließen des Browsers automatisch gelöscht und enthalten keine personenbezogenen Daten.</p>
+    <p>Die Website gibt es auf Deutsch und Russisch. Wenn Sie die Sprache über den Umschalter „DE / RU“ wählen oder den Hinweis auf die russische Version schließen, wird diese Wahl (nur das Kürzel „de“ oder „ru“) im lokalen Speicher Ihres Browsers abgelegt, damit Sie nicht bei jedem Besuch erneut gefragt werden. Der Eintrag wird nicht an uns oder Dritte übertragen und lässt sich jederzeit über die Browser-Einstellungen („Websitedaten löschen“) entfernen.</p>
+    <p class="basis">Rechtsgrundlage: § 25 Abs. 2 Nr. 2 TDDDG (unbedingt erforderlich, um die von Ihnen ausdrücklich gewählte Sprache bereitzustellen).</p>
 
-    <h2 id="cookies"><span class="n">viii.</span>Cookies</h2>
-    <p>Diese Website setzt keine eigenen Cookies. Browser können beim Aufruf externer Dienste (Google Fonts, OpenStreetMap) technisch notwendige Session-Cookies durch den jeweiligen Drittanbieter erhalten. Diese Session-Cookies werden beim Schließen des Browsers automatisch gelöscht und enthalten keine personenbezogenen Daten.</p>
-
-    <h2 id="rechte"><span class="n">ix.</span>Ihre Rechte</h2>
+    <h2 id="rechte"><span class="n">viii.</span>Ihre Rechte</h2>
     <p>Sie haben uns gegenüber folgende Rechte hinsichtlich Ihrer personenbezogenen Daten:</p>
     <ul class="rights">
       <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
@@ -223,7 +210,7 @@
     <p>Zur Ausübung Ihrer Rechte wenden Sie sich bitte an: <a class="link" href="mailto:og.nails.simbach@gmail.com">og.nails.simbach@gmail.com</a></p>
     <p>Sie haben außerdem das Recht, sich bei der zuständigen Datenschutz-Aufsichtsbehörde zu beschweren. Zuständig für Bayern ist das <strong>Bayerische Landesamt für Datenschutzaufsicht (BayLDA)</strong>, Promenade 27, 91522 Ansbach — <a class="link" href="https://www.lda.bayern.de/">lda.bayern.de</a></p>
 
-    <h2 id="aenderungen"><span class="n">x.</span>Änderungen dieser Erklärung</h2>
+    <h2 id="aenderungen"><span class="n">ix.</span>Änderungen dieser Erklärung</h2>
     <p>Wir behalten uns vor, diese Datenschutzerklärung anzupassen, damit sie stets den aktuellen rechtlichen Anforderungen entspricht oder um Änderungen unserer Leistungen umzusetzen. Für deinen erneuten Besuch gilt dann die jeweils aktuelle Version.</p>
 
     <div class="callout">
@@ -238,11 +225,8 @@
     <div class="top">
       <div>
         <a href="index.html" class="brand">
-          <svg class="mark" style="color:var(--cream)" aria-hidden="true"><use href="#og-mark"/></svg>
-          <span class="word">
-            <span class="name">OG <em>Nails</em></span>
-            <span class="loc">Simbach am Inn</span>
-          </span>
+          <svg class="wm" viewBox="0 0 208.4 138.7" role="img" aria-label="OG Nails"><use href="#og-wordmark"/></svg>
+        <span class="loc">Simbach am Inn</span>
         </a>
         <p style="color:#cdbfb2;font-size:14px;margin-top:18px;max-width:32ch;line-height:1.65">Persönliches Nageldesign in der Münchner Straße — seit 2020.</p>
         <div class="social">
@@ -253,9 +237,9 @@
       <div>
         <h5>Studio</h5>
         <ul>
-          <li><a href="index.html#leistungen">Leistungen</a></li>
+          <li><a href="index.html#preise">Preise</a></li>
           <li><a href="index.html#ueber-mich">Über mich</a></li>
-          <li><a href="index.html#galerie">Galerie</a></li>
+          <li><a href="index.html#galerie">Lookbook</a></li>
           <li><a href="index.html#kontakt">Kontakt</a></li>
         </ul>
       </div>

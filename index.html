@@ -1,1224 +1,568 @@
-<!doctype html>
-<html lang="de">
+<!DOCTYPE html>
+<html lang="de" class="no-js">
 <head>
-<meta charset="utf-8" />
-<title>OG Nails — Nageldesign Simbach am Inn · Olga Görzen</title>
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="description" content="OG Nails — Premium Nageldesign in Simbach am Inn. Persönlich, hochwertig, mit über 5 Jahren Erfahrung." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<!-- React + Babel for the Tweaks panel -->
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-<style>
-  :root{
-    --cream:#faf7f4;
-    --cream-2:#f3ede6;
-    --rose:#c9a88c;
-    --rose-deep:#b48d6e;
-    --rose-soft:#e6d5c4;
-    --mocha:#3d3027;
-    --mocha-soft:#7a6e63;
-    --gold:#d4af37;
-    --line:#3d302714;
-    --line-strong:#3d302726;
-    --header-h:78px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:var(--header-h)}
-  body{
-    margin:0;background:var(--cream);color:var(--mocha);
-    font-family:'Nunito',system-ui,sans-serif;font-weight:400;font-size:16px;line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
-  img{max-width:100%;display:block}
-  a{color:inherit;text-decoration:none}
-  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-
-  /* =============== TYPE =============== */
-  .serif{font-family:'Playfair Display',serif;font-weight:500;letter-spacing:-.005em}
-  .eyebrow{
-    font-family:'Nunito';font-size:11px;font-weight:600;
-    letter-spacing:.32em;text-transform:uppercase;color:var(--rose-deep);
-    display:inline-flex;align-items:center;gap:10px;
-  }
-  .eyebrow::before{content:"";width:22px;height:1px;background:var(--rose)}
-  h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500;letter-spacing:-.012em;margin:0}
-  h1{font-size:clamp(48px,7vw,96px);line-height:.98}
-  h2{font-size:clamp(36px,4.4vw,60px);line-height:1.05}
-  h3{font-size:24px;line-height:1.25}
-  em{font-style:italic;color:var(--rose-deep)}
-  .lede{font-size:18px;line-height:1.7;color:var(--mocha-soft);max-width:54ch}
-
-  /* =============== LAYOUT =============== */
-  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
-  section{padding:120px 0;position:relative}
-  .section-tan{background:var(--cream-2)}
-  .section-mocha{background:var(--mocha);color:var(--cream)}
-  .section-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;margin-bottom:64px}
-  .section-head .eyebrow{color:var(--rose-deep)}
-  .section-head h2 em{display:block}
-
-  /* =============== HEADER =============== */
-  header.site{
-    position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:50;
-    backdrop-filter:saturate(1.2) blur(14px);
-    -webkit-backdrop-filter:saturate(1.2) blur(14px);
-    background:rgba(250,247,244,.72);
-    border-bottom:1px solid var(--line);
-    transition:background .3s ease, border-color .3s ease;
-  }
-  header.site .bar{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
-  .brand{display:flex;align-items:center;gap:14px;color:var(--mocha)}
-  .brand .mark{width:42px;height:42px;flex:none}
-  .brand .word{display:flex;flex-direction:column;line-height:1}
-  .brand .word .name{font-family:'Playfair Display';font-weight:500;font-size:22px}
-  .brand .word .name em{font-style:italic;color:var(--rose-deep);font-weight:400}
-  .brand .word .loc{font-size:9.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--mocha-soft);margin-top:3px;font-weight:600}
-  nav.primary{display:flex;align-items:center;gap:34px}
-  nav.primary a{
-    font-size:14px;color:var(--mocha);position:relative;padding:6px 0;
-    transition:color .2s;font-weight:500;
-  }
-  nav.primary a::after{
-    content:"";position:absolute;left:50%;bottom:0;width:0;height:1px;background:var(--rose-deep);
-    transition:width .3s ease, left .3s ease;
-  }
-  nav.primary a:hover, nav.primary a.active{color:var(--rose-deep)}
-  nav.primary a.active::after, nav.primary a:hover::after{width:100%;left:0}
-  .btn{
-    display:inline-flex;align-items:center;gap:10px;
-    padding:13px 22px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.06em;
-    transition:transform .2s, box-shadow .25s, background .2s, color .2s, border-color .2s;
-  }
-  .btn-primary{background:var(--mocha);color:var(--cream)}
-  .btn-primary:hover{background:#2d231b;transform:translateY(-1px);box-shadow:0 10px 24px -12px #3d302766}
-  .btn-rose{background:var(--rose);color:#fff}
-  .btn-rose:hover{background:var(--rose-deep);transform:translateY(-1px);box-shadow:0 10px 24px -12px #b48d6e88}
-  .btn-ghost{background:transparent;color:var(--mocha);border:1px solid var(--line-strong)}
-  .btn-ghost:hover{border-color:var(--mocha);background:#3d30270a}
-  .btn-light{background:var(--cream);color:var(--mocha)}
-  .btn-light:hover{background:#fff}
-  .btn .arr{transition:transform .25s}
-  .btn:hover .arr{transform:translateX(3px)}
-  .menu-btn{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-strong);align-items:center;justify-content:center}
-  .menu-btn span{position:relative;width:18px;height:1.4px;background:var(--mocha);display:block;transition:transform .25s, opacity .25s}
-  .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:100%;height:1.4px;background:var(--mocha);transition:transform .25s}
-  .menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
-  body.menu-open .menu-btn span{background:transparent}
-  body.menu-open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
-  body.menu-open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
-
-  .mobile-menu{
-    position:fixed;inset:var(--header-h) 0 0 0;background:var(--cream);z-index:40;
-    transform:translateY(-12px);opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;
-    padding:40px 32px;display:flex;flex-direction:column;gap:8px;
-  }
-  body.menu-open .mobile-menu{opacity:1;transform:none;pointer-events:auto}
-  .mobile-menu a{font-family:'Playfair Display';font-size:32px;padding:14px 0;border-bottom:1px solid var(--line)}
-  .mobile-menu .btn{align-self:flex-start;margin-top:24px}
-
-  /* =============== HERO =============== */
-  .hero{
-    min-height:100vh;display:flex;align-items:center;
-    padding-top:calc(var(--header-h) + 40px);padding-bottom:80px;
-    position:relative;overflow:hidden;
-  }
-  .hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-  .hero-bg .glow{
-    position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;
-  }
-  .hero-bg .glow.a{width:560px;height:560px;background:radial-gradient(circle,#e6d5c4 0%,transparent 70%);top:-120px;right:-80px}
-  .hero-bg .glow.b{width:480px;height:480px;background:radial-gradient(circle,#d4af3733 0%,transparent 70%);bottom:-160px;left:-100px}
-  .hero-bg .lines{
-    position:absolute;inset:0;
-    background-image:
-      linear-gradient(to right, #3d302708 1px, transparent 1px);
-    background-size: 80px 100%;
-    mask-image:linear-gradient(to right, transparent, black 20%, black 80%, transparent);
-    -webkit-mask-image:linear-gradient(to right, transparent, black 20%, black 80%, transparent);
-    opacity:.6;
-  }
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center;position:relative;z-index:1}
-  .hero-copy h1{margin-top:18px}
-  .hero-copy h1 em{display:block}
-  .hero-sub{margin:28px 0 36px;max-width:50ch}
-  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
-  .hero-stats{
-    margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);
-    gap:0;border-top:1px solid var(--line);padding-top:28px;max-width:540px;
-  }
-  .hero-stats .stat{display:flex;flex-direction:column;gap:4px;position:relative;padding-right:18px}
-  .hero-stats .stat + .stat{padding-left:24px;border-left:1px solid var(--line)}
-  .hero-stats .num{font-family:'Playfair Display';font-size:34px;line-height:1;color:var(--mocha)}
-  .hero-stats .num em{font-style:italic;color:var(--rose-deep)}
-  .hero-stats .lbl{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mocha-soft);font-weight:600}
-  .hero-stats .stars{color:var(--gold);letter-spacing:2px}
-
-  /* hero visual stack: stacked nail photos */
-  .hero-visual{position:relative;aspect-ratio:4/5;width:100%}
-  .hero-visual .photo{
-    position:absolute;border-radius:6px;overflow:hidden;
-    box-shadow:0 30px 60px -30px #3d302755, 0 2px 6px -2px #3d30271a;
-    transition:transform .5s cubic-bezier(.2,.7,.2,1);
-  }
-  .hero-visual .photo img{width:100%;height:100%;object-fit:cover}
-  .hero-visual .photo.main{inset:0 18% 14% 0;z-index:2}
-  .hero-visual .photo.alt{inset:42% 0 0 36%;z-index:3;border:6px solid var(--cream)}
-  .hero-visual .photo.frame{
-    position:absolute;inset:8% -6% 22% 14%;border:1px solid var(--rose);border-radius:6px;z-index:1;
-    background:transparent;box-shadow:none;
-  }
-  .hero-visual .tag-card{
-    position:absolute;z-index:4;background:var(--cream);border:1px solid var(--line);
-    border-radius:6px;padding:14px 16px;box-shadow:0 18px 40px -22px #3d302744;
-    display:flex;align-items:center;gap:12px;
-    bottom:6%;left:-4%;
-  }
-  .hero-visual .tag-card .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #d4af3722}
-  .hero-visual .tag-card .t{display:flex;flex-direction:column;line-height:1.15}
-  .hero-visual .tag-card .t .a{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mocha-soft);font-weight:600}
-  .hero-visual .tag-card .t .b{font-family:'Playfair Display';font-style:italic;color:var(--mocha);font-size:18px}
-
-  /* scroll cue */
-  .scroll-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--mocha-soft);font-weight:600;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2}
-  .scroll-cue .line{width:1px;height:36px;background:var(--mocha-soft);animation:cue 2.4s ease-in-out infinite;transform-origin:top}
-  @keyframes cue{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
-
-  /* =============== MARQUEE (signature words) =============== */
-  .marquee{padding:36px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--cream);overflow:hidden}
-  .marquee-track{display:flex;gap:60px;white-space:nowrap;animation:marq 38s linear infinite;font-family:'Playfair Display';font-size:30px;color:var(--mocha);font-style:italic}
-  .marquee-track span{display:inline-flex;align-items:center;gap:60px;color:var(--mocha)}
-  .marquee-track .dot{width:6px;height:6px;border-radius:50%;background:var(--rose);display:inline-block}
-  @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-  /* =============== LEISTUNGEN / MENU =============== */
-  .menu-card{
-    background:var(--cream);border:1px solid var(--line);border-radius:8px;
-    padding:56px 64px;max-width:980px;margin:0 auto;
-    position:relative;
-  }
-  .menu-card::before,.menu-card::after{
-    content:"";position:absolute;width:46px;height:46px;border:1px solid var(--rose);
-  }
-  .menu-card::before{top:14px;left:14px;border-right:0;border-bottom:0}
-  .menu-card::after{bottom:14px;right:14px;border-left:0;border-top:0}
-  .menu-section{padding:30px 0;border-bottom:1px dashed var(--line-strong)}
-  .menu-section:last-of-type{border-bottom:0}
-  .menu-section-title{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
-  .menu-section-title .n{font-family:'Playfair Display';font-style:italic;color:var(--rose-deep);font-size:14px}
-  .menu-section-title h3{font-family:'Playfair Display';font-size:24px;font-weight:500}
-  .menu-row{display:flex;align-items:baseline;gap:14px;padding:10px 0;font-size:17px}
-  .menu-row .name{font-weight:500;color:var(--mocha)}
-  .menu-row .desc{color:var(--mocha-soft);font-size:14px;font-style:italic;margin-left:0}
-  .menu-row .leader{flex:1;border-bottom:1px dotted var(--line-strong);transform:translateY(-4px);margin:0 6px}
-  .menu-row .price{font-family:'Playfair Display';font-size:22px;color:var(--mocha);min-width:80px;text-align:right;font-weight:500}
-  .menu-row .price em{font-style:italic;color:var(--rose-deep);font-size:14px;margin-right:6px}
-  .menu-extras{margin-top:24px;display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--mocha-soft);justify-content:center}
-  .menu-extras .pill{padding:8px 16px;border:1px solid var(--line-strong);border-radius:999px;display:inline-flex;align-items:center;gap:10px}
-  .menu-extras .pill em{color:var(--rose-deep);font-style:normal;font-weight:600}
-
-  /* =============== ABOUT =============== */
-  .about-grid{display:grid;grid-template-columns:.85fr 1fr;gap:80px;align-items:center}
-  .about-work{position:relative;aspect-ratio:4/5;width:100%}
-  .about-work .aw-photo{position:absolute;border-radius:6px;overflow:hidden;box-shadow:0 28px 60px -32px #3d302755, 0 2px 6px -2px #3d30271a}
-  .about-work .aw-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-  .about-work .aw-photo:hover img{transform:scale(1.04)}
-  .about-work .aw-a{inset:0 22% 38% 0;z-index:2}
-  .about-work .aw-b{inset:30% 0 14% 38%;z-index:3;border:6px solid var(--cream)}
-  .about-work .aw-c{inset:70% 36% 0 6%;z-index:4;border:6px solid var(--cream)}
-  .about-work .aw-tag{position:absolute;left:0;bottom:-10px;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mocha-soft);font-weight:600;display:inline-flex;align-items:center;gap:10px;z-index:5;box-shadow:0 14px 30px -20px #3d302744}
-  .about-work .aw-tag i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #d4af3722}
-  .about-text h2{margin-bottom:22px}
-  .about-text p{margin:0 0 18px;max-width:54ch}
-  .usps{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .usp{padding:22px;border:1px solid var(--line);border-radius:6px;background:var(--cream)}
-  .usp .ico{width:36px;height:36px;color:var(--rose-deep);margin-bottom:14px}
-  .usp h4{font-family:'Playfair Display';font-weight:500;font-size:17px;margin:0 0 6px}
-  .usp p{font-size:13px;color:var(--mocha-soft);margin:0;line-height:1.55}
-
-  /* =============== GALLERY =============== */
-  .gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:90px;gap:10px}
-  .gallery .g{overflow:hidden;border-radius:4px;position:relative;background:#eee}
-  .gallery .g img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-  .gallery .g:hover img{transform:scale(1.06)}
-  .gallery .g::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,#3d302722);opacity:0;transition:opacity .3s}
-  .gallery .g:hover::after{opacity:1}
-  .gallery .g1{grid-column:span 5;grid-row:span 4}
-  .gallery .g2{grid-column:span 3;grid-row:span 4}
-  .gallery .g3{grid-column:span 4;grid-row:span 4}
-  .gallery .g4{grid-column:span 3;grid-row:span 3}
-  .gallery .g5{grid-column:span 5;grid-row:span 3}
-  .gallery .g6{grid-column:span 4;grid-row:span 3}
-
-  /* =============== REVIEWS =============== */
-  .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .review{background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:34px 30px;display:flex;flex-direction:column;gap:18px;transition:transform .3s, box-shadow .3s}
-  .review:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px #3d302744}
-  .review .stars{color:var(--gold);letter-spacing:3px;font-size:14px}
-  .review .quote{font-family:'Playfair Display';font-style:italic;font-size:20px;line-height:1.5;color:var(--mocha);margin:0}
-  .review .quote::before{content:"\201C";font-size:46px;line-height:0;vertical-align:-18px;color:var(--rose);margin-right:4px}
-  .review .person{margin-top:auto;display:flex;align-items:center;gap:14px;padding-top:18px;border-top:1px solid var(--line)}
-  .review .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#e6d5c4,#c9a88c);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Playfair Display';font-weight:600;font-size:18px;flex:none}
-  .review .who{display:flex;flex-direction:column;line-height:1.2}
-  .review .who .n{font-weight:600;font-size:14px}
-  .review .who .h{font-size:11px;color:var(--mocha-soft);letter-spacing:.12em}
-
-  /* =============== CONTACT =============== */
-  .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
-  .info-list{display:flex;flex-direction:column;gap:24px;margin-top:34px}
-  .info{display:flex;gap:18px;align-items:flex-start}
-  .info .ico{width:42px;height:42px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;color:var(--rose-deep);flex:none;border:1px solid var(--line)}
-  .info .ico svg{width:18px;height:18px}
-  .info .t .lbl{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mocha-soft);margin-bottom:4px;font-weight:600}
-  .info .t .v{font-size:16px;color:var(--mocha);font-weight:500}
-  .info .t .v a:hover{color:var(--rose-deep)}
-  .hours{margin-top:36px;border-top:1px solid var(--line);padding-top:24px}
-  .hours .row{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;color:var(--mocha)}
-  .hours .row.closed{color:var(--mocha-soft)}
-
-  form.booking{background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:40px}
-  form.booking .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  form.booking label{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mocha-soft);font-weight:600}
-  form.booking input, form.booking select, form.booking textarea{
-    font:inherit;font-size:15px;color:var(--mocha);
-    background:transparent;border:0;border-bottom:1px solid var(--line-strong);
-    padding:10px 0 12px;outline:none;transition:border-color .2s;letter-spacing:0;text-transform:none;font-weight:400;
-  }
-  form.booking input:focus, form.booking select:focus, form.booking textarea:focus{border-bottom-color:var(--rose-deep)}
-  form.booking input.invalid{border-bottom-color:#b91d1d}
-  form.booking textarea{min-height:88px;resize:vertical}
-  form.booking .submit{margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-  form.booking .note{font-size:12px;color:var(--mocha-soft);margin-top:14px;letter-spacing:.02em}
-
-  /* =============== MAP =============== */
-  .map{height:380px;width:100%;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;background:var(--cream-2)}
-  .map iframe{width:100%;height:100%;border:0;filter:saturate(.55) contrast(.95) sepia(.15) brightness(1.02)}
-  .map .pin{
-    position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);
-    background:var(--mocha);color:var(--cream);padding:10px 16px;border-radius:999px;
-    font-size:12px;font-weight:600;letter-spacing:.1em;display:flex;align-items:center;gap:8px;
-    box-shadow:0 14px 30px -16px #3d3027cc;pointer-events:none;
-  }
-  .map .pin::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:var(--mocha)}
-
-  /* =============== FOOTER =============== */
-  footer.site{background:var(--mocha);color:var(--cream);padding:80px 0 32px}
-  footer.site .top{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid #cdbfb226}
-  footer.site .brand{color:var(--cream)}
-  footer.site .brand .word .name em{color:var(--rose)}
-  footer.site .brand .word .loc{color:#cdbfb2}
-  footer.site h5{font-family:'Playfair Display';font-weight:500;font-size:16px;margin:0 0 18px;color:var(--cream)}
-  footer.site ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
-  footer.site ul a{font-size:14px;color:#cdbfb2;transition:color .2s}
-  footer.site ul a:hover{color:var(--rose)}
-  footer.site .social{display:flex;gap:12px;margin-top:14px}
-  footer.site .social a{width:38px;height:38px;border-radius:50%;border:1px solid #cdbfb244;display:flex;align-items:center;justify-content:center;color:#cdbfb2;transition:all .25s}
-  footer.site .social a:hover{background:var(--rose);color:#fff;border-color:transparent}
-  footer.site .bottom{padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:12px;color:#cdbfb2}
-  footer.site .bottom .legal{display:flex;gap:18px}
-
-  /* =============== WHATSAPP FAB =============== */
-  .fab{
-    position:fixed;right:22px;bottom:22px;z-index:60;
-    width:60px;height:60px;border-radius:50%;
-    background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;
-    box-shadow:0 14px 32px -10px #25D36688, 0 4px 10px -2px #00000022;
-    transition:transform .25s;
-  }
-  .fab:hover{transform:scale(1.06)}
-  .fab::before{
-    content:"";position:absolute;inset:-6px;border-radius:50%;background:#25D36644;
-    animation:pulse 2.2s ease-out infinite;z-index:-1;
-  }
-  @keyframes pulse{0%{transform:scale(.85);opacity:.7}100%{transform:scale(1.5);opacity:0}}
-
-  /* =============== ANIMATIONS =============== */
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
-  .reveal.in{opacity:1;transform:none}
-  .reveal.d2{transition-delay:.1s} .reveal.d3{transition-delay:.2s} .reveal.d4{transition-delay:.3s} .reveal.d5{transition-delay:.4s}
-
-  /* =============== RESPONSIVE =============== */
-  @media (max-width: 1024px){
-    .hero-grid{grid-template-columns:1fr;gap:48px}
-    .hero-visual{max-width:520px;margin:0 auto}
-    .about-grid{grid-template-columns:1fr;gap:48px}
-    .about-work{max-width:480px;margin:0 auto}
-    .contact-grid{grid-template-columns:1fr;gap:40px}
-    .review-grid{grid-template-columns:1fr 1fr}
-    footer.site .top{grid-template-columns:1.4fr 1fr 1fr}
-    footer.site .col-legal{display:none}
-  }
-  @media (max-width: 768px){
-    section{padding:80px 0}
-    .wrap{padding:0 22px}
-    .menu-card{padding:32px 24px}
-    .menu-row{flex-wrap:wrap;gap:6px}
-    .menu-row .leader{display:none}
-    .menu-row .price{margin-left:auto}
-    nav.primary, .hero-ctas .desktop-only{display:none}
-    .menu-btn{display:flex}
-    .hero-ctas{flex-direction:column;align-items:stretch}
-    .hero-stats{grid-template-columns:1fr;gap:0;max-width:none}
-    .hero-stats .stat + .stat{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
-    .gallery{grid-template-columns:repeat(6,1fr)}
-    .gallery .g1{grid-column:span 6;grid-row:span 4}
-    .gallery .g2,.gallery .g3,.gallery .g4,.gallery .g5,.gallery .g6{grid-column:span 3;grid-row:span 3}
-    .review-grid{grid-template-columns:1fr}
-    .usps{grid-template-columns:1fr}
-    form.booking .row{grid-template-columns:1fr}
-    footer.site .top{grid-template-columns:1fr 1fr;gap:32px}
-    .hero-visual .tag-card{bottom:auto;top:-22px;left:auto;right:-6px}
-  }
-</style>
-
-<!-- ============================================================
-     TWEAKS — three expressive controls that reshape the design:
-       data-mood  : rose | noir | bordeaux
-       data-voice : editorial | couture | bold
-       data-photo : natural | warm | hushed
-     ============================================================ -->
-<style id="tweak-overrides">
-
-  /* ============ MOOD · Mocha Noir ============ */
-  html[data-mood="noir"]{
-    --cream:#17110d;
-    --cream-2:#1f1814;
-    --rose:#d8b89a;
-    --rose-deep:#e8c9ad;
-    --rose-soft:#3a2a1f;
-    --mocha:#f0e6da;
-    --mocha-soft:#9d8e7e;
-    --gold:#e6c878;
-    --line:#f0e6da14;
-    --line-strong:#f0e6da22;
-  }
-  /* Sections that were dark-on-light must STAY dark — push them deeper */
-  html[data-mood="noir"] .section-mocha,
-  html[data-mood="noir"] footer.site{
-    background:#0c0805 !important;
-    color:#f0e6da !important;
-  }
-  html[data-mood="noir"] footer.site .brand .word .name em{color:var(--rose)}
-  html[data-mood="noir"] footer.site .brand .word .loc,
-  html[data-mood="noir"] footer.site p,
-  html[data-mood="noir"] footer.site ul a,
-  html[data-mood="noir"] footer.site .bottom,
-  html[data-mood="noir"] footer.site .social a{color:#9d8e7e}
-  html[data-mood="noir"] footer.site h5{color:#f0e6da}
-  /* Buttons & details */
-  html[data-mood="noir"] .btn-primary{background:#f0e6da;color:#17110d}
-  html[data-mood="noir"] .btn-primary:hover{background:#fff}
-  html[data-mood="noir"] .btn-ghost{color:var(--mocha);border-color:#f0e6da33}
-  html[data-mood="noir"] .btn-ghost:hover{background:#f0e6da0d;border-color:var(--mocha)}
-  html[data-mood="noir"] .menu-btn{border-color:#f0e6da33}
-  html[data-mood="noir"] .menu-btn span,
-  html[data-mood="noir"] .menu-btn span::before,
-  html[data-mood="noir"] .menu-btn span::after{background:var(--mocha)}
-  /* Hero background washes (the hardcoded line colours need flipping) */
-  html[data-mood="noir"] .hero-bg .lines{background-image:linear-gradient(to right,#f0e6da08 1px,transparent 1px)}
-  html[data-mood="noir"] .hero-bg .glow.a{opacity:.32}
-  html[data-mood="noir"] .hero-bg .glow.b{opacity:.4}
-  /* Cards & menu */
-  html[data-mood="noir"] .menu-card,
-  html[data-mood="noir"] .usp,
-  html[data-mood="noir"] .review,
-  html[data-mood="noir"] form.booking,
-  html[data-mood="noir"] .info .ico{background:#1f1814;border-color:#f0e6da14}
-  html[data-mood="noir"] .menu-row .leader{border-bottom-color:#f0e6da26}
-  html[data-mood="noir"] .menu-section{border-bottom-color:#f0e6da14}
-  html[data-mood="noir"] .menu-card::before,
-  html[data-mood="noir"] .menu-card::after,
-  html[data-mood="noir"] .menu-extras .pill{border-color:var(--rose)}
-  /* Map */
-  html[data-mood="noir"] .map iframe{filter:saturate(.4) contrast(.95) brightness(.55) sepia(.35) hue-rotate(-10deg)}
-  html[data-mood="noir"] .map{background:#1f1814}
-  /* Form fields */
-  html[data-mood="noir"] form.booking input,
-  html[data-mood="noir"] form.booking select,
-  html[data-mood="noir"] form.booking textarea{color:var(--mocha);border-bottom-color:#f0e6da33}
-  html[data-mood="noir"] form.booking input::placeholder,
-  html[data-mood="noir"] form.booking textarea::placeholder{color:#6d6155}
-  html[data-mood="noir"] form.booking select option{background:#1f1814;color:var(--mocha)}
-  /* Header glass turns smoky */
-  html[data-mood="noir"] header.site{background:rgba(23,17,13,.78)}
-  html[data-mood="noir"] header.site .brand .name em{color:var(--rose)}
-  /* Hero stat num em */
-  html[data-mood="noir"] .hero-stats .num em{color:var(--rose-deep)}
-  /* Marquee */
-  html[data-mood="noir"] .marquee{background:#1f1814;border-color:#f0e6da14}
-
-  /* ============ MOOD · Bordeaux ============ */
-  html[data-mood="bordeaux"]{
-    --cream:#fbf6f3;
-    --cream-2:#f1e3df;
-    --rose:#9a3b3b;
-    --rose-deep:#722424;
-    --rose-soft:#e8cdc8;
-    --mocha:#321416;
-    --mocha-soft:#7e5d5d;
-    --gold:#b48845;
-    --line:#32141614;
-    --line-strong:#32141626;
-  }
-  html[data-mood="bordeaux"] .about-work .aw-tag i{background:var(--gold);box-shadow:0 0 0 4px #b8884522}
-  html[data-mood="bordeaux"] .hero-bg .glow.a{background:radial-gradient(circle,#e8cdc8 0%,transparent 70%)}
-  html[data-mood="bordeaux"] .hero-bg .glow.b{background:radial-gradient(circle,#b8884533 0%,transparent 70%)}
-  html[data-mood="bordeaux"] .about-work .aw-b,
-  html[data-mood="bordeaux"] .about-work .aw-c{border-color:var(--cream)}
-
-  /* ============ VOICE · Couture (Cormorant + Inter) ============ */
-  html[data-voice="couture"] body{font-family:'Inter',system-ui,sans-serif}
-  html[data-voice="couture"] h1,
-  html[data-voice="couture"] h2,
-  html[data-voice="couture"] h3,
-  html[data-voice="couture"] .serif,
-  html[data-voice="couture"] .marquee-track,
-  html[data-voice="couture"] .hero-stats .num,
-  html[data-voice="couture"] .menu-row .price,
-  html[data-voice="couture"] .menu-section-title h3,
-  html[data-voice="couture"] .menu-section-title .n,
-  html[data-voice="couture"] .review .quote,
-  html[data-voice="couture"] .review .avatar,
-  html[data-voice="couture"] .brand .word .name,
-  html[data-voice="couture"] .menu-card-title,
-  html[data-voice="couture"] footer.site h5,
-  html[data-voice="couture"] .menu-extras .pill em,
-  html[data-voice="couture"] [style*="Playfair"]{
-    font-family:'Cormorant Garamond','Playfair Display',serif !important;
-    letter-spacing:0 !important;
-    font-weight:500;
-  }
-  html[data-voice="couture"] h1{font-weight:500;letter-spacing:-.005em !important}
-  html[data-voice="couture"] em{font-family:'Cormorant Garamond','Playfair Display',serif !important;font-style:italic;font-weight:500}
-
-  /* ============ VOICE · Bold (DM Serif Display + Nunito) ============ */
-  html[data-voice="bold"] h1,
-  html[data-voice="bold"] h2,
-  html[data-voice="bold"] h3,
-  html[data-voice="bold"] .serif,
-  html[data-voice="bold"] .marquee-track,
-  html[data-voice="bold"] .hero-stats .num,
-  html[data-voice="bold"] .menu-row .price,
-  html[data-voice="bold"] .menu-section-title h3,
-  html[data-voice="bold"] .review .quote,
-  html[data-voice="bold"] .brand .word .name,
-  html[data-voice="bold"] footer.site h5,
-  html[data-voice="bold"] [style*="Playfair"]{
-    font-family:'DM Serif Display','Playfair Display',serif !important;
-    font-weight:400 !important;
-    letter-spacing:-.025em !important;
-  }
-  html[data-voice="bold"] h1{line-height:.95 !important}
-  html[data-voice="bold"] em{font-family:'DM Serif Display','Playfair Display',serif !important;font-style:italic;font-weight:400}
-  html[data-voice="bold"] .menu-section-title .n,
-  html[data-voice="bold"] .hero-stats .num em{font-family:'DM Serif Display',serif !important;font-style:italic;font-weight:400}
-
-  /* ============ PHOTO TREATMENT ============ */
-  /* All <img> tags transition smoothly when the filter swaps. */
-  img{transition:filter .5s ease}
-  html[data-photo="warm"]  img{filter:sepia(.18) saturate(1.08) contrast(1.03) brightness(.99)}
-  html[data-photo="hushed"] img{filter:saturate(.62) contrast(.96) brightness(1.05) hue-rotate(-3deg)}
-
-  /* The tweak panel itself should sit above the WhatsApp FAB. */
-  #tweaks-root{position:relative;z-index:80}
-</style>
-
-<!-- ============================================================
-     MOBILE OPTIMISATION (Hauptzielgruppe: Handy)
-     ============================================================ -->
-<style id="mobile-optim">
-  /* Sticky bar removed at user request — WhatsApp FAB handles mobile bookings
-     (same circular treatment as desktop). */
-
-  @media (max-width:768px){
-    /* iOS Safari address bar safety + safe-area for notched phones */
-    html{scroll-padding-top:calc(var(--header-h) + 8px)}
-    body{overflow-x:hidden}
-
-    /* Compact header on mobile — monogram + name only, no locality line */
-    header.site{height:64px}
-    :root{--header-h:64px}
-    .brand .mark{width:36px;height:36px}
-    .brand .word .name{font-size:19px}
-    .brand .word .loc{display:none}
-
-    /* Mobile menu: spans full svh, adds direct contact actions at the bottom */
-    .mobile-menu{padding:32px 22px calc(28px + env(safe-area-inset-bottom,0px))}
-    .mobile-menu a{font-size:28px;padding:12px 0}
-    .mobile-menu .m-contact{margin-top:auto;padding-top:24px;border-top:1px solid var(--line);display:flex;gap:10px}
-    .mobile-menu .m-contact a{flex:1;text-align:center;font-family:'Nunito',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;padding:14px 12px;border:0;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-
-    /* Hero — small-viewport-height handles iOS chrome correctly */
-    .hero{min-height:100svh;padding-top:calc(var(--header-h) + 28px);padding-bottom:48px}
-    .hero-grid{gap:36px}
-    h1{font-size:clamp(40px,9.5vw,56px);line-height:1}
-    .hero-sub{margin:22px 0 28px;font-size:16px}
-    .scroll-cue{display:none}
-
-    /* CTAs — full-width, generous tap targets (≥48px) */
-    .hero-ctas{gap:10px}
-    .hero-ctas .btn{width:100%;justify-content:center;padding:16px 22px;font-size:14px;letter-spacing:.08em}
-    .btn:active{transform:scale(.97)}
-
-    /* Hero stats: three columns side-by-side with dividers (was stacked) */
-    .hero-stats{grid-template-columns:repeat(3,1fr);gap:0;max-width:none;padding-top:24px}
-    .hero-stats .stat{padding:0 8px;display:flex;flex-direction:column;gap:6px}
-    .hero-stats .stat + .stat{padding-left:12px;border-left:1px solid var(--line);border-top:0;padding-top:0;margin-top:0}
-    .hero-stats .num{font-size:26px;line-height:1}
-    .hero-stats .lbl{font-size:9.5px;letter-spacing:.16em}
-    .hero-stats .stars{font-size:13px;letter-spacing:2px}
-
-    /* Hero photo composition — tidier square aspect on mobile */
-    .hero-visual{aspect-ratio:1/1;max-width:100%}
-    .hero-visual .photo.main{inset:0 22% 22% 0}
-    .hero-visual .photo.alt{inset:32% 0 0 30%;border-width:5px}
-    .hero-visual .photo.frame{inset:10% -2% 18% 14%}
-
-    /* Tighter sections + section heads */
-    section{padding:72px 0}
-    .section-head{gap:14px;margin-bottom:44px}
-    .section-head h2{font-size:clamp(30px,7.5vw,40px)}
-
-    /* Menu card: tighter padding, larger price hit area */
-    .menu-card{padding:30px 22px}
-    .menu-card::before,.menu-card::after{width:28px;height:28px;top:10px;left:10px}
-    .menu-card::after{top:auto;left:auto;bottom:10px;right:10px}
-    .menu-row{padding:11px 0;font-size:15.5px;align-items:baseline}
-    .menu-row .desc{font-size:13px;width:100%;order:3;flex-basis:100%}
-    .menu-row .price{font-size:19px}
-    .menu-section-title h3{font-size:21px}
-    .menu-extras{flex-direction:column;align-items:stretch;gap:10px}
-    .menu-extras .pill{justify-content:center;padding:10px 14px}
-
-    /* About: portrait-photos card scaled to viewport */
-    .about-work{max-width:100%;aspect-ratio:4/4.5}
-    .about-work .aw-tag{font-size:10px;padding:7px 14px;bottom:-14px}
-
-    /* Gallery: bigger row height for legibility */
-    .gallery{grid-auto-rows:78px;gap:8px}
-
-    /* Reviews: comfortable padding */
-    .review{padding:28px 24px}
-    .review .quote{font-size:18px}
-
-    /* Contact section overflow safety — form + hours stay within viewport */
-    .info-list{gap:18px;width:100%;min-width:0}
-    .info{min-width:0}
-    .info .t{min-width:0;flex:1}
-    .info .t .v{word-break:break-word;overflow-wrap:break-word}
-    .hours{margin-top:28px;width:100%}
-    .hours .row{padding:8px 0;gap:14px;flex-wrap:wrap}
-    form.booking{width:100%;max-width:100%;padding:28px 22px}
-    form.booking label{min-width:0}
-    form.booking input,
-    form.booking select,
-    form.booking textarea{width:100%;max-width:100%;min-width:0;font-size:16px;padding:12px 0 14px}
-    form.booking .submit{width:100%}
-    form.booking .submit .btn{width:100%;justify-content:center}
-
-    /* Marquee: slower + slightly smaller to fit one full cycle on screen */
-    .marquee{padding:22px 0}
-    .marquee-track{font-size:22px;animation-duration:48s;gap:36px}
-    .marquee-track span{gap:36px}
-
-    /* Map: a bit shorter on phone */
-    .map{height:280px}
-    .map .pin{font-size:11px;padding:8px 14px}
-
-    /* FAB stays visible on mobile — circular WhatsApp button like desktop,
-       safe-area aware so it clears the iOS home indicator. */
-    .fab{bottom:calc(20px + env(safe-area-inset-bottom,0px));right:18px}
-
-    /* Footer: lighter on small phones */
-    footer.site{padding:56px 0 28px}
-    footer.site .top{gap:28px}
-  }
-
-  @media (max-width:480px){
-    footer.site .top{grid-template-columns:1fr;gap:24px}
-    .gallery{grid-template-columns:repeat(4,1fr);grid-auto-rows:70px}
-    .gallery .g1{grid-column:span 4;grid-row:span 4}
-    .gallery .g2,.gallery .g3,.gallery .g4,.gallery .g5,.gallery .g6{grid-column:span 2;grid-row:span 3}
-  }
-</style>
+<meta charset="utf-8">
+<title>OG Nails — Nageldesign in Simbach am Inn · Olga Görzen</title>
+<meta name="claude:search" content="Website eines kleinen Nagelstudios mit Preisliste, Lookbook echter Kundennägel, Bewertungen, FAQ und Terminanfrage per WhatsApp. Dunkler Video-Hero mit fließendem Nude-Gel und Blattgold, cremefarbene Seidenflächen, große Serifen-Typografie, Bogenfotos und Szenen, die sich beim Scrollen bewegen. Auch: Landingpage, Studio-Homepage, Maniküre und Gelnägel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="OG Nails – Nageldesign in Simbach am Inn. Maniküre, Gelverstärkung & individuelle Designs von Olga Görzen. Mo–Fr 9–16 Uhr, Münchner Str. 81. Termin direkt per WhatsApp anfragen.">
+<meta name="theme-color" content="#1b1410">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://ognails-simbach.vercel.app/">
+<link rel="alternate" hreflang="de" href="https://ognails-simbach.vercel.app/">
+<link rel="alternate" hreflang="ru" href="https://ognails-simbach.vercel.app/ru/">
+<link rel="alternate" hreflang="x-default" href="https://ognails-simbach.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:url" content="https://ognails-simbach.vercel.app/">
+<meta property="og:title" content="OG Nails — Nageldesign in Simbach am Inn">
+<meta property="og:description" content="Nageldesign, das man sieht — und das hält. Persönliche Termine bei Olga Görzen in Simbach am Inn.">
+<meta property="og:image" content="https://ognails-simbach.vercel.app/assets/nails-03.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Weiße French Manicure auf langen Mandelnägeln von OG Nails">
+<link rel="preload" href="assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/ai/hero-poster-portrait.webp" media="(max-width:900px)">
+<link rel="preload" as="image" href="assets/ai/hero-poster-1920.webp" imagesrcset="assets/ai/hero-poster-1080.webp 1080w, assets/ai/hero-poster-1920.webp 1920w" imagesizes="100vw" media="(min-width:901px)">
+<link rel="stylesheet" href="css/site.css?v=12">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"NailSalon",
+      "name":"OG Nails",
+      "description":"Nageldesign in Simbach am Inn — Maniküre, Gelverstärkung, Nagelverlängerung und individuelle Designs von Olga Görzen.",
+      "url":"https://ognails-simbach.vercel.app/",
+      "image":"https://ognails-simbach.vercel.app/assets/nails-03.jpg",
+      "logo":"https://ognails-simbach.vercel.app/assets/logo/og-nails-logo-dunkel.png",
+      "telephone":"+4915238931238",
+      "email":"og.nails.simbach@gmail.com",
+      "address":{"@type":"PostalAddress","streetAddress":"Münchner Str. 81","addressLocality":"Simbach am Inn","postalCode":"84359","addressCountry":"DE"},
+      "geo":{"@type":"GeoCoordinates","latitude":48.25976,"longitude":13.00645},
+      "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"16:00"}],
+      "priceRange":"€€",
+      "sameAs":["https://instagram.com/ognails.simbach","https://www.facebook.com/olga.gerzen.1"],
+      "knowsLanguage":["de","ru"]
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"Wie buche ich einen Termin?","acceptedAnswer":{"@type":"Answer","text":"Am einfachsten per WhatsApp an +49 1523 8931238. Wenn du in der Preisliste einen Preis antippst, ist die Nachricht schon vorformuliert."}},
+        {"@type":"Question","name":"Was kostet ein Termin?","acceptedAnswer":{"@type":"Answer","text":"Eine komplette Maniküre kostet 30 €, Maniküre mit Gelverstärkung 55 € (kurz bis mittel) bzw. 60 € (lang). Mit Farbe oder Design 60 bis 70 €. Nagelverlängerung kostet 10 € Aufpreis."}},
+        {"@type":"Question","name":"Kann ich einen Termin absagen?","acceptedAnswer":{"@type":"Answer","text":"Ja, eine Stornierung ist bis 24 Stunden vor dem Termin möglich."}},
+        {"@type":"Question","name":"Was kostet eine Nagelreparatur?","acceptedAnswer":{"@type":"Answer","text":"Außerhalb der Garantiezeit kostet eine Reparatur 5 € pro Nagel."}},
+        {"@type":"Question","name":"Ist die Beratung im Preis enthalten?","acceptedAnswer":{"@type":"Answer","text":"Ja, die persönliche Beratung zu Form, Länge, Farbe und Design ist inklusive."}},
+        {"@type":"Question","name":"Wo ist das Studio und gibt es Parkplätze?","acceptedAnswer":{"@type":"Answer","text":"Das Studio ist in der Münchner Str. 81 in 84359 Simbach am Inn. Kostenlose Parkplätze gibt es direkt vor der Tür."}},
+        {"@type":"Question","name":"Wann ist das Studio geöffnet?","acceptedAnswer":{"@type":"Answer","text":"Montag bis Freitag von 9 bis 16 Uhr. Samstag und Sonntag ist geschlossen."}}
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#preise">Zum Inhalt springen</a>
 
-<!-- inline SVG defs -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="og-mark" viewBox="0 0 200 200">
-      <!-- decorative outer ring -->
-      <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="0.5" opacity=".28"/>
-      <!-- O — left letterform -->
-      <ellipse cx="80" cy="100" rx="42" ry="56" fill="none" stroke="currentColor" stroke-width="3"/>
-      <!-- G — right letterform, interlocked (centres 40 apart, ~50% overlap) -->
-      <path d="M 162 78 A 42 56 0 1 0 162 122 L 162 100 L 138 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- diamond ornament at centre of overlap -->
-      <path d="M 100 100 l 3 -3 l 3 3 l -3 3 z" fill="currentColor" opacity=".8"/>
-    </symbol>
+    <symbol id="og-wordmark" viewBox="-8.7 -98.6 208.4 138.7"><path d="M43.9 1.4Q35.3 1.4 28.3 -1.6Q21.2 -4.7 16.3 -10.1Q11.3 -15.5 8.6 -22.5Q5.9 -29.5 5.9 -37.4Q5.9 -47.2 9.7 -54.5Q13.4 -61.8 19.7 -66.7Q25.9 -71.5 33.4 -73.9Q40.8 -76.3 48.1 -76.3Q57 -76.3 64 -73.1Q71 -70 76 -64.6Q80.9 -59.2 83.5 -52.3Q86 -45.5 86 -38.3Q86 -29.9 82.7 -22.7Q79.3 -15.5 73.5 -10.1Q67.7 -4.7 60.1 -1.6Q52.4 1.4 43.9 1.4ZM48.1 -1.2Q55.7 -1.2 61.9 -5.1Q68 -9 71.6 -16.5Q75.2 -24.1 75.2 -34.9Q75.2 -46.1 71.3 -54.8Q67.3 -63.4 60.2 -68.4Q53 -73.4 43.2 -73.4Q30.6 -73.4 23.7 -64.9Q16.7 -56.5 16.7 -41.7Q16.7 -33.1 19 -25.7Q21.3 -18.4 25.5 -12.8Q29.7 -7.3 35.4 -4.3Q41.1 -1.2 48.1 -1.2ZM139.4 1.4Q129 1.4 120.9 -1.6Q112.8 -4.7 107.3 -10.1Q101.7 -15.5 98.7 -22.6Q95.8 -29.6 95.8 -37.6Q95.8 -46.6 99.2 -53.6Q102.6 -60.7 108.9 -65.8Q115.1 -70.9 123.4 -73.6Q131.7 -76.3 141.4 -76.3Q147.6 -76.3 153.2 -75.2Q158.8 -74.2 162.5 -72.1Q163.6 -71.6 163.7 -71.3Q163.8 -70.9 164 -69.4L165.5 -54.5Q165.5 -54.1 164.9 -54Q164.3 -53.9 164.1 -54.4Q162.9 -58.1 160.8 -61.6Q158.8 -65.2 155.7 -68Q152.6 -70.8 148.3 -72.5Q144 -74.2 138.4 -74.2Q129.5 -74.2 122.3 -70Q115.1 -65.9 110.9 -58.1Q106.7 -50.4 106.7 -39.6Q106.7 -31.9 109.1 -24.8Q111.4 -17.8 116 -12.2Q120.5 -6.7 127.2 -3.5Q133.8 -0.4 142.5 -0.4Q147.9 -0.4 151.1 -1.7Q154.2 -3.1 155.7 -6.3Q157.1 -9.5 157.1 -15Q157.1 -20.8 156.4 -23.5Q155.7 -26.2 152.9 -27Q150.2 -27.8 143.9 -27.8Q143.2 -27.8 143.2 -28.8Q143.2 -29.8 143.8 -29.8Q151.7 -29.3 158.1 -29.2Q164.6 -29.2 171.5 -29.5Q172.1 -29.5 172.1 -28.7Q172.1 -28.2 171.9 -28Q171.8 -27.8 171.5 -27.8Q169 -28 167.8 -27.1Q166.6 -26.2 166.3 -23.2Q166 -20.2 166 -13.8Q166 -9.8 166.2 -7.9Q166.5 -6 166.7 -5.1Q166.8 -4.2 166.8 -3.2Q166.8 -2.5 166.6 -2.3Q166.4 -2 165.5 -1.8Q159.3 -0.5 152.4 0.5Q145.5 1.4 139.4 1.4Z" fill="currentColor"/><path d="M40.3 37.8V22H42.9L50.3 33.2V22H53V37.8H50.3L42.9 26.7V37.8ZM64.2 37.8 69.2 22H73.1L78.1 37.8H75.3L74.2 34.4H68L66.9 37.8ZM73.5 31.9 71.1 24.6 68.8 31.9ZM89.5 37.8V22H92.1V37.8ZM104.9 37.8V22H107.6V35.4H114.6V37.8ZM131.5 38.2Q129.8 38.2 128.4 37.6Q127 37 126.1 35.8Q125.2 34.7 125 33.2L127.7 32.7Q128.1 34.1 129.2 34.9Q130.3 35.7 131.7 35.7Q132.5 35.7 133.3 35.4Q134 35.2 134.5 34.6Q135 34.1 135 33.4Q135 33.1 134.9 32.8Q134.8 32.5 134.5 32.3Q134.3 32.1 134 31.9Q133.7 31.7 133.2 31.6L129.1 30.4Q128.6 30.2 128 30Q127.4 29.7 126.8 29.2Q126.3 28.8 125.9 28.1Q125.6 27.4 125.6 26.3Q125.6 24.8 126.4 23.8Q127.1 22.7 128.5 22.2Q129.8 21.7 131.4 21.7Q133 21.7 134.3 22.3Q135.6 22.8 136.4 23.8Q137.3 24.9 137.6 26.3L134.8 26.8Q134.6 26 134.1 25.4Q133.6 24.8 132.9 24.5Q132.2 24.2 131.3 24.2Q130.6 24.2 129.9 24.4Q129.2 24.7 128.8 25.1Q128.4 25.6 128.4 26.2Q128.4 26.8 128.7 27.1Q129.1 27.5 129.6 27.7Q130.1 27.9 130.7 28.1L133.5 28.9Q134.1 29 134.8 29.3Q135.5 29.6 136.2 30Q136.9 30.5 137.3 31.3Q137.7 32 137.7 33.2Q137.7 34.5 137.2 35.4Q136.7 36.3 135.9 36.9Q135 37.6 133.9 37.9Q132.7 38.2 131.5 38.2Z" fill="currentColor"/><path d="M-6.7 28.9H27.3V30.9H-6.7Z" fill="currentColor"/><path d="M150.7 28.9H184.7V30.9H150.7Z" fill="currentColor"/><path d="M182.6 -96.6 186.7 -85.6 197.6 -81.6 186.7 -77.5 182.6 -66.6 178.6 -77.5 167.6 -81.6 178.6 -85.6Z" style="fill:var(--mark-spark,#c9a25e)"/></symbol>
+    <symbol id="og-mono" viewBox="-12.1 -156.6 206 206"><path d="M43.9 1.4Q35.3 1.4 28.3 -1.6Q21.2 -4.7 16.3 -10.1Q11.3 -15.5 8.6 -22.5Q5.9 -29.5 5.9 -37.4Q5.9 -47.2 9.7 -54.5Q13.4 -61.8 19.7 -66.7Q25.9 -71.5 33.4 -73.9Q40.8 -76.3 48.1 -76.3Q57 -76.3 64 -73.1Q71 -70 76 -64.6Q80.9 -59.2 83.5 -52.3Q86 -45.5 86 -38.3Q86 -29.9 82.7 -22.7Q79.3 -15.5 73.5 -10.1Q67.7 -4.7 60.1 -1.6Q52.4 1.4 43.9 1.4ZM48 -1.4Q55.2 -1.4 60.9 -5.3Q66.6 -9.1 69.9 -16.6Q73.2 -24.1 73.2 -34.8Q73.2 -46 69.6 -54.6Q65.9 -63.3 59.2 -68.3Q52.5 -73.2 43.3 -73.2Q31.5 -73.2 25.1 -64.9Q18.7 -56.5 18.7 -41.8Q18.7 -33.1 20.8 -25.7Q23 -18.4 26.9 -12.9Q30.9 -7.4 36.2 -4.4Q41.6 -1.4 48 -1.4ZM137.7 1.4Q127.2 1.4 119 -1.6Q110.8 -4.7 105.1 -10Q99.4 -15.4 96.4 -22.3Q93.5 -29.3 93.5 -37.3Q93.5 -46.1 97 -53.2Q100.5 -60.4 106.7 -65.5Q112.9 -70.7 121.3 -73.5Q129.7 -76.3 139.7 -76.3Q145.6 -76.3 151.3 -75.4Q157 -74.4 160.6 -72.6Q161.8 -72.1 162 -71.8Q162.1 -71.5 162.3 -69.8L163.8 -54.1Q163.8 -53.8 163.2 -53.6Q162.6 -53.5 162.4 -53.9Q161.4 -56.9 159.3 -60.4Q157.2 -63.8 154 -66.9Q150.7 -70 146.2 -72Q141.7 -74 135.9 -74Q127.6 -74 120.9 -69.8Q114.1 -65.6 110.2 -58Q106.2 -50.3 106.2 -39.6Q106.2 -31.3 108.6 -24.3Q111 -17.3 115.5 -11.9Q120 -6.5 126.4 -3.5Q132.7 -0.5 140.7 -0.5Q145.6 -0.5 148.6 -1.7Q151.6 -2.9 152.9 -6.1Q154.2 -9.2 154.2 -15.1Q154.2 -20.9 153.6 -23.6Q152.9 -26.3 150.3 -27.1Q147.6 -28 141.7 -28Q141 -28 141 -28.9Q141 -29.9 141.6 -29.9Q149.8 -29.4 156.3 -29.3Q162.9 -29.3 170.1 -29.6Q170.5 -29.6 170.7 -28.8Q170.7 -28.2 170.4 -28.1Q170.3 -28 170.1 -28Q167.8 -28.1 166.7 -27.2Q165.6 -26.3 165.3 -23.3Q165 -20.3 165 -13.9Q165 -10 165.3 -8Q165.5 -6.1 165.7 -5.2Q165.9 -4.3 165.9 -3.4Q165.9 -2.6 165.6 -2.4Q165.4 -2.2 164.5 -1.9Q158.2 -0.5 151.1 0.5Q144 1.4 137.7 1.4Z" fill="currentColor"/><path d="M160.9 -108.6 165 -97.6 175.9 -93.6 165 -89.5 160.9 -78.6 156.9 -89.5 145.9 -93.6 156.9 -97.6Z" style="fill:var(--mark-spark,#c9a25e)"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.46 1.66 6.34L3 29l6.85-1.79A12.94 12.94 0 0016 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.7c-1.96 0-3.78-.55-5.34-1.5l-.38-.23-4.07 1.07 1.08-3.97-.25-.41A10.69 10.69 0 015.3 16c0-5.9 4.8-10.7 10.7-10.7S26.7 10.1 26.7 16 21.9 26.7 16 26.7zm6.13-8c-.34-.17-1.99-.98-2.3-1.09-.3-.11-.53-.17-.75.17-.22.33-.86 1.08-1.06 1.31-.2.22-.39.25-.73.08-.34-.17-1.43-.53-2.72-1.68-1.01-.9-1.69-2-1.88-2.34-.2-.34-.02-.52.15-.69.16-.15.34-.4.51-.6.17-.2.23-.34.34-.56.11-.22.06-.42-.03-.59-.08-.17-.75-1.81-1.03-2.48-.27-.65-.55-.56-.75-.57-.19-.01-.41-.01-.64-.01-.22 0-.59.08-.9.41-.31.33-1.18 1.15-1.18 2.81 0 1.66 1.21 3.27 1.38 3.49.17.22 2.38 3.64 5.77 5.11.81.35 1.43.56 1.92.71.81.26 1.54.22 2.12.13.65-.1 1.99-.81 2.27-1.6.28-.79.28-1.46.2-1.6-.08-.14-.31-.22-.65-.39z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7 2 2 0 011.72 2z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s-7-7.58-7-13a7 7 0 0114 0c0 5.42-7 13-7 13z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14M6 17v2M18 17v2M4 13l2-6h12l2 6v4H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="14.5" r=".9" fill="currentColor"/><circle cx="16" cy="14.5" r=".9" fill="currentColor"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></symbol>
   </defs>
 </svg>
 
-<!-- ============================================================
-     HEADER
-     ============================================================ -->
-<header class="site" id="header">
+<div class="progress" aria-hidden="true"></div>
+
+<header class="site on-dark" id="header">
   <div class="wrap bar">
-    <a href="#top" class="brand" aria-label="OG Nails — Startseite">
-      <svg class="mark" aria-hidden="true"><use href="#og-mark"/></svg>
-      <span class="word">
-        <span class="name">OG <em>Nails</em></span>
-        <span class="loc">Simbach am Inn</span>
-      </span>
+    <a href="#top" class="brand" aria-label="OG Nails — zum Seitenanfang">
+      <svg class="wm" viewBox="0 0 208.4 138.7" role="img" aria-label="OG Nails"><use href="#og-wordmark"/></svg>
+      <span class="loc">Simbach am Inn</span>
     </a>
     <nav class="primary" aria-label="Hauptnavigation">
-      <a href="#leistungen">Leistungen</a>
+      <a href="#preise">Preise</a>
       <a href="#ueber-mich">Über mich</a>
-      <a href="#galerie">Galerie</a>
+      <a href="#galerie">Lookbook</a>
       <a href="#bewertungen">Bewertungen</a>
+      <a href="#faq">FAQ</a>
       <a href="#kontakt">Kontakt</a>
-      <a href="#kontakt" class="btn btn-rose" style="font-size: 14px; padding: 6px">
-        Termin buchen
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path class="arr" d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
+      <a class="btn btn-gold btn-sm js-wa" href="https://wa.me/4915238931238"><svg aria-hidden="true"><use href="#i-wa"/></svg>Termin anfragen</a>
     </nav>
-    <button class="menu-btn" aria-label="Menü" id="menuBtn"><span></span></button>
+    <nav class="lang" aria-label="Sprache · Язык">
+      <a href="./" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a>
+      <a href="ru/" hreflang="ru" lang="ru" aria-label="Русский">RU</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
   </div>
 </header>
 
 <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile Navigation">
-  <a href="#leistungen">Leistungen</a>
-  <a href="#ueber-mich">Über mich</a>
-  <a href="#galerie">Galerie</a>
-  <a href="#bewertungen">Bewertungen</a>
-  <a href="#kontakt">Kontakt</a>
-  <a href="https://wa.me/4915238931238" class="btn btn-rose" style="align-self:flex-start;margin-top:24px">Termin buchen via WhatsApp</a>
+  <a href="#preise"><i>01</i>Preise</a>
+  <a href="#ueber-mich"><i>02</i>Über mich</a>
+  <a href="#galerie"><i>03</i>Lookbook</a>
+  <a href="#bewertungen"><i>04</i>Bewertungen</a>
+  <a href="#faq"><i>05</i>FAQ</a>
+  <a href="#kontakt"><i>06</i>Kontakt</a>
+  <div class="m-cta">
+    <a class="btn btn-gold js-wa" href="https://wa.me/4915238931238"><svg aria-hidden="true"><use href="#i-wa"/></svg>Termin per WhatsApp</a>
+    <p class="m-note">Mo–Fr 9–16 Uhr · Münchner Str. 81 · Simbach am Inn</p>
+  </div>
 </nav>
 
-<!-- ============================================================
-     HERO
-     ============================================================ -->
+<main>
+<!-- HERO -->
 <section class="hero" id="top">
-  <div class="hero-bg">
-    <div class="glow a"></div>
-    <div class="glow b"></div>
-    <div class="lines"></div>
+  <div class="hero-bg" aria-hidden="true">
+    <picture>
+      <source media="(max-width:900px)" srcset="assets/ai/hero-poster-portrait.webp" width="810" height="1072">
+      <img class="hero-poster" src="assets/ai/hero-poster-1920.webp" srcset="assets/ai/hero-poster-1080.webp 1080w, assets/ai/hero-poster-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1072" fetchpriority="high">
+    </picture>
+    <video class="hero-video" id="heroVideo" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1" data-src-wide="assets/video/hero-wide.mp4" data-src-narrow="assets/video/hero-portrait.mp4"></video>
   </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+
   <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="eyebrow reveal">Nageldesign · Studio · Olga Görzen</span>
-      <h1 class="reveal d2">Nageldesign,<br>das man sieht —<br><em>und das hält.</em></h1>
-      <p class="lede hero-sub reveal d3">Persönliche Termine in einem warmen, ruhigen Studio in der Münchner Straße. Jedes Set wird individuell auf deine Nagelform abgestimmt — mit hochwertigen Materialien und über fünf Jahren Erfahrung.</p>
-      <div class="hero-ctas reveal d4">
-        <a href="https://wa.me/4915238931238?text=Hallo%20Olga,%20ich%20m%C3%B6chte%20einen%20Termin%20buchen." class="btn btn-rose">
-          Termin buchen
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path class="arr" d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="#leistungen" class="btn btn-ghost desktop-only">Leistungen ansehen</a>
-      </div>
-      <div class="hero-stats reveal d5">
-        <div class="stat">
-          <div class="num">5<em>+</em></div>
-          <div class="lbl">Jahre Erfahrung</div>
-        </div>
-        <div class="stat">
-          <div class="num">150<em>+</em></div>
-          <div class="lbl">Zufriedene Kundinnen</div>
-        </div>
-        <div class="stat">
-          <div class="num"><span class="stars">★★★★★</span></div>
-          <div class="lbl">5.0 Bewertung</div>
-        </div>
+    <div class="hero-copy" id="heroCopy">
+      <p class="eyebrow">Nagelstudio Olga Görzen · Simbach am Inn</p>
+      <h1 class="hero-title">
+        <span class="ln"><span>Nageldesign,</span></span>
+        <span class="ln"><span>das man sieht&nbsp;—</span></span>
+        <span class="ln"><span><em>und das hält.</em></span></span>
+      </h1>
+      <p class="lede">Maniküre, Gelverstärkung und individuelle Designs — persönlich, in Ruhe und abgestimmt auf deine Nagelform. Mit hochwertigen Materialien und über fünf Jahren Erfahrung.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold js-wa" href="https://wa.me/4915238931238"><svg aria-hidden="true"><use href="#i-wa"/></svg>Termin per WhatsApp</a>
+        <a class="btn btn-glass" href="#preise">Preise ansehen <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
 
-    <div class="hero-visual reveal d3">
-      <div class="photo frame"></div>
-      <div class="photo main"><img src="assets/nails-13.jpg" alt="Sanfte rosa Maniküre mit goldenen Sternen" loading="eager"/></div>
-      <div class="photo alt"><img src="assets/nails-03.jpg" alt="Französische Maniküre mit weißer Spitze"/></div>
+    <div class="stack" id="stack" aria-label="Arbeiten aus dem Studio">
+      <div class="layer s-back" data-speed="0.10" data-depth="10">
+        <div class="card"><img src="assets/web/nails-16-640.webp" alt="Milchweißes Ombré mit Goldglitzer auf Mandelnägeln" width="640" height="640" decoding="async"></div>
+      </div>
+      <div class="layer s-main" data-speed="-0.04" data-depth="18">
+        <div class="card" id="heroReel">
+          <img class="on" src="assets/web/nails-03-1080.webp" srcset="assets/web/nails-03-640.webp 640w, assets/web/nails-03-1080.webp 1080w" sizes="(max-width:900px) 70vw, 420px" alt="Weiße French Manicure auf langen Mandelnägeln" width="1080" height="1080">
+          <img data-src="assets/web/nails-47-1080.webp" alt="Lange Ballerina-Nägel mit milchweiß-babyblauem Ombré und Perlglanz" width="1080" height="1080">
+          <img data-src="assets/web/nails-17-1080.webp" alt="Mokkabraune Mandelnägel mit Glitzer-Akzent" width="1080" height="1080">
+          <img data-src="assets/web/nails-29-1080.webp" alt="Lange eckige Nägel mit weißem French und Strasssteinen, die Hände halten einen Kristallarmreif" width="1080" height="1080">
+          <img data-src="assets/web/nails-25-1080.webp" alt="Bordeauxrote Chrom-Nägel mit Folienakzent" width="1080" height="1080">
+          <img data-src="assets/web/nails-35-1080.webp" alt="Kirschrote Nägel mit silbernen Linien, Akzentnägel mit Goldglitzer" width="1080" height="1080">
+        </div>
+      </div>
+      <div class="layer s-front" data-speed="-0.2" data-depth="30">
+        <div class="card"><img src="assets/web/nails-01-640.webp" alt="Rosa Gelnägel mit feinen goldenen Sternen" width="640" height="640" decoding="async"></div>
+      </div>
+      <div class="layer s-tag" data-speed="-0.28" data-depth="38"><svg aria-hidden="true"><use href="#i-spark"/></svg>Echte Arbeiten aus dem Studio</div>
     </div>
   </div>
 
-  <div class="scroll-cue"><span>scrollen</span><span class="line"></span></div>
+  <div class="hero-foot">
+    <div class="wrap foot-row">
+      <div class="fact"><b>5<i>+</i></b><span>Jahre Erfahrung</span></div>
+      <div class="fact"><b>150<i>+</i></b><span>zufriedene Kundinnen</span></div>
+      <div class="fact"><b>5.0 <span class="stars" aria-hidden="true">★★★★★</span></b><span>Bewertung</span></div>
+      <div class="fact live"><span class="status" data-status><i></i><span class="status-txt">Mo–Fr 9–16 Uhr geöffnet</span></span><span>Münchner Str. 81 · Parkplätze vor der Tür</span></div>
+    </div>
+  </div>
 </section>
 
-<!-- ============================================================
-     MARQUEE
-     ============================================================ -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Maniküre <i class="dot"></i></span>
-    <span>Gelverstärkung <i class="dot"></i></span>
-    <span>French <i class="dot"></i></span>
-    <span>Chrom &amp; Glanz <i class="dot"></i></span>
-    <span>Individuelles Design <i class="dot"></i></span>
-    <span>Nagelverlängerung <i class="dot"></i></span>
-    <span>Maniküre <i class="dot"></i></span>
-    <span>Gelverstärkung <i class="dot"></i></span>
-    <span>French <i class="dot"></i></span>
-    <span>Chrom &amp; Glanz <i class="dot"></i></span>
-    <span>Individuelles Design <i class="dot"></i></span>
-    <span>Nagelverlängerung <i class="dot"></i></span>
+    <span>Maniküre</span><span>Gelverstärkung</span><span>French</span><span>Chrom &amp; Glitzer</span><span>Individuelles Design</span><span>Nagelverlängerung</span>
+    <span>Maniküre</span><span>Gelverstärkung</span><span>French</span><span>Chrom &amp; Glitzer</span><span>Individuelles Design</span><span>Nagelverlängerung</span>
   </div>
 </div>
 
-<!-- ============================================================
-     LEISTUNGEN
-     ============================================================ -->
-<section id="leistungen" class="section-tan">
+<!-- PREISE -->
+<section id="preise" class="prices">
+  <div class="prices-bg" aria-hidden="true">
+    <img src="assets/ai/silk-1920.webp" srcset="assets/ai/silk-1080.webp 1080w, assets/ai/silk-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1072" loading="lazy" decoding="async">
+  </div>
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Leistungen &amp; Preise</span>
-      <h2>Eine kleine Karte — <em>für deine Hände.</em></h2>
-      <p class="lede" style="text-align:center">Klassische Pflege, sauber gearbeitete Gelverstärkung und persönliches Design. Termine ab 30 Minuten — Beratung ist immer inklusive.</p>
+    <div class="head center">
+      <p class="eyebrow rv">Leistungen &amp; Preise</p>
+      <h2 class="rv d1">Klare Preise. <em>Kein Kleingedrucktes.</em></h2>
+      <p class="lede rv d2">Klassische Pflege, sauber gearbeitete Gelverstärkung und persönliches Design. Tippe einen Preis an — dann ist deine WhatsApp-Nachricht schon fertig.</p>
     </div>
 
-    <div class="menu-card reveal d2">
-      <div class="menu-section">
-        <div class="menu-section-title">
-          <span class="n">i.</span>
-          <h3>Maniküre</h3>
-        </div>
-        <div class="menu-row">
-          <span class="name">Klassische Maniküre</span>
-          <span class="desc">— pflegend, in Ruhe</span>
-          <span class="leader"></span>
-          <span class="price">30 €</span>
-        </div>
-      </div>
+    <div class="price-stage">
+      <div class="arch-float af-left" data-speed="0.12" aria-hidden="true"><div class="arch"><img src="assets/web/nails-17-640.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div></div>
+      <div class="arch-float af-right" data-speed="-0.1" aria-hidden="true"><div class="arch"><img src="assets/web/nails-23-640.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div></div>
 
-      <div class="menu-section">
-        <div class="menu-section-title">
-          <span class="n">ii.</span>
-          <h3>Maniküre mit Gelverstärkung</h3>
-        </div>
-        <div class="menu-row">
-          <span class="name">Kurz / Mittel</span>
-          <span class="leader"></span>
-          <span class="price">55 €</span>
-        </div>
-        <div class="menu-row">
-          <span class="name">Lang</span>
-          <span class="leader"></span>
-          <span class="price">60 €</span>
-        </div>
-        <div class="menu-row">
-          <span class="name">+ Farbe · Kurz</span>
-          <span class="leader"></span>
-          <span class="price">60 €</span>
-        </div>
-        <div class="menu-row">
-          <span class="name">+ Farbe · Lang</span>
-          <span class="leader"></span>
-          <span class="price">65 €</span>
-        </div>
-        <div class="menu-row">
-          <span class="name">+ Design · Kurz</span>
-          <span class="desc">— French, Chrom, Glitzer, Motiv</span>
-          <span class="leader"></span>
-          <span class="price">65 €</span>
-        </div>
-        <div class="menu-row">
-          <span class="name">+ Design · Lang</span>
-          <span class="leader"></span>
-          <span class="price">70 €</span>
-        </div>
-      </div>
+      <div class="menu-card rv d2" id="menu">
+        <div class="menu-title"><svg aria-hidden="true"><use href="#og-mono"/></svg><span>Preisliste</span></div>
+        <table>
+          <caption>Maniküre &amp; Gel</caption>
+          <thead><tr><th scope="col"><span class="sr">Leistung</span></th><th scope="col">kurz–mittel</th><th scope="col">lang</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row"><b>Komplette Maniküre</b><small>pflegend, in Ruhe</small></th>
+              <td colspan="2"><button class="pr" type="button" data-o="Maniküre komplett — 30 €">30 €</button></td>
+            </tr>
+            <tr>
+              <th scope="row"><b>Maniküre + Gelverstärkung</b><small>stabil, natürlich, langanhaltend</small></th>
+              <td><button class="pr" type="button" data-o="Gelverstärkung · kurz–mittel — 55 €">55 €</button></td>
+              <td><button class="pr" type="button" data-o="Gelverstärkung · lang — 60 €">60 €</button></td>
+            </tr>
+            <tr>
+              <th scope="row"><b>+ Farbe / einfaches Design</b><small>Maniküre + Gelverstärkung inklusive</small></th>
+              <td><button class="pr" type="button" data-o="Gel + Farbe / einfaches Design · kurz–mittel — 60 €">60 €</button></td>
+              <td><button class="pr" type="button" data-o="Gel + Farbe / einfaches Design · lang — 65 €">65 €</button></td>
+            </tr>
+            <tr>
+              <th scope="row"><b>+ aufwändiges Design</b><small>Maniküre + Gelverstärkung inklusive</small></th>
+              <td><button class="pr" type="button" data-o="Gel + aufwändiges Design · kurz–mittel — 65 €">65 €</button></td>
+              <td><button class="pr" type="button" data-o="Gel + aufwändiges Design · lang — 70 €">70 €</button></td>
+            </tr>
+          </tbody>
+        </table>
 
-      <div class="menu-section">
-        <div class="menu-section-title">
-          <span class="n">iii.</span>
-          <h3>Erweiterungen</h3>
-        </div>
-        <div class="menu-row">
-          <span class="name">Nagelverlängerung</span>
-          <span class="desc">— als Aufpreis zu jeder Behandlung</span>
-          <span class="leader"></span>
-          <span class="price"><em>+</em>10 €</span>
-        </div>
-        <div class="menu-row">
-          <span class="name">Nagelreparatur</span>
-          <span class="desc">— pro Nagel</span>
-          <span class="leader"></span>
-          <span class="price">5 €</span>
-        </div>
-      </div>
+        <table class="sub">
+          <caption>Extras</caption>
+          <tbody>
+            <tr>
+              <th scope="row"><b>Nagelverlängerung</b><small>Aufpreis zur gewählten Leistung</small></th>
+              <td colspan="2"><button class="pr" type="button" data-x="1">+10 €</button></td>
+            </tr>
+            <tr>
+              <th scope="row"><b>Nagelreparatur</b><small>außerhalb der Garantiezeit, pro Nagel</small></th>
+              <td colspan="2"><button class="pr" type="button" data-o="Nagelreparatur — 5 € pro Nagel">5 €</button></td>
+            </tr>
+          </tbody>
+        </table>
 
-      <div class="menu-extras">
-        <span class="pill"><em>✦</em> Beratung kostenlos</span>
-        <span class="pill"><em>✦</em> Stornierung bis 24h vorher</span>
+        <div class="pills"><span><svg aria-hidden="true"><use href="#i-spark"/></svg>Persönliche Beratung inklusive</span><span><svg aria-hidden="true"><use href="#i-spark"/></svg>Stornierung bis 24 h vorher</span></div>
+        <p class="menu-hint" id="menuHint">Preis antippen — deine Auswahl erscheint unten mit fertiger WhatsApp-Nachricht.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-     ÜBER MICH
-     ============================================================ -->
-<section id="ueber-mich">
+<!-- STORY (scroll zoom) -->
+<section class="story" id="studio" aria-label="Fünf Jahre. Ein Stuhl. Volle Aufmerksamkeit.">
+  <div class="story-pin">
+    <div class="story-media"><img src="assets/web/nails-27-1080.webp" alt="" width="1080" height="1080" loading="lazy" decoding="async"></div>
+    <p class="story-lines" aria-hidden="true"><span>Fünf Jahre.</span><span>Ein Stuhl.</span><span>Volle Aufmerksamkeit.</span></p>
+  </div>
+</section>
+
+<!-- ÜBER MICH -->
+<section id="ueber-mich" class="about">
   <div class="wrap">
+    <p class="eyebrow rv">Über mich</p>
+    <p class="statement" id="statement">Bei mir bekommst du keinen Fließbandtermin. Wir nehmen uns Zeit, sprechen über deine Nagelform und deinen Alltag — und finden die richtige Lösung, ob dezente Pflege oder ein auffälliges Set.</p>
+
     <div class="about-grid">
-      <div class="about-work reveal">
-        <div class="aw-photo aw-a"><img src="assets/nails-08.jpg" alt="Nude Nägel mit goldenen Ornamenten — OG Nails"/></div>
-        <div class="aw-photo aw-b"><img src="assets/nails-02.jpg" alt="Rotes French über nudefarbenem Bett — OG Nails"/></div>
-        <div class="aw-photo aw-c"><img src="assets/nails-11.jpg" alt="Helles Rosa mit goldenen Sternen — OG Nails"/></div>
-        <span class="aw-tag"><i></i>Arbeiten aus dem Studio</span>
+      <div class="arches" aria-hidden="true">
+        <div class="layer ar1" data-speed="0.06"><div class="arch"><img src="assets/web/nails-24-640.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div></div>
+        <div class="layer ar2" data-speed="-0.08"><div class="arch"><img src="assets/web/nails-28-640.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div></div>
+        <div class="layer ar3" data-speed="-0.16"><div class="arch"><img src="assets/web/nails-18-640.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div></div>
+        <svg class="ar-mark" aria-hidden="true"><use href="#og-mono"/></svg>
       </div>
-      <div class="about-text reveal d2">
-        <span class="eyebrow">Über mich</span>
-        <h2 style="margin-top:14px">Fünf Jahre.<br>Ein Stuhl. <em>Volle Aufmerksamkeit.</em></h2>
-        <p class="lede" style="margin-top:24px">Bei OG Nails bekommst du keinen Fließbandtermin: Wir nehmen uns Zeit, sprechen über deine Nagelform und deinen Alltag, und finden die richtige Lösung — egal ob dezente Pflege oder ein auffälliges Set. Die Arbeit zählt, nicht das Tempo.</p>
-        <p class="lede">Ich arbeite ausschließlich mit hochwertigen Materialien, die deine Naturnägel schonen und lange halten. Mein Anspruch ist einfach: Du sollst dich beim Reingehen wohlfühlen — und beim Rausgehen noch ein bisschen wohler.</p>
-
-        <div class="usps">
-          <div class="usp">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l2.39 5.18L20 8.27l-4 3.9.94 5.83L12 15l-4.94 3 .94-5.83-4-3.9 5.61-1.09L12 2z"/></svg>
-            <h4>5+ Jahre</h4>
-            <p>Erfahrung mit Hand- und Naturnagelpflege seit 2020.</p>
-          </div>
-          <div class="usp">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 4c-3 0-5 2-5 5 0 4 5 11 5 11s5-7 5-11c0-3-2-5-5-5z"/><circle cx="12" cy="9" r="2"/></svg>
-            <h4>Individuell</h4>
-            <p>Jedes Set wird auf deine Nagelform &amp; deinen Stil abgestimmt.</p>
-          </div>
-          <div class="usp">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8l9-5 9 5-9 5-9-5z"/><path d="M3 14l9 5 9-5"/></svg>
-            <h4>Hochwertig</h4>
-            <p>Markenprodukte, schonende Technik, lange Haltbarkeit.</p>
-          </div>
+      <div class="about-text">
+        <h2 class="rv">Hallo, ich bin <em>Olga.</em></h2>
+        <p class="lede rv d1">Ich bin die Inhaberin von OG Nails in Simbach am Inn — und seit über fünf Jahren ist Nageldesign meine Leidenschaft.</p>
+        <p class="lede rv d2">Ich arbeite mit hochwertigen Materialien, die deine Naturnägel schonen und lange halten. Mein Anspruch ist einfach: Du sollst dich beim Reingehen wohlfühlen — und beim Rausgehen noch ein bisschen wohler.</p>
+        <ol class="usps">
+          <li class="rv"><i>01</i><div><h3>5+ Jahre Erfahrung</h3><p>Handwerk, das man sieht — und das wochenlang hält.</p></div></li>
+          <li class="rv d1"><i>02</i><div><h3>Individuell</h3><p>Von schlicht-elegant bis kreativ verspielt — abgestimmt auf dich.</p></div></li>
+          <li class="rv d2"><i>03</i><div><h3>Hochwertig</h3><p>Geprüfte, sichere Produkte für Nägel, die in Form bleiben.</p></div></li>
+        </ol>
+        <div class="facts rv d2">
+          <span><svg aria-hidden="true"><use href="#i-car"/></svg>Kostenlose Parkplätze vor der Tür</span>
+          <span><svg aria-hidden="true"><use href="#i-clock"/></svg>Mo–Fr 9–16 Uhr</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-     GALERIE
-     ============================================================ -->
-<section id="galerie" class="section-tan">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Galerie · Aktuelle Arbeiten</span>
-      <h2>Lieblingssets <em>aus dem Studio.</em></h2>
-    </div>
-    <div class="gallery reveal d2">
-      <a class="g g1" href="#"><img src="assets/nails-01.jpg" alt="Rosa Maniküre mit Glitzerakzent und feinem Design"/></a>
-      <a class="g g2" href="#"><img src="assets/nails-02.jpg" alt="Rotes French mit nudefarbenem Bett"/></a>
-      <a class="g g3" href="#"><img src="assets/nails-04.jpg" alt="Rosa Maniküre mit silbernem Leoparden-Akzent"/></a>
-      <a class="g g4" href="#"><img src="assets/nails-05.jpg" alt="Nude-Tone mit Leoparden-French in Braun"/></a>
-      <a class="g g5" href="#"><img src="assets/nails-08.jpg" alt="Nude-Nägel mit goldenen Ornamenten"/></a>
-      <a class="g g6" href="#"><img src="assets/nails-11.jpg" alt="Helles Rosa mit goldenen Sternen"/></a>
-    </div>
-    <p style="text-align:center;margin-top:36px;font-size:13px;color:var(--mocha-soft);letter-spacing:.04em">
-      Mehr Sets auf Instagram <a href="https://instagram.com/ognails.simbach" style="color:var(--rose-deep);font-weight:600;border-bottom:1px solid var(--rose);padding-bottom:1px">@ognails.simbach</a>
-    </p>
-  </div>
-</section>
-
-<!-- ============================================================
-     BEWERTUNGEN
-     ============================================================ -->
-<section id="bewertungen">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Bewertungen · 5.0</span>
-      <h2>Was Kundinnen <em>sagen.</em></h2>
-    </div>
-
-    <div class="review-grid">
-      <article class="review reveal">
-        <div class="stars">★★★★★</div>
-        <p class="quote">Olga ist die beste! Super liebenswert, nimmt sich Zeit und das Ergebnis hält ewig. Ich gehe nirgendwo anders mehr hin.</p>
-        <div class="person">
-          <div class="avatar">S</div>
-          <div class="who">
-            <span class="n">sylviai.1</span>
-            <span class="h">Stammkundin · Simbach</span>
-          </div>
+<!-- LOOKBOOK -->
+<section id="galerie" class="gal" aria-labelledby="gal-title">
+  <div class="gal-pin">
+    <div class="wrap gal-top">
+      <div>
+        <p class="eyebrow">Lookbook · echte Arbeiten aus dem Studio</p>
+        <h2 id="gal-title">Lieblingssets <em>zum Inspirieren.</em></h2>
+      </div>
+      <div class="gal-tools">
+        <div class="chips" role="group" aria-label="Lookbook filtern">
+          <button type="button" class="chip" data-f="top" aria-pressed="true">Highlights</button>
+          <button type="button" class="chip" data-f="all" aria-pressed="false">Alle</button>
+          <button type="button" class="chip" data-f="nude" aria-pressed="false">Nude &amp; French</button>
+          <button type="button" class="chip" data-f="farbe" aria-pressed="false">Farbe</button>
+          <button type="button" class="chip" data-f="glitzer" aria-pressed="false">Glitzer &amp; Chrom</button>
+          <button type="button" class="chip" data-f="design" aria-pressed="false">Design</button>
         </div>
-      </article>
-      <article class="review reveal d2">
-        <div class="stars">★★★★★</div>
-        <p class="quote">Tolle Atmosphäre, sehr entspannt und der Preis ist absolut fair für die Qualität. Designs sind genau wie besprochen — danke!</p>
-        <div class="person">
-          <div class="avatar">A</div>
-          <div class="who">
-            <span class="n">alexee_92</span>
-            <span class="h">Empfehlung · Braunau</span>
-          </div>
-        </div>
-      </article>
-      <article class="review reveal d3">
-        <div class="stars">★★★★★</div>
-        <p class="quote">Endlich Nägel, die so aussehen, wie ich sie auf Instagram sehe. Olga hört wirklich zu — und arbeitet super sauber.</p>
-        <div class="person">
-          <div class="avatar">L</div>
-          <div class="who">
-            <span class="n">Laura M.</span>
-            <span class="h">Neukundin · Pocking</span>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     KONTAKT
-     ============================================================ -->
-<section id="kontakt" class="section-tan">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Kontakt &amp; Termin</span>
-      <h2>Schreib mir <em>einen kurzen Gruß.</em></h2>
-      <p class="lede" style="text-align:center">Am schnellsten geht's per WhatsApp — du kannst auch das Formular nutzen. Ich melde mich meist innerhalb von wenigen Stunden zurück.</p>
-    </div>
-
-    <div class="contact-grid">
-      <div class="reveal">
-        <h3 style="font-size:22px">Studio Simbach</h3>
-        <div class="info-list">
-          <div class="info">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s-7-7.58-7-13a7 7 0 0114 0c0 5.42-7 13-7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
-            <div class="t">
-              <div class="lbl">Adresse</div>
-              <div class="v">Münchner Str. 81<br>84359 Simbach am Inn</div>
-            </div>
-          </div>
-          <div class="info">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7 2 2 0 011.72 2z"/></svg></span>
-            <div class="t">
-              <div class="lbl">Telefon · WhatsApp</div>
-              <div class="v"><a href="tel:+4915238931238">+49 1523 8931238</a></div>
-            </div>
-          </div>
-          <div class="info">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-            <div class="t">
-              <div class="lbl">E-Mail</div>
-              <div class="v"><a href="mailto:og.nails.simbach@gmail.com">og.nails.simbach@gmail.com</a></div>
-            </div>
-          </div>
-          <div class="info">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
-            <div class="t">
-              <div class="lbl">Instagram</div>
-              <div class="v"><a href="https://instagram.com/ognails.simbach">@ognails.simbach</a></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="hours">
-          <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mocha-soft);margin-bottom:14px;font-weight:600">Öffnungszeiten</div>
-          <div class="row"><span>Montag – Freitag</span><span>09:00 – 16:00</span></div>
-          <div class="row closed"><span>Samstag</span><span>geschlossen</span></div>
-          <div class="row closed"><span>Sonntag</span><span>geschlossen</span></div>
+        <div class="gal-nav">
+          <button type="button" id="galPrev" aria-label="Vorherige Bilder"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+          <button type="button" id="galNext" aria-label="Nächste Bilder"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
       </div>
+    </div>
+    <div class="track" id="track">
+      <button type="button" class="shot" data-top data-c="design"><img src="assets/web/nails-29-640.webp" alt="Lange eckige Nägel mit weißem French und Strasssteinen, die Hände halten einen Kristallarmreif" width="640" height="640" loading="lazy" decoding="async"><span class="cap">French mit Strasssteinen</span></button>
+      <button type="button" class="shot" data-top data-c="farbe"><img src="assets/web/nails-17-640.webp" alt="Mokkabraune Mandelnägel mit Glitzer-Akzent" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Mokka mit Glitzer-Akzent</span></button>
+      <button type="button" class="shot" data-top data-c="design"><img src="assets/web/nails-47-640.webp" alt="Lange Ballerina-Nägel mit milchweiß-babyblauem Ombré und Perlglanz" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Babyblau-Ombré mit Perlglanz</span></button>
+      <button type="button" class="shot" data-top data-c="nude"><img src="assets/web/nails-03-640.webp" alt="Weiße French Manicure auf langen Mandelnägeln" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Klassisches French, Mandelform</span></button>
+      <button type="button" class="shot" data-top data-c="design"><img src="assets/web/nails-35-640.webp" alt="Kirschrote Nägel mit silbernen Linien, Akzentnägel mit Goldglitzer" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Kirschrot mit Silberlinien &amp; Goldglitzer</span></button>
+      <button type="button" class="shot" data-top data-c="glitzer"><img src="assets/web/nails-16-640.webp" alt="Milchweißes Ombré mit Goldglitzer auf Mandelnägeln" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Milchweißes Ombré mit Goldglitzer</span></button>
+      <button type="button" class="shot" data-top data-c="design"><img src="assets/web/nails-48-640.webp" alt="Schwarze Nägel kombiniert mit Leopardenmuster auf Nude" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Leo-Print &amp; Schwarz</span></button>
+      <button type="button" class="shot" data-top data-c="design"><img src="assets/web/nails-30-640.webp" alt="Royalblaue Nägel mit blauem Glitzer und weißer Schleife mit Stein" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Royalblau mit Glitzer &amp; Schleife</span></button>
+      <button type="button" class="shot" data-top data-c="design"><img src="assets/web/nails-27-640.webp" alt="Nudefarbene Mandelnägel mit Leo-Akzent zwischen weißen Blüten" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Nude mit Leo-Akzent</span></button>
+      <button type="button" class="shot" data-top data-c="design"><img src="assets/web/nails-34-640.webp" alt="Zartrosa eckige Nägel mit goldenem Rand und schwarzer French-Spitze" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Rosé mit Gold- &amp; Schwarz-French</span></button>
+      <button type="button" class="shot" data-top data-c="glitzer"><img src="assets/web/nails-25-640.webp" alt="Bordeauxrote Chrom-Nägel mit Folienakzent" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Bordeaux-Chrom mit Folie</span></button>
+      <button type="button" class="shot" data-top data-c="design"><img src="assets/web/nails-54-640.webp" alt="Nude-Nägel mit schwarzem Punkt- und Linien-Design" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Nude mit Punkt- &amp; Linien-Design</span></button>
+      <button type="button" class="shot" data-top data-c="farbe"><img src="assets/web/nails-44-640.webp" alt="Fliederfarbene Nägel mit Perlglanz" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Flieder mit Perlglanz</span></button>
+      <button type="button" class="shot" data-top data-c="design"><img src="assets/web/nails-49-640.webp" alt="Milchweiße Nägel mit Glitzer und gemaltem Herz" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Milchweiß mit Herz &amp; Glitzer</span></button>
+      <button type="button" class="shot" data-top data-c="farbe"><img src="assets/web/nails-13-640.webp" alt="Kobaltblaue Nägel mit Glitzer und Schmetterlings-Motiv" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Kobaltblau mit Glitzer &amp; Motiv</span></button>
+      <button type="button" class="shot" data-top data-c="design"><img src="assets/web/nails-52-640.webp" alt="Nude-Nägel mit schwarzem French, Streifen und Glitzer" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Schwarzes French mit Streifen</span></button>
+      <button type="button" class="shot" data-top data-c="farbe"><img src="assets/web/nails-45-640.webp" alt="Leuchtend rote Gelnägel" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Klassisches Rot</span></button>
+      <button type="button" class="shot" data-top data-c="design"><img src="assets/web/nails-23-640.webp" alt="Lange Mandelnägel mit Leoparden-Spitzen" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Leo-Tips, lang</span></button>
+      <button type="button" class="shot" data-top data-c="design"><img src="assets/web/nails-40-640.webp" alt="Nude-Nägel mit schwarzem Swoosh und Silberlinie" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Nude mit schwarzem Swoosh</span></button>
+      <button type="button" class="shot" data-top data-c="glitzer"><img src="assets/web/nails-50-640.webp" alt="Perlweiße Chrom-Nägel in eckiger Form" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Perlweiß-Chrom</span></button>
+      <button type="button" class="shot" data-c="nude"><img src="assets/web/nails-31-640.webp" alt="Klassisches weißes French auf eckigen Nägeln" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Klassisches French, eckig</span></button>
+      <button type="button" class="shot" data-c="glitzer"><img src="assets/web/nails-36-640.webp" alt="Schwarze Glitzernägel" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Schwarzer Glitzer</span></button>
+      <button type="button" class="shot" data-c="nude"><img src="assets/web/nails-24-640.webp" alt="Kurze, zartrosa Nude-Nägel" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Zartes Rosé, kurz &amp; natürlich</span></button>
+      <button type="button" class="shot" data-c="design"><img src="assets/web/nails-42-640.webp" alt="Nude-Nägel mit gemalten Herbstblüten" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Herbstblüten auf Nude</span></button>
+      <button type="button" class="shot" data-c="design"><img src="assets/web/nails-01-640.webp" alt="Rosa Gelnägel mit feinen goldenen Sternen" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Rosa mit goldenen Sternen</span></button>
+      <button type="button" class="shot" data-c="glitzer"><img src="assets/web/nails-33-640.webp" alt="Champagnerfarbene Glitzernägel" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Champagner-Glitzer</span></button>
+      <button type="button" class="shot" data-c="farbe"><img src="assets/web/nails-21-640.webp" alt="Schwarz matte Nägel und blaugraues Glitzer-Ombré" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Schwarz matt &amp; Glitzer-Ombré</span></button>
+      <button type="button" class="shot" data-c="design"><img src="assets/web/nails-37-640.webp" alt="Milchweiße Nägel mit feinem floralem Akzent" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Milchweiß mit floralem Akzent</span></button>
+      <button type="button" class="shot" data-c="glitzer"><img src="assets/web/nails-15-640.webp" alt="Rosa Glitzernägel mit weißen Schneeflocken" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Rosé-Glitzer mit Schneeflocken</span></button>
+      <button type="button" class="shot" data-c="farbe"><img src="assets/web/nails-51-640.webp" alt="Violette Gelnägel mit Glanz" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Violett, glänzend</span></button>
+      <button type="button" class="shot" data-c="nude"><img src="assets/web/nails-18-640.webp" alt="Weiße French Manicure auf eckigen Nägeln mit Strass" width="640" height="640" loading="lazy" decoding="async"><span class="cap">French, eckig, mit Strass</span></button>
+      <button type="button" class="shot" data-c="design"><img src="assets/web/nails-46-640.webp" alt="Mauve-Nägel mit schwarzem Ornament, Silberstreifen und Glitzer" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Mauve mit Ornament &amp; Glitzer</span></button>
+      <button type="button" class="shot" data-c="design"><img src="assets/web/nails-20-640.webp" alt="Rote Nägel mit weiß gestreiftem Akzent und Glitzer" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Rot mit Streifen-Design</span></button>
+      <button type="button" class="shot" data-c="nude"><img src="assets/web/nails-39-640.webp" alt="Rosé-French auf langen eckigen Nägeln" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Rosé-French, lang</span></button>
+      <button type="button" class="shot" data-c="glitzer"><img src="assets/web/nails-14-640.webp" alt="Dunkelrote Nägel mit Glitzer-Akzent" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Dunkelrot mit Glitzer</span></button>
+      <button type="button" class="shot" data-c="design"><img src="assets/web/nails-41-640.webp" alt="Blaue Nägel mit Glitzer und floralem Akzent" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Blau mit Glitzer &amp; Blütenakzent</span></button>
+      <button type="button" class="shot" data-c="farbe"><img src="assets/web/nails-09-640.webp" alt="Fliederfarbene Gelnägel mit Glanz" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Flieder, glänzend</span></button>
+      <button type="button" class="shot" data-c="glitzer"><img src="assets/web/nails-32-640.webp" alt="Karamell- und kupferfarbene Glitzernägel" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Karamell- &amp; Kupferglitzer</span></button>
+      <button type="button" class="shot" data-c="nude"><img src="assets/web/nails-02-640.webp" alt="Rote French Tips auf nudefarbenem Gel" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Rotes French auf Nude</span></button>
+      <button type="button" class="shot" data-c="farbe"><img src="assets/web/nails-43-640.webp" alt="Bordeauxrote Nägel mit Glitzer-Akzent" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Bordeaux mit Glitzer</span></button>
+      <button type="button" class="shot" data-c="glitzer"><img src="assets/web/nails-22-640.webp" alt="Anthrazitfarbene Chrom-Nägel mit Glitzer" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Anthrazit-Chrom mit Glitzer</span></button>
+      <button type="button" class="shot" data-c="design"><img src="assets/web/nails-28-640.webp" alt="Nudefarbene Nägel mit feinem Blüten-Design" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Nude mit Blüten-Design</span></button>
+      <button type="button" class="shot" data-c="glitzer"><img src="assets/web/nails-53-640.webp" alt="Pinke Nägel mit Glitzer und Perlglanz" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Pink mit Glitzer &amp; Perlglanz</span></button>
+      <button type="button" class="shot" data-c="nude"><img src="assets/web/nails-26-640.webp" alt="Pfirsich-rosa glänzende Mandelnägel" width="640" height="469" loading="lazy" decoding="async"><span class="cap">Pfirsich-Rosé, glänzend</span></button>
+      <button type="button" class="shot" data-c="design"><img src="assets/web/nails-38-640.webp" alt="Nägel mit weißem Marmor-Design und grafischem Akzent" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Marmor-Weiß mit Grafik-Akzent</span></button>
+      <button type="button" class="shot" data-c="glitzer"><img src="assets/web/nails-11-640.webp" alt="Hellrosa Nägel mit goldenen Sternen und Chrom-Schimmer" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Hellrosa mit Chrom-Schimmer</span></button>
+      <button type="button" class="shot" data-c="design"><img src="assets/web/nails-19-640.webp" alt="Nude-Nägel mit Leo-Punkten, Goldperlen und schwarzer Spitze" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Nude mit Leo-Punkten &amp; Goldperlen</span></button>
+      <button type="button" class="shot" data-c="farbe"><img src="assets/web/nails-12-640.webp" alt="Neongelbe und Chrom-Nägel in eckiger Form" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Neongelb &amp; Chrom</span></button>
+      <button type="button" class="shot" data-c="nude"><img src="assets/web/nails-05-640.webp" alt="Nude-Nägel mit Leoparden-French" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Leo-French auf Nude</span></button>
+      <button type="button" class="shot" data-c="glitzer"><img src="assets/web/nails-07-640.webp" alt="Dunkelgrüne Glitzernägel mit Blütendetail" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Tannengrün mit Glitzer</span></button>
+      <button type="button" class="shot" data-c="design"><img src="assets/web/nails-10-640.webp" alt="Zartrosa Nägel mit Glitzer- und Blütenakzent" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Zartrosa mit Glitzer &amp; Blüte</span></button>
+      <button type="button" class="shot" data-c="design"><img src="assets/web/nails-08-640.webp" alt="Nude-Nägel mit Goldfolie" width="640" height="1136" loading="lazy" decoding="async"><span class="cap">Nude mit Goldfolie</span></button>
+      <button type="button" class="shot" data-c="design"><img src="assets/web/nails-04-640.webp" alt="Rosa Gelnägel mit silbernem Leoparden-Akzent" width="640" height="640" loading="lazy" decoding="async"><span class="cap">Rosé mit Silber-Leo-Akzent</span></button>
+    </div>
+    <p class="gal-more">Neue Sets jede Woche auf Instagram <a href="https://instagram.com/ognails.simbach" target="_blank" rel="noopener">@ognails.simbach</a> und <a href="https://www.facebook.com/olga.gerzen.1" target="_blank" rel="noopener">Facebook</a></p>
+  </div>
+</section>
 
-      <form class="booking reveal d2" id="bookForm" novalidate>
-        <div class="row">
-          <label>Name
-            <input type="text" name="name" required placeholder="Dein Name"/>
-          </label>
-          <label>Telefon
-            <input type="tel" name="tel" required placeholder="z. B. 0151 …"/>
-          </label>
-        </div>
-        <div class="row">
-          <label>E-Mail
-            <input type="email" name="email" required placeholder="du@beispiel.de"/>
-          </label>
-          <label>Wunschtermin
-            <input type="date" name="date" required/>
-          </label>
-        </div>
-        <label>Leistung
-          <select name="service" required>
-            <option value="">Bitte wählen …</option>
-            <option>Klassische Maniküre (30 €)</option>
-            <option>Maniküre + Gelverstärkung kurz/mittel (55 €)</option>
-            <option>Maniküre + Gelverstärkung lang (60 €)</option>
-            <option>+ Farbe (kurz 60 € / lang 65 €)</option>
-            <option>+ Design (kurz 65 € / lang 70 €)</option>
-            <option>Nagelverlängerung (+10 €)</option>
-            <option>Nagelreparatur (5 €)</option>
-            <option>Beratungstermin</option>
-          </select>
-        </label>
-        <label>Nachricht
-          <textarea name="message" placeholder="Wünsche, Inspiration, Allergien …"></textarea>
-        </label>
-        <div class="submit">
-          <button type="submit" class="btn btn-rose">
-            Termin anfragen
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path class="arr" d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-          <a href="https://wa.me/4915238931238" class="btn btn-ghost">Lieber per WhatsApp</a>
-        </div>
-        <p class="note" id="formNote">Mit dem Absenden stimmst du der Kontaktaufnahme zu. Deine Daten werden ausschließlich zur Terminanfrage verwendet.</p>
-      </form>
+<!-- ABLAUF -->
+<section class="steps-band" id="ablauf">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow rv">So einfach geht's</p>
+      <h2 class="rv d1">In drei Schritten <em>zu deinem Set.</em></h2>
+    </div>
+    <ol class="steps" id="steps">
+      <li class="step rv"><span class="n">1</span><h3>Schreib mir per WhatsApp</h3><p>Mit Wunschleistung und Wunschtag. Tipp: Tippe in der <a href="#preise">Preisliste</a> einen Preis an — dann ist die Nachricht schon vorformuliert.</p><a class="step-link js-wa" href="https://wa.me/4915238931238"><svg aria-hidden="true"><use href="#i-wa"/></svg>Jetzt schreiben</a></li>
+      <li class="step rv d1"><span class="n">2</span><h3>Wir besprechen dein Set</h3><p>Form, Länge, Farbe, Design: Ich berate dich persönlich und finde genau das Richtige für dich.</p></li>
+      <li class="step rv d2"><span class="n">3</span><h3>Zurücklehnen &amp; genießen</h3><p>Montag bis Freitag, 9–16 Uhr in der Münchner Str. 81 — kostenlose Parkplätze direkt vor der Tür.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- BEWERTUNGEN -->
+<section id="bewertungen" class="reviews">
+  <div class="reviews-bg" aria-hidden="true">
+    <img data-speed="0.12" src="assets/ai/espresso-1920.webp" srcset="assets/ai/espresso-1080.webp 1080w, assets/ai/espresso-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1072" loading="lazy" decoding="async">
+  </div>
+  <div class="wrap">
+    <div class="rev-head">
+      <div class="head">
+        <p class="eyebrow rv">Bewertungen</p>
+        <h2 class="rv d1">Das sagen <em>meine Kundinnen.</em></h2>
+      </div>
+      <div class="rating rv d2"><b>5.0</b><div><span aria-hidden="true">★★★★★</span><small>Durchschnittliche Bewertung · 150+ Kundinnen</small></div></div>
+    </div>
+    <div class="quotes">
+      <div class="layer" data-speed="0.04"><figure class="quote rv">
+        <div class="stars" aria-label="5 von 5 Sternen">★★★★★</div>
+        <blockquote>„Sooo schön danke 🥰"</blockquote>
+        <figcaption class="who"><span class="av" aria-hidden="true">S</span><span><b>sylviai.1</b><span>via Instagram</span></span></figcaption>
+      </figure></div>
+      <div class="layer" data-speed="-0.06"><figure class="quote feature rv d1">
+        <div class="stars" aria-label="5 von 5 Sternen">★★★★★</div>
+        <blockquote>„Professionell, herzlich und das Ergebnis ist immer perfekt. Sehr empfehlenswert!"</blockquote>
+        <figcaption class="who"><span class="av" aria-hidden="true">L</span><span><b>Laura M.</b><span>Stammkundin</span></span></figcaption>
+      </figure></div>
+      <div class="layer" data-speed="0.02"><figure class="quote rv d2">
+        <div class="stars" aria-label="5 von 5 Sternen">★★★★★</div>
+        <blockquote>„Danke dir liebe Olga 🙌"</blockquote>
+        <figcaption class="who"><span class="av" aria-hidden="true">A</span><span><b>alexee_92</b><span>via Instagram</span></span></figcaption>
+      </figure></div>
+    </div>
+    <div class="rev-more">
+      <a class="btn btn-glass" href="https://instagram.com/ognails.simbach" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Mehr auf Instagram</a>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-     MAP
-     ============================================================ -->
-<div class="map" aria-label="Karte — Münchner Straße 81, Simbach am Inn">
-  <iframe
-    title="OG Nails Simbach Standort"
-    src="https://www.openstreetmap.org/export/embed.html?bbox=13.0150%2C48.2640%2C13.0350%2C48.2740&layer=mapnik&marker=48.2690%2C13.0250"
-    loading="lazy"></iframe>
-  <span class="pin">
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>
-    Münchner Str. 81 · Simbach
-  </span>
-</div>
+<!-- FAQ -->
+<section id="faq" class="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-aside">
+      <p class="eyebrow rv">Gut zu wissen</p>
+      <h2 class="rv d1">Häufige <em>Fragen.</em></h2>
+      <p class="lede rv d2">Deine Frage ist nicht dabei? Schreib mir einfach — ich antworte dir persönlich.</p>
+      <a class="btn btn-ink js-wa rv d3" href="https://wa.me/4915238931238"><svg aria-hidden="true"><use href="#i-wa"/></svg>Frage per WhatsApp</a>
+    </div>
+    <div class="faq-list">
+      <details name="faq" class="rv" open><summary>Wie buche ich einen Termin?<i aria-hidden="true"></i></summary><p>Am einfachsten per WhatsApp an <a class="js-wa" href="https://wa.me/4915238931238">+49 1523 8931238</a>. Wenn du in der <a href="#preise">Preisliste</a> einen Preis antippst, ist die Nachricht schon vorformuliert — du musst nur noch deinen Wunschtag ergänzen.</p></details>
+      <details name="faq" class="rv"><summary>Was kostet ein Termin?<i aria-hidden="true"></i></summary><p>Eine komplette Maniküre kostet 30 €, Maniküre mit Gelverstärkung 55 € (kurz bis mittel) bzw. 60 € (lang). Mit Farbe oder Design liegst du bei 60 bis 70 €. Eine Nagelverlängerung kostet 10 € Aufpreis.</p></details>
+      <details name="faq" class="rv"><summary>Kann ich einen Termin absagen?<i aria-hidden="true"></i></summary><p>Ja — eine Stornierung ist bis 24 Stunden vor dem Termin möglich. Schreib mir dafür einfach kurz per WhatsApp.</p></details>
+      <details name="faq" class="rv"><summary>Was kostet eine Nagelreparatur?<i aria-hidden="true"></i></summary><p>Außerhalb der Garantiezeit kostet eine Reparatur 5 € pro Nagel.</p></details>
+      <details name="faq" class="rv"><summary>Ist die Beratung im Preis enthalten?<i aria-hidden="true"></i></summary><p>Ja. Form, Länge, Farbe und Design besprechen wir persönlich — die Beratung ist immer inklusive.</p></details>
+      <details name="faq" class="rv"><summary>Wo ist das Studio — gibt es Parkplätze?<i aria-hidden="true"></i></summary><p>Münchner Str. 81, 84359 Simbach am Inn. Kostenlose Parkplätze gibt es direkt vor der Tür.</p></details>
+      <details name="faq" class="rv"><summary>Wann hast du geöffnet?<i aria-hidden="true"></i></summary><p>Montag bis Freitag von 9 bis 16 Uhr. Samstag und Sonntag ist das Studio geschlossen.</p></details>
+    </div>
+  </div>
+</section>
 
-<!-- ============================================================
-     FOOTER
-     ============================================================ -->
+<!-- TERMIN -->
+<section class="book" id="termin">
+  <div class="wrap book-grid">
+    <div class="book-copy">
+      <p class="eyebrow rv">Termin vereinbaren</p>
+      <h2 class="rv d1">Bereit für <em>dein nächstes Set?</em></h2>
+      <p class="lede rv d2">Am schnellsten geht's per WhatsApp — schreib mir kurz, welche Leistung du möchtest und wann es dir passt. Ich freue mich auf dich!</p>
+      <div class="status rv d2" data-status><i></i><span class="status-txt">Mo–Fr 9–16 Uhr geöffnet</span></div>
+      <div class="cta-row rv d3">
+        <a class="btn btn-ink btn-lg js-wa" href="https://wa.me/4915238931238"><svg aria-hidden="true"><use href="#i-wa"/></svg>Jetzt per WhatsApp anfragen</a>
+      </div>
+      <p class="phone rv d3">Lieber anrufen? <a href="tel:+4915238931238">+49 1523 8931238</a></p>
+    </div>
+    <div class="book-visual">
+      <div class="arch arch-lg" data-speed="0.06"><img src="assets/ai/still-window-1080.webp" srcset="assets/ai/still-window-640.webp 640w, assets/ai/still-window-1080.webp 1080w" sizes="(max-width:900px) 80vw, 420px" alt="" width="1080" height="1340" loading="lazy" decoding="async"></div>
+      <div class="qr-card rv d2" data-speed="-0.08">
+        <img src="assets/qr-whatsapp.svg" alt="QR-Code: WhatsApp-Chat mit OG Nails öffnen" width="132" height="132" loading="lazy">
+        <p><b>Am Laptop?</b>Scan den Code mit dem Handy — WhatsApp öffnet sich mit einer vorbereiteten Nachricht.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt" class="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow rv">Kontakt</p>
+      <h2 class="rv d1">Studio <em>Simbach.</em></h2>
+      <div class="info-list">
+        <div class="info rv"><span class="ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><div><div class="lbl">Adresse</div><div class="v">Münchner Str. 81, 84359 Simbach am Inn</div><small>Kostenlose Parkplätze vor der Tür</small><a class="route" href="https://www.google.com/maps/dir/?api=1&amp;destination=M%C3%BCnchner+Str.+81%2C+84359+Simbach+am+Inn" target="_blank" rel="noopener">Route planen <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+        <div class="info rv d1"><span class="ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><div><div class="lbl">WhatsApp · Telefon</div><div class="v"><a class="js-wa" href="https://wa.me/4915238931238">+49 1523 8931238</a></div></div></div>
+        <div class="info rv d2"><span class="ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><div><div class="lbl">E-Mail</div><div class="v"><a href="mailto:og.nails.simbach@gmail.com">og.nails.simbach@gmail.com</a></div></div></div>
+        <div class="info rv d3"><span class="ico"><svg aria-hidden="true"><use href="#i-ig"/></svg></span><div><div class="lbl">Instagram</div><div class="v"><a href="https://instagram.com/ognails.simbach" target="_blank" rel="noopener">@ognails.simbach</a></div></div></div>
+      </div>
+    </div>
+    <div class="contact-side">
+      <div class="hours rv" id="hours">
+        <h3>Öffnungszeiten</h3>
+        <div data-d="1"><span>Montag</span><span>09:00 – 16:00</span></div>
+        <div data-d="2"><span>Dienstag</span><span>09:00 – 16:00</span></div>
+        <div data-d="3"><span>Mittwoch</span><span>09:00 – 16:00</span></div>
+        <div data-d="4"><span>Donnerstag</span><span>09:00 – 16:00</span></div>
+        <div data-d="5"><span>Freitag</span><span>09:00 – 16:00</span></div>
+        <div data-d="6" class="closed"><span>Samstag</span><span>geschlossen</span></div>
+        <div data-d="0" class="closed"><span>Sonntag</span><span>geschlossen</span></div>
+      </div>
+      <div class="map rv d1" id="map" data-src="https://www.openstreetmap.org/export/embed.html?bbox=12.9984%2C48.2557%2C13.0145%2C48.2638&amp;layer=mapnik&amp;marker=48.25976%2C13.00645">
+        <div class="map-gate">
+          <svg aria-hidden="true"><use href="#i-pin"/></svg>
+          <p><b>Münchner Str. 81<br>Simbach am Inn</b>Die Karte wird erst nach Klick von OpenStreetMap geladen.</p>
+          <div class="map-acts">
+            <button type="button" class="btn btn-ink btn-sm" id="mapLoad">Karte laden</button>
+            <a class="btn btn-line btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=M%C3%BCnchner+Str.+81%2C+84359+Simbach+am+Inn" target="_blank" rel="noopener">Route planen <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
 <footer class="site">
   <div class="wrap">
+    <div class="foot-cta">
+      <p class="big"><svg class="wm" viewBox="0 0 208.4 138.7" role="img" aria-label="OG Nails"><use href="#og-wordmark"/></svg></p>
+      <a class="btn btn-gold js-wa" href="https://wa.me/4915238931238"><svg aria-hidden="true"><use href="#i-wa"/></svg>Termin anfragen</a>
+    </div>
     <div class="top">
       <div>
-        <a href="#top" class="brand">
-          <svg class="mark" style="color:var(--cream)" aria-hidden="true"><use href="#og-mark"/></svg>
-          <span class="word">
-            <span class="name">OG <em>Nails</em></span>
-            <span class="loc">Simbach am Inn</span>
-          </span>
-        </a>
-        <p style="color:#cdbfb2;font-size:14px;margin-top:18px;max-width:32ch;line-height:1.65">Persönliches Nageldesign in der Münchner Straße — seit 2020.</p>
-        <div class="social">
-          <a href="https://instagram.com/ognails.simbach" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-          <a href="https://wa.me/4915238931238" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 003.6 17l-1.1 4.2 4.3-1.1A11 11 0 1020.5 3.5zM12 20a8 8 0 01-4.1-1.1l-.3-.2-2.6.7.7-2.5-.2-.3A8 8 0 1112 20zm4.5-6c-.3-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.1-.5 0a6.6 6.6 0 01-3.3-2.9c-.2-.4 0-.4.2-.6l.4-.4.2-.4v-.4l-.6-1.6c-.2-.4-.3-.3-.5-.3h-.4a.8.8 0 00-.6.3 2.5 2.5 0 00-.8 1.9 4.4 4.4 0 00.9 2.3 9.8 9.8 0 003.9 3.4c.5.2 1 .3 1.3.4a3.2 3.2 0 001.5 0 2.4 2.4 0 001.6-1.1 1.9 1.9 0 00.1-1.1c-.1-.1-.2-.2-.4-.3z"/></svg></a>
-        </div>
+        <h4>OG Nails</h4>
+        <p class="foot-about">Nageldesign · hochwertige Designs &amp; saubere Arbeit in der Münchner Straße.</p>
       </div>
       <div>
-        <h5>Studio</h5>
-        <ul>
-          <li><a href="#leistungen">Leistungen</a></li>
-          <li><a href="#ueber-mich">Über mich</a></li>
-          <li><a href="#galerie">Galerie</a></li>
-          <li><a href="#bewertungen">Bewertungen</a></li>
-        </ul>
+        <h4>Studio</h4>
+        <ul><li><a href="#preise">Preise</a></li><li><a href="#ueber-mich">Über mich</a></li><li><a href="#galerie">Lookbook</a></li><li><a href="#faq">FAQ</a></li></ul>
       </div>
       <div>
-        <h5>Kontakt</h5>
-        <ul>
-          <li><a href="tel:+4915238931238">+49 1523 8931238</a></li>
-          <li><a href="mailto:og.nails.simbach@gmail.com">og.nails.simbach@gmail.com</a></li>
-          <li>Münchner Str. 81<br>84359 Simbach am Inn</li>
-        </ul>
+        <h4>Kontakt</h4>
+        <ul><li><a class="js-wa" href="https://wa.me/4915238931238">WhatsApp · +49 1523 8931238</a></li><li><a href="mailto:og.nails.simbach@gmail.com">og.nails.simbach@gmail.com</a></li><li><a href="https://instagram.com/ognails.simbach" target="_blank" rel="noopener">Instagram @ognails.simbach</a></li><li><a href="https://www.facebook.com/olga.gerzen.1" target="_blank" rel="noopener">Facebook · Olga Gerzen</a></li></ul>
       </div>
-      <div class="col-legal">
-        <h5>Rechtliches</h5>
-        <ul>
-          <li><a href="impressum.html">Impressum</a></li>
-          <li><a href="datenschutz.html">Datenschutz</a></li>
-        </ul>
+      <div>
+        <h4>Öffnungszeiten</h4>
+        <ul><li>Mo–Fr 09:00 – 16:00</li><li>Sa &amp; So geschlossen</li><li>Münchner Str. 81, 84359 Simbach am Inn</li></ul>
       </div>
     </div>
     <div class="bottom">
-      <span>© 2026 OG Nails · Olga Görzen. Alle Rechte vorbehalten.</span>
-      <span class="legal">
-        <a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a>
-      </span>
+      <span>© 2026 OG Nails · Olga Görzen</span>
+      <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     </div>
   </div>
 </footer>
 
-<!-- WhatsApp FAB (desktop + mobile) -->
-<a class="fab" href="https://wa.me/4915238931238" aria-label="WhatsApp Kontakt">
-  <svg width="30" height="30" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-    <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.46 1.66 6.34L3 29l6.85-1.79A12.94 12.94 0 0016 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.7c-1.96 0-3.78-.55-5.34-1.5l-.38-.23-4.07 1.07 1.08-3.97-.25-.41A10.69 10.69 0 015.3 16c0-5.9 4.8-10.7 10.7-10.7S26.7 10.1 26.7 16 21.9 26.7 16 26.7zm6.13-8c-.34-.17-1.99-.98-2.3-1.09-.3-.11-.53-.17-.75.17-.22.33-.86 1.08-1.06 1.31-.2.22-.39.25-.73.08-.34-.17-1.43-.53-2.72-1.68-1.01-.9-1.69-2-1.88-2.34-.2-.34-.02-.52.15-.69.16-.15.34-.4.51-.6.17-.2.23-.34.34-.56.11-.22.06-.42-.03-.59-.08-.17-.75-1.81-1.03-2.48-.27-.65-.55-.56-.75-.57-.19-.01-.41-.01-.64-.01-.22 0-.59.08-.9.41-.31.33-1.18 1.15-1.18 2.81 0 1.66 1.21 3.27 1.38 3.49.17.22 2.38 3.64 5.77 5.11.81.35 1.43.56 1.92.71.81.26 1.54.22 2.12.13.65-.1 1.99-.81 2.27-1.6.28-.79.28-1.46.2-1.6-.08-.14-.31-.22-.65-.39z"/>
-  </svg>
-</a>
+<div class="pickbar" id="pick" hidden aria-live="polite">
+  <p><span>Deine Auswahl</span><b id="pickTxt"></b></p>
+  <a class="btn btn-gold btn-sm" id="pickWa" href="https://wa.me/4915238931238"><svg aria-hidden="true"><use href="#i-wa"/></svg>Per WhatsApp anfragen</a>
+  <button type="button" class="pick-x" id="pickClear" aria-label="Auswahl zurücksetzen"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+</div>
 
-<script>
-  // mobile menu
-  const menuBtn = document.getElementById('menuBtn');
-  const mobileMenu = document.getElementById('mobileMenu');
-  menuBtn.addEventListener('click', () => {
-    document.body.classList.toggle('menu-open');
-  });
-  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
+<div class="lang-hint" id="langHint" lang="ru" hidden>
+  <span>Есть русская версия сайта</span>
+  <a href="ru/" hreflang="ru" data-lang-link>Открыть</a>
+  <button type="button" id="langHintClose" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+</div>
 
-  // header shadow on scroll
-  const header = document.getElementById('header');
-  const onScroll = () => {
-    if (window.scrollY > 20) {
-      header.style.background = 'rgba(250,247,244,.92)';
-      header.style.borderBottomColor = '#3d302722';
-    } else {
-      header.style.background = 'rgba(250,247,244,.72)';
-      header.style.borderBottomColor = '#3d302714';
-    }
-  };
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
+<a class="fab js-wa" id="fab" href="https://wa.me/4915238931238" aria-label="Termin per WhatsApp anfragen"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 
-  // reveal on scroll
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-      }
-    });
-  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+<dialog class="lb" id="lb" aria-label="Bildansicht">
+  <div class="lb-in">
+    <figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><small id="lbCount"></small></figcaption></figure>
+    <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="Schließen"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="Vorheriges Bild"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+    <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Nächstes Bild"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  </div>
+</dialog>
 
-  // active nav on scroll
-  const navLinks = document.querySelectorAll('nav.primary a[href^="#"]');
-  const sections = [...document.querySelectorAll('section[id]')];
-  const setActive = () => {
-    const y = window.scrollY + 120;
-    let cur = sections[0]?.id;
-    sections.forEach(s => { if (s.offsetTop <= y) cur = s.id; });
-    navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + cur));
-  };
-  window.addEventListener('scroll', setActive, {passive:true});
-  setActive();
-
-  // form validation
-  const form = document.getElementById('bookForm');
-  const note = document.getElementById('formNote');
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    let ok = true;
-    form.querySelectorAll('[required]').forEach(f => {
-      if (!f.value || (f.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value))) {
-        f.classList.add('invalid');
-        ok = false;
-      } else {
-        f.classList.remove('invalid');
-      }
-    });
-    if (!ok) {
-      note.style.color = '#b91d1d';
-      note.textContent = 'Bitte fülle die hervorgehobenen Felder aus.';
-      return;
-    }
-    note.style.color = 'var(--rose-deep)';
-    note.textContent = 'Danke! Ich melde mich innerhalb von wenigen Stunden zurück. 💌';
-    form.reset();
-  });
-</script>
-
-<!-- ============================================================
-     TWEAKS panel mount + scripts
-     ============================================================ -->
-<div id="tweaks-root"></div>
-<script type="text/babel" src="tweaks-panel.jsx"></script>
-<script type="text/babel" src="tweaks-app.jsx"></script>
-
+<script src="js/site.js?v=11" defer></script>
 </body>
 </html>

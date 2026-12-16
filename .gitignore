@@ -17,3 +17,6 @@ npm-debug.log*
 
 # Claude
 .claude/
+
+# Python
+__pycache__/

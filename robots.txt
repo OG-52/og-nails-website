@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
 
-Disallow: /danke.html
-
-Sitemap: https://ognail-simbach.de/sitemap.xml
+Sitemap: https://ognails-simbach.vercel.app/sitemap.xml
