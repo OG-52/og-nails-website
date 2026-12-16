@@ -27,7 +27,7 @@
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/ai/hero-poster-portrait.webp" media="(max-width:900px)">
 <link rel="preload" as="image" href="assets/ai/hero-poster-1920.webp" imagesrcset="assets/ai/hero-poster-1080.webp 1080w, assets/ai/hero-poster-1920.webp 1920w" imagesizes="100vw" media="(min-width:901px)">
-<link rel="stylesheet" href="css/site.css?v=12">
+<link rel="stylesheet" href="css/site.css?v=13">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <script type="application/ld+json">
 {
@@ -257,7 +257,10 @@
 <!-- STORY (scroll zoom) -->
 <section class="story" id="studio" aria-label="Fünf Jahre. Ein Stuhl. Volle Aufmerksamkeit.">
   <div class="story-pin">
-    <div class="story-media"><img src="assets/web/nails-27-1080.webp" alt="" width="1080" height="1080" loading="lazy" decoding="async"></div>
+    <div class="story-media"><picture>
+      <source media="(max-width:900px)" srcset="assets/ai/studio-table-portrait.webp" width="1080" height="1935">
+      <img src="assets/ai/studio-table-1920.webp" srcset="assets/ai/studio-table-1080.webp 1080w, assets/ai/studio-table-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1072" loading="lazy" decoding="async">
+    </picture></div>
     <p class="story-lines" aria-hidden="true"><span>Fünf Jahre.</span><span>Ein Stuhl.</span><span>Volle Aufmerksamkeit.</span></p>
   </div>
 </section>

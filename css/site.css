@@ -230,6 +230,7 @@ section{position:relative}
 .story{height:260vh;background:var(--ink)}
 .story-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
 .story-media{position:absolute;inset:0;clip-path:inset(var(--ci-y,16%) var(--ci-x,30%) round var(--cr,999px) var(--cr,999px) 28px 28px);will-change:clip-path}
+.story-media picture{display:contents}
 .story-media img{width:100%;height:100%;object-fit:cover;transform:scale(var(--si,1.2))}
 .story-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1b141040 0%,#1b1410d9 100%);opacity:var(--so,0)}
 .story-lines{position:relative;z-index:2;text-align:center;color:#fff;padding:0 20px}

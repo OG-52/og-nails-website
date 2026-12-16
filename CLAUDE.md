@@ -24,7 +24,7 @@ Markup in `index.html`, Styles in `css/site.css` (Tokens in `:root`), Logik in `
 
 Bilder:
 - `assets/nails-XX.jpg` — Originalfotos (01–14 alt, 15–28 vom Instagram-Account, 29–54 vom Facebook-Profil, aufbereitet mit `tools/retouch.py`: Zuschnitt, Tonwert, Schärfe, kein KI-Schritt), ausgeliefert als `assets/web/nails-XX-{640,1080}.webp`. Galerie lädt 640, die Lightbox tauscht automatisch auf 1080.
-- `assets/ai/` — KI-generierte Stimmungsbilder (Higgsfield, Nano Banana Pro): Seide (Preise), Espresso/Blattgold (Bewertungen), Nagellack-Stillleben (Termin). Keine Nägel/Kundinnen — die Arbeiten sind ausschließlich echte Fotos.
+- `assets/ai/` — KI-generierte Stimmungsbilder (Higgsfield, Nano Banana Pro): Seide (Preise), Maniküre-Tisch mit Goldwerkzeug (Szene „Fünf Jahre“, `studio-table-*`, Hochformat für ≤900px), Espresso/Blattgold (Bewertungen), Nagellack-Stillleben (Termin). Keine Nägel/Kundinnen — die Arbeiten sind ausschließlich echte Fotos.
 - `assets/video/hero-{wide,portrait}.mp4` — Hero-Loop (Higgsfield Happy Wan, nahtlos per 1-s-Crossfade), Poster `assets/ai/hero-poster-*.webp` = erstes Video-Frame. Portrait-Version für ≤900px.
 - `assets/qr-whatsapp.svg` / `qr-whatsapp-ru.svg` — QR-Code auf den WhatsApp-Chat mit deutscher bzw. russischer Startnachricht (nur Desktop sichtbar). Erzeugt von `tools/build-qr.py` aus `PHONE` und `STRINGS.*.waDefault` in `js/site.js` — nach Änderung der Nummer oder Startnachricht neu laufen lassen (`pip install segno`).
 - **Adresse der Seite** (canonical, hreflang, og:url/og:image, JSON-LD, Sitemap, robots.txt) nie von Hand ändern: `python3 tools/set-domain.py https://neue-domain.de`. Derzeit `https://ognails-simbach.vercel.app`; erst umstellen, wenn die neue Domain in Vercel verbunden ist.

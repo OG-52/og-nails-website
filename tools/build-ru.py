@@ -123,7 +123,7 @@ TEXT = [
     ('aria-label="Mobile Navigation"', 'aria-label="Мобильная навигация"'),
     ('<a href="#preise"><i>01</i>Preise</a>\n  <a href="#ueber-mich"><i>02</i>Über mich</a>\n  <a href="#galerie"><i>03</i>Lookbook</a>\n  <a href="#bewertungen"><i>04</i>Bewertungen</a>\n  <a href="#faq"><i>05</i>FAQ</a>\n  <a href="#kontakt"><i>06</i>Kontakt</a>',
      '<a href="#preise"><i>01</i>Цены</a>\n  <a href="#ueber-mich"><i>02</i>Обо мне</a>\n  <a href="#galerie"><i>03</i>Работы</a>\n  <a href="#bewertungen"><i>04</i>Отзывы</a>\n  <a href="#faq"><i>05</i>Вопросы</a>\n  <a href="#kontakt"><i>06</i>Контакты</a>'),
-    ('<svg aria-hidden="true"><use href="#i-wa"/></svg>Termin per WhatsApp</a>', '<svg aria-hidden="true"><use href="#i-wa"/></svg>Записаться в WhatsApp</a>', 2),
+    ('<svg aria-hidden="true"><use href="#i-wa"/></svg>Termin per WhatsApp</a>', '<svg aria-hidden="true"><use href="#i-wa"/></svg>Записаться через WhatsApp</a>', 2),
     ('<p class="m-note">Mo–Fr 9–16 Uhr · Münchner Str. 81 · Simbach am Inn</p>', '<p class="m-note">Пн–Пт 9–16 · Münchner Str. 81 · Simbach am Inn</p>'),
 
     # Hero
@@ -231,7 +231,7 @@ TEXT = [
     ('<h2 class="rv d1">Häufige <em>Fragen.</em></h2>', '<h2 class="rv d1">Частые <em>вопросы.</em></h2>'),
     ('<p class="lede rv d2">Deine Frage ist nicht dabei? Schreib mir einfach — ich antworte dir persönlich.</p>',
      '<p class="lede rv d2">Не нашли ответа? Просто напишите мне — я отвечу лично.</p>'),
-    ('</svg>Frage per WhatsApp</a>', '</svg>Спросить в WhatsApp</a>'),
+    ('</svg>Frage per WhatsApp</a>', '</svg>Спросить через WhatsApp</a>'),
     ('<summary>Wie buche ich einen Termin?<i aria-hidden="true"></i></summary><p>Am einfachsten per WhatsApp an ',
      '<summary>Как записаться?<i aria-hidden="true"></i></summary><p>Проще всего через WhatsApp: '),
     ('+49 1523 8931238</a>. Wenn du in der <a href="#preise">Preisliste</a> einen Preis antippst, ist die Nachricht schon vorformuliert — du musst nur noch deinen Wunschtag ergänzen.</p>',
@@ -294,7 +294,7 @@ TEXT = [
 
     # Auswahlleiste, Lightbox
     ('<p><span>Deine Auswahl</span><b id="pickTxt"></b></p>', '<p><span>Ваш выбор</span><b id="pickTxt"></b></p>'),
-    ('</svg>Per WhatsApp anfragen</a>', '</svg>Записаться в WhatsApp</a>'),
+    ('</svg>Per WhatsApp anfragen</a>', '</svg>Записаться через WhatsApp</a>'),
     ('aria-label="Auswahl zurücksetzen"', 'aria-label="Сбросить выбор"'),
     ('aria-label="Termin per WhatsApp anfragen"', 'aria-label="Записаться через WhatsApp"'),
     ('aria-label="Bildansicht"', 'aria-label="Просмотр фото"'),
