@@ -1,51 +1,91 @@
-# Galerie-Retusche mit Nano Banana Pro
+# Galerie-Retusche mit Nano Banana 3
 
-Damit wurden 52 der 53 Galeriefotos in `assets/studio/` nachbearbeitet. Ziel: Sie sollen wie im Studio fotografiert aussehen, ohne die Arbeit zu verfälschen. Licht, Hintergrund und Schärfe dürfen sich ändern. Nägel, Design, Hände und Schmuck bleiben, wie sie sind.
+Damit sind alle 53 Galeriefotos in `assets/studio/` nachbearbeitet. Ziel: Sie sollen wie im Studio fotografiert aussehen, ohne die Arbeit zu verfälschen.
+
+- **Darf sich ändern:** Licht, Hintergrund, Ärmel und Schärfe.
+- **Bleibt unverändert:** Nägel, Design, Hände, Tattoos und Schmuck.
+
+Die erste Runde lief mit Nano Banana Pro und war zu zaghaft: Holztische, karierte Blusen und grüne Pullover blieben, und Foto 13 scheiterte dreimal. Nano Banana 3 mit Prompt F räumt die Umgebung konsequent auf und lässt die Nägel stehen.
 
 ## Einstellungen (Higgsfield)
 
-- Modell `nano_banana_pro`, Auflösung `2k`, Seitenverhältnis `1:1`
-- Original (`assets/nails-XX.jpg`) als `image_references` hochladen
-- Pro Foto ein Versuch je Runde, Ergebnisse immer gegen das Original prüfen
+- Modell `nano_banana_3`, Auflösung `2k`, `thinking_level: high`, `use_case: product`.
+- Seitenverhältnis am Original ausrichten:
+  - 1:1 ist Standard.
+  - Foto 26 (1080 × 791): 4:3.
+  - Foto 08: 4:5. Vorher nur den Bildbereich ohne schwarze Balken hochladen, Box `8 244 632 944`.
+- Original als `image_references` einbinden. Entweder `media_upload` mit anschließendem PUT und `media_confirm`, oder `media_import_url` auf die Live-Adresse `…/assets/nails-XX.jpg`.
+- Viele Fotos auf einmal:
+  - `generate_image_batch` nimmt höchstens 12 Aufträge pro Aufruf.
+  - Prompts nicht 53-mal abtippen. Ein kleines Skript in der Higgsfield-Sandbox schreibt `batchN.json`; der Aufruf verweist mit `{"ref": "sandbox:~/nb3/batchN.json#/requests"}` darauf.
+  - Ergebnisse mit `jobs_wait` abholen (höchstens 12 Jobs pro Aufruf).
+- Kosten: 0,75 Credits pro Bild (Stand Dezember 2026).
 
-## Ablauf
+## Prompt F — Standard
 
-1. **Prompt D** (Hintergrund wird zu cremefarbenem Leinen) — Standard.
-2. Hat D das Foto zweimal neu komponiert (Hände verschoben, Bildausschnitt anders): **Prompt A**. Er ändert nur das Licht, Requisiten und Ausschnitt bleiben.
-3. Nach drei Fehlschlägen bleibt das Original. Das betrifft derzeit **Foto 13**.
+`{UMGEBUNG}` ist normalerweise der Standardsatz. Bei Requisiten, die zur Inszenierung gehören, kommt der Satz aus der Tabelle darunter.
 
-Jedes Ergebnis prüfen:
+```
+Professional beauty-studio photograph of this exact client manicure, as if re-shot by a nail-salon photographer for a premium portfolio. Edit THIS photo: keep the exact composition, framing, hand pose, finger positions and every nail exactly where they are.
+
+{UMGEBUNG} Clothing sleeves become a plain soft cream knit, calm and slightly out of focus. Remove logos, watermarks and text.
+
+Light: large soft window light from the upper left, gentle fill, soft natural contact shadows under the hands, no harsh highlights, neutral-warm white balance, crisp macro sharpness on the nails, subtle shallow depth of field. High-end but natural.
+
+Skin: natural, even tone with real texture. Keep tattoos, freckles and veins. Do not change the cuticles or the skin around the nails.
+
+Nails: absolutely unchanged. Same number, shape, length, colour, saturation and brightness (never paler), same finish (gloss, chrome, cat-eye, glitter) and every decoration (rhinestones, studs, foil, dots, lines, letters, painted patterns) in the same place. Keep rings and jewellery. No new props, no text, no watermark.
+```
+
+Standard für `{UMGEBUNG}`:
+
+```
+Replace the table, wood, fabric, room and any clutter with one seamless, clean backdrop of warm ivory-cream (soft matte paper or fine linen), evenly lit.
+```
+
+Fotos mit Requisiten (Rest des Prompts wie oben):
+
+| Foto | `{UMGEBUNG}` |
+|---|---|
+| 07 | Replace the dark table, room and any clutter with one seamless, clean backdrop of warm ivory-cream (soft matte paper or fine linen), evenly lit. Keep the pink flower exactly as it is, it is part of the styling. |
+| 08 | Replace the dark background, black bars and clothing with one seamless, clean backdrop of warm ivory-cream (soft matte paper or fine linen), evenly lit. Keep the chunky gold chain held in the hand exactly as it is, it is part of the styling. Remove the 'OG Nails' lettering. |
+| 12 | Replace the table, wood, room and any clutter with one seamless, clean backdrop of warm ivory-cream (soft matte paper or fine linen), evenly lit. Keep the iridescent holographic pouch under the hand exactly as it is, it is part of the styling. |
+| 14 | Replace the table, crumpled white tissue, room and any clutter with one seamless, clean backdrop of warm ivory-cream (soft matte paper or fine linen), evenly lit. |
+| 24 | Replace the grey paving stones and any clutter with one seamless, clean backdrop of warm ivory-cream (soft matte paper or fine linen), evenly lit. Keep the fluffy cream sherpa fabric the hand rests on exactly as it is, it is part of the styling. |
+| 27 | Replace the table, room and any clutter with one seamless, clean backdrop of warm ivory-cream (soft matte paper or fine linen), evenly lit. Keep the white flowers exactly as they are, they are part of the styling. |
+| 29 | Replace the table, room and any clutter with one seamless, clean backdrop of warm ivory-cream (soft matte paper or fine linen), evenly lit. Keep the gold crystal bangle the hands hold exactly as it is, it is part of the styling. |
+
+## Prüfen
 
 ```bash
 python3 tools/fidelity.py assets/nails-XX.jpg retusche.png vergleich.jpg
 ```
 
-Verwerfen, wenn auf dem Vergleichsbogen Rot auf einem Nagel liegt oder wenn die Sättigung deutlich unter ×0,9 fällt (die Nägel werden blasser). Außerdem mit eigenen Augen nachzählen: Steinchen, Glitzer, Linien und Muster müssen alle noch da sein.
+- **Messwerte der Runde:** Hand-SSIM meist 0,8–0,95, Sättigung ×0,95–1,03.
+- **Verwerfen**, wenn Rot auf einem Nagel liegt oder die Sättigung deutlich unter ×0,9 fällt (die Nägel werden blasser).
+- **Ausnahme Ausschnitt:** Verschiebt das Modell den Bildausschnitt leicht, ist die Karte überall rot und der SSIM niedrig. Das war bei 08 (0,46) und 13 (0,59) so. Dann entscheidet der Vergleich Nagel für Nagel in voller Größe.
+- **Immer mit eigenen Augen vergrößert nachzählen:** Steinchen, Glitzer, Linien, Schriftzüge („GIRL BOSS“, „Beauty“) und Muster müssen alle noch da sein.
 
-Übernehmen (Zuschnitt auf das Seitenverhältnis des Originals, JPEG nach `assets/studio/`, WebP 640/1080 nach `assets/web/`):
+## Übernehmen
 
 ```bash
-python3 tools/studio.py assets/nails-XX.jpg retusche.png [--box x0 y0 x1 y1]
+python3 tools/studio.py assets/nails-XX.jpg retusche.png
+python3 tools/studio.py assets/nails-08.jpg retusche-08.png --box 8 244 632 944 --box-only
 ```
 
-`--box` schneidet in Pixeln des Originals zu, z. B. bei Foto 08 (Balken und Schriftzug aus dem Original entfernt). Das Skript zählt in `index.html` die `?v=`-Nummer des Fotos hoch (Browser-Cache) und warnt, wenn die Retusche schmaler als 1080 px ist. Danach Höhe/Breite des `<img>` in `index.html` prüfen und `python3 tools/build-ru.py` laufen lassen.
+Das Skript erledigt Folgendes:
 
-## Prompt D — Studio-Hintergrund
+- schneidet auf das Seitenverhältnis des Originals zu;
+- schreibt das JPEG nach `assets/studio/`;
+- schreibt die WebPs (640 und 1080) nach `assets/web/`;
+- zählt in `index.html` die `?v=`-Nummer des Fotos hoch (Browser-Cache);
+- warnt, wenn die Retusche schmaler als 1080 px ist.
 
-```
-Retouch this real phone photo of a client's finished manicure into a professional beauty-studio photograph of the very same scene. This is a retouch of this exact photo, not a new photo: every hand, finger and nail must stay at exactly the same position, angle, size and outline as in the source. Do not re-pose, re-arrange, re-frame or re-draw anything.
+Optionen:
 
-Change only the surroundings and the light: replace the table, bag, fabric and room under and behind the hands with a clean, seamless backdrop of warm cream linen; soft, even, diffused daylight; gentle natural contact shadows; shallow depth of field; neutral white balance; crisp focus on the nails; no noise. Keep clothing sleeves where they are, only calmer and slightly out of focus.
+- `--box` schneidet in Pixeln des Originals zu.
+- `--box-only` sagt dem Skript, dass schon der Ausschnitt statt des ganzen Originals retuschiert wurde.
 
-Keep the natural skin tone of the source (not tanned, not orange) with real skin texture. Keep every nail exactly as it is: same shape, length, color, saturation and brightness (never paler or pastel), same finish (gloss, chrome, cat-eye, glitter), and every glitter particle, rhinestone, stud, dot, line, letter and painted pattern in the same place. Keep rings and jewellery. No props, lamps, reflectors, flowers or bright shapes. No text, no watermark.
-```
+Danach Breite und Höhe der `<img>` in `index.html` prüfen und `python3 tools/build-ru.py` laufen lassen.
 
-## Prompt A — nur Licht
-
-```
-Professional photo retouch of this real photograph of a client's finished manicure from a nail studio. Output the SAME photograph, re-rendered as if it had been shot by a professional beauty photographer with a full-frame camera and a 100mm macro lens in soft, diffused studio daylight.
-
-Improve ONLY the photographic quality: neutral white balance, natural true-to-life skin tones that keep real skin texture, even exposure with gentle highlights, crisp micro-sharp focus on the nails, no noise, no compression artifacts, and a clean, softly out-of-focus background in the same colors as the original.
-
-The nails must stay EXACTLY as in the source photo: identical nail shape, length and number, identical color and shade, identical finish (gloss, matte, chrome, cat-eye), and every glitter particle, rhinestone, pearl, foil flake, dot, line and painted pattern in the same place. Keep the identical hands, finger pose, rings, jewellery, props, framing and crop. Do not add, remove, redraw, recolor, straighten or perfect any nail or any design detail. No text, no watermark, no logo.
-```
+Kommt die Retusche mit Ärmeln oder Umgebung zurück, die sich deutlich geändert haben, muss der Hinweis `.gal-note` unter der Galerie das ehrlich nennen. Derzeit steht dort: „Licht, Hintergrund, Ärmel“.

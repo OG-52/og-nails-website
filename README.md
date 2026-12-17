@@ -87,5 +87,5 @@ erzeugt `tools/out/ru-review.html`: alle russischen Texte mit deutschem Original
 - Hero-Video als nahtloser Loop (Breit- und Hochformat), Poster als Fallback
 - Scroll-Animationen (Parallaxe, Bild-Zoom, Wort-Highlight, gepinnte Galerie mit Filter) mit `prefers-reduced-motion`-Fallback
 - Bilder als WebP in zwei Größen (`assets/web/`), Stimmungsbilder in `assets/ai/`
-- Kundenfotos aus Facebook/Instagram: Zuschnitt/Tonwert mit `tools/retouch.py`, dann Studio-Fassung mit Nano Banana Pro (nur Licht und Hintergrund, jede Retusche per `tools/fidelity.py` gegen das Original geprüft — Ablauf in `tools/studio-prompts.md`). Unter der Galerie steht offen, dass die Fotos nachbearbeitet sind
+- Kundenfotos aus Facebook/Instagram: Zuschnitt/Tonwert mit `tools/retouch.py`, dann Studio-Fassung mit Nano Banana 3 (Licht, Hintergrund und Ärmel, die Nägel bleiben unverändert; jede Retusche per `tools/fidelity.py` gegen das Original geprüft — Ablauf in `tools/studio-prompts.md`). Unter der Galerie steht offen, dass die Fotos nachbearbeitet sind
 - Getestet mit Playwright auf 7 Geräten (iPhone SE 1 bis Desktop, gedrosseltes Einsteiger-Android) und Lighthouse (lokal gemessen: alle Kategorien 100 auf DE- und RU-Startseite) — siehe „Tests“

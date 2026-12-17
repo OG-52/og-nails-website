@@ -204,8 +204,8 @@ TEXT = [
     ('<p class="gal-more">Neue Sets jede Woche auf Instagram <a', '<p class="gal-more">Новые работы каждую неделю в Instagram <a'),
     ('@ognails.simbach</a> und <a href="https://www.facebook.com/olga.gerzen.1" target="_blank" rel="noopener">Facebook</a></p>',
      '@ognails.simbach</a> и на <a href="https://www.facebook.com/olga.gerzen.1" target="_blank" rel="noopener">Facebook</a></p>'),
-    ('<p class="gal-note">Fotos nachbearbeitet (Licht und Hintergrund) – an den Nägeln selbst ist nichts verändert.</p>',
-     '<p class="gal-note">Фото обработаны (свет и фон) — сами ногти не изменены.</p>'),
+    ('<p class="gal-note">Fotos nachbearbeitet (Licht, Hintergrund, Ärmel) – an den Nägeln selbst ist nichts verändert.</p>',
+     '<p class="gal-note">Фото обработаны (свет, фон, рукава) — сами ногти не изменены.</p>'),
 
     # Ablauf
     ('<p class="eyebrow rv">So einfach geht\'s</p>', '<p class="eyebrow rv">Всё просто</p>'),
