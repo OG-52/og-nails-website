@@ -190,7 +190,7 @@ TEXT = [
     ('<use href="#i-clock"/></svg>Mo–Fr 9–16 Uhr</span>', '<use href="#i-clock"/></svg>Пн–Пт 9–16</span>'),
 
     # Lookbook
-    ('<p class="eyebrow">Lookbook · echte Arbeiten aus dem Studio</p>', '<p class="eyebrow">Работы · настоящие фото из студии</p>'),
+    ('<p class="eyebrow">Lookbook · echte Arbeiten aus dem Studio</p>', '<p class="eyebrow">Портфолио · настоящие работы из студии</p>'),
     ('<h2 id="gal-title">Lieblingssets <em>zum Inspirieren.</em></h2>', '<h2 id="gal-title">Любимые работы <em>для вдохновения.</em></h2>'),
     ('aria-label="Lookbook filtern"', 'aria-label="Фильтр работ"'),
     ('aria-pressed="true">Highlights</button>', 'aria-pressed="true">Лучшее</button>'),
@@ -204,6 +204,8 @@ TEXT = [
     ('<p class="gal-more">Neue Sets jede Woche auf Instagram <a', '<p class="gal-more">Новые работы каждую неделю в Instagram <a'),
     ('@ognails.simbach</a> und <a href="https://www.facebook.com/olga.gerzen.1" target="_blank" rel="noopener">Facebook</a></p>',
      '@ognails.simbach</a> и на <a href="https://www.facebook.com/olga.gerzen.1" target="_blank" rel="noopener">Facebook</a></p>'),
+    ('<p class="gal-note">Fotos nachbearbeitet (Licht und Hintergrund) – an den Nägeln selbst ist nichts verändert.</p>',
+     '<p class="gal-note">Фото обработаны (свет и фон) — сами ногти не изменены.</p>'),
 
     # Ablauf
     ('<p class="eyebrow rv">So einfach geht\'s</p>', '<p class="eyebrow rv">Всё просто</p>'),

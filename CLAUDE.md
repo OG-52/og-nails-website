@@ -9,6 +9,17 @@ python3 -m http.server 8000   # oder: npx serve .
 git push   # → Vercel auto-deploy (kein Build-Command konfiguriert)
 ```
 
+### Tests (`tests/`, Playwright + Lighthouse)
+
+```bash
+cd tests && npm install && npx playwright install chromium webkit
+npm test                                   # alle Specs auf 7 Geräten: iPhone SE 1 (320), iPhone SE (375), iPhone 15, Pixel 7, Galaxy A55, Moto G4 (gedrosselt), Desktop 1440
+SCREENSHOTS=1 npx playwright test screens  # ganzseitige Screenshots → tests/screenshots/
+npm run lighthouse                         # Mobil-Lighthouse für /, /ru/, Impressum, Datenschutz → tests/reports/, Exit 1 unter Mindestwert
+```
+
+Ein eigener kleiner Server (`tests/serve.mjs`) bildet `vercel.json` nach (Redirects, Header). Die Specs prüfen: keine Konsolenfehler, kein seitliches Scrollen, kein Inhalt, der aus seiner Box ragt, Schrift ≥ 12 px, Tippziele ≥ 44 × 44 px (gemessen an der echten Trefferfläche), Preise und Uhrzeiten ohne Umbruch, WhatsApp-Texte DE/RU, Preis-Leiste, Galerie-Filter, Lightbox-Wischen, Wisch-Leisten nur seitlich, Menü und Sprachwahl, reduzierte Bewegung. Auf dem gedrosselten Moto G4 (4× CPU, Slow 4G/3G): LCP < 2,5 s, CLS < 0,1, kein Video auf 3G, flüssiges Scrollen. Nach Layout-Änderungen immer laufen lassen. `tests/`, `tools/`, `CLAUDE.md` und `README.md` werden per `.vercelignore` nicht ausgeliefert.
+
 ## Stack
 
 - **Kein Framework, kein Build-Tool** — HTML5 + CSS3 + Vanilla JS
@@ -20,20 +31,21 @@ git push   # → Vercel auto-deploy (kein Build-Command konfiguriert)
 
 Markup in `index.html`, Styles in `css/site.css` (Tokens in `:root`), Logik in `js/site.js`.
 
-**Zweisprachig (DE/RU).** `ru/index.html` ist **generiert** — nie von Hand bearbeiten. Nach jeder Änderung an `index.html`: `python3 tools/build-ru.py`. Das Skript ersetzt jeden deutschen Baustein aus seiner Tabelle `TEXT` (mit erwarteter Anzahl), übersetzt Bild-Alt-Texte und Bildunterschriften per Fotonummer (`SHOTS`), setzt lokale Pfade auf `../` und bricht ab, wenn ein Baustein nicht mehr passt oder irgendwo noch lateinischer Text steht, der nicht in `LATIN_OK` (Marken, Adresse, Namen) erlaubt ist. Neues Galerie-Foto ⇒ Eintrag in `SHOTS` ergänzen. Texte, die JavaScript setzt (Status, WhatsApp-Nachrichten, „№“), stehen in `STRINGS` in `js/site.js`; die Sprache kommt aus `<html lang>`. Bewertungen bleiben im deutschen Original (`blockquote lang="de"`). Russisch in der „вы“-Form. Russische Texte wurden mit LanguageTool, der macOS-Rechtschreibprüfung, pymorphy3 und Rückübersetzung geprüft; Fachwörter wie „нюд“, „гелевый“, „омбре“ sind bewusst so und keine Fehler. „Записаться“ = Termin buchen, „окошко“ = freier Termin. Rechtliches in `datenschutz.html` / `impressum.html` (eigenes Inline-CSS, gleiche Fonts). Logo = Wortmarke „OG“ mit goldenem Glanzpunkt über „— NAILS —“ (Cormorant Garamond + Manrope, als Pfade). Alles kommt aus `tools/build-logo.py`: SVG-Symbole `#og-wordmark` (Header, Footer) und `#og-mono` (Preisliste, Über mich) inline in `index.html`, `impressum.html`, `datenschutz.html`, `assets/favicon.svg`, `assets/apple-touch-icon.png` und `assets/logo/` (SVG/PNG für hell und dunkel, Profilbild 1080 px für Instagram/Facebook/WhatsApp). Logo nie in den HTML-Dateien von Hand ändern, sondern im Skript; danach `tools/build-ru.py`. Benötigt `pip install fonttools brotli skia-pathops pillow numpy`.
+**Zweisprachig (DE/RU).** `ru/index.html` ist **generiert** — nie von Hand bearbeiten. Nach jeder Änderung an `index.html`: `python3 tools/build-ru.py`. Das Skript ersetzt jeden deutschen Baustein aus seiner Tabelle `TEXT` (mit erwarteter Anzahl), übersetzt Bild-Alt-Texte und Bildunterschriften per Fotonummer (`SHOTS`), setzt lokale Pfade auf `../` und bricht ab, wenn ein Baustein nicht mehr passt oder irgendwo noch lateinischer Text steht, der nicht in `LATIN_OK` (Marken, Adresse, Namen) erlaubt ist. Neues Galerie-Foto ⇒ Eintrag in `SHOTS` ergänzen. Texte, die JavaScript setzt (Status, WhatsApp-Nachrichten, „№“), stehen in `STRINGS` in `js/site.js`; die Sprache kommt aus `<html lang>`. Bewertungen bleiben im deutschen Original (`blockquote lang="de"`). Russisch in der „вы“-Form. Russische Texte wurden mit LanguageTool, Yandex Speller, der macOS-Rechtschreibprüfung, pymorphy3 und Rückübersetzung (Argos, offline) geprüft und Fachbegriffe mit russischsprachigen Studioseiten abgeglichen; Fachwörter wie „нюд“, „гелевый“, „омбре“ sind bewusst so und keine Fehler. Gegenlesen durch Olga (Muttersprachlerin): `python3 tools/build-ru-review.py` erzeugt `tools/out/ru-review.html` — alle russischen Texte nach Abschnitt, mit deutschem Original und Fotos, Häkchen „Верно/Исправить“, Korrekturen gehen per WhatsApp zurück. Nach Textänderungen neu erzeugen; bereits abgehakte, unveränderte Texte bleiben abgehakt. „Записаться“ = Termin buchen, „окошко“ = freier Termin. Rechtliches in `datenschutz.html` / `impressum.html` (eigenes Inline-CSS, gleiche Fonts). Logo = Wortmarke „OG“ mit goldenem Glanzpunkt über „— NAILS —“ (Cormorant Garamond + Manrope, als Pfade). Alles kommt aus `tools/build-logo.py`: SVG-Symbole `#og-wordmark` (Header, Footer) und `#og-mono` (Preisliste, Über mich) inline in `index.html`, `impressum.html`, `datenschutz.html`, `assets/favicon.svg`, `assets/apple-touch-icon.png` und `assets/logo/` (SVG/PNG für hell und dunkel, Profilbild 1080 px für Instagram/Facebook/WhatsApp). Logo nie in den HTML-Dateien von Hand ändern, sondern im Skript; danach `tools/build-ru.py`. Benötigt `pip install fonttools brotli skia-pathops pillow numpy`.
 
 Bilder:
-- `assets/nails-XX.jpg` — Originalfotos (01–14 alt, 15–28 vom Instagram-Account, 29–54 vom Facebook-Profil, aufbereitet mit `tools/retouch.py`: Zuschnitt, Tonwert, Schärfe, kein KI-Schritt), ausgeliefert als `assets/web/nails-XX-{640,1080}.webp`. Galerie lädt 640, die Lightbox tauscht automatisch auf 1080.
+- `assets/nails-XX.jpg` — Originalfotos (01–14 alt, 15–28 vom Instagram-Account, 29–54 vom Facebook-Profil, aufbereitet mit `tools/retouch.py`: Zuschnitt, Tonwert, Schärfe). Nie überschreiben: sie sind die Referenz.
+- `assets/studio/nails-XX.jpg` — dieselben Fotos als Studio-Fassung: mit Nano Banana Pro nachbearbeitet (Licht, Hintergrund → cremefarbenes Leinen, Schärfe), Nägel/Design/Hände unverändert. Jede Retusche wurde mit `tools/fidelity.py` gegen das Original geprüft; Prompts, Einstellungen und Ablauf in `tools/studio-prompts.md`. Foto 13 ist nach drei Fehlversuchen das Original geblieben. Ausgeliefert als `assets/web/nails-XX-{640,1080}.webp?v=N` (aus `assets/studio/`, sonst aus dem Original); Galerie lädt 640, die Lightbox tauscht auf 1080. `?v=` hochzählen, wenn ein Foto unter gleichem Namen ersetzt wird — `vercel.json` cacht `assets/web` 30 Tage, sonst sehen wiederkehrende Besucher das alte Bild (`tools/studio.py` macht das automatisch). Der Hinweis `.gal-note` unter der Galerie („Fotos nachbearbeitet …“) gehört dazu und bleibt. Link-Vorschaubild (og:image, JSON-LD) = `assets/studio/nails-03.jpg`.
 - `assets/ai/` — KI-generierte Stimmungsbilder (Higgsfield, Nano Banana Pro): Seide (Preise), Maniküre-Tisch mit Goldwerkzeug (Szene „Fünf Jahre“, `studio-table-*`, Hochformat für ≤900px), Espresso/Blattgold (Bewertungen), Nagellack-Stillleben (Termin). Keine Nägel/Kundinnen — die Arbeiten sind ausschließlich echte Fotos.
 - `assets/video/hero-{wide,portrait}.mp4` — Hero-Loop (Higgsfield Happy Wan, nahtlos per 1-s-Crossfade), Poster `assets/ai/hero-poster-*.webp` = erstes Video-Frame. Portrait-Version für ≤900px.
 - `assets/qr-whatsapp.svg` / `qr-whatsapp-ru.svg` — QR-Code auf den WhatsApp-Chat mit deutscher bzw. russischer Startnachricht (nur Desktop sichtbar). Erzeugt von `tools/build-qr.py` aus `PHONE` und `STRINGS.*.waDefault` in `js/site.js` — nach Änderung der Nummer oder Startnachricht neu laufen lassen (`pip install segno`).
 - **Adresse der Seite** (canonical, hreflang, og:url/og:image, JSON-LD, Sitemap, robots.txt) nie von Hand ändern: `python3 tools/set-domain.py https://neue-domain.de`. Derzeit `https://ognails-simbach.vercel.app`; erst umstellen, wenn die neue Domain in Vercel verbunden ist.
 - `images/gallery/` sind Duplikate, nur behalten, weil alte Social-Vorschauen darauf verlinken.
 
-Neues Galerie-Foto: aufbereiten mit `python3 tools/retouch.py original.jpg assets/nails-55.jpg [fx fy]` (fx/fy = Ausschnitt 0–1), dann
+Neues Galerie-Foto: aufbereiten mit `python3 tools/retouch.py original.jpg assets/nails-55.jpg [fx fy]` (fx/fy = Ausschnitt 0–1). Dann Studio-Fassung nach `tools/studio-prompts.md` (Retusche → `tools/fidelity.py` → `tools/studio.py`, erzeugt auch die WebPs). Ohne Retusche nur die WebPs:
 ```bash
-cwebp -q 78 -m 6 -resize 640 0 assets/nails-29.jpg -o assets/web/nails-29-640.webp
-cwebp -q 78 -m 6 -resize 1080 0 assets/nails-29.jpg -o assets/web/nails-29-1080.webp
+cwebp -q 78 -m 6 -resize 640 0 assets/nails-55.jpg -o assets/web/nails-55-640.webp
+cwebp -q 78 -m 6 -resize 1080 0 assets/nails-55.jpg -o assets/web/nails-55-1080.webp
 ```
 und einen `.shot`-Button im `#track` ergänzen — `data-c` ist die Filterkategorie (`nude`, `farbe`, `glitzer`, `design`), `data-top` nimmt es in die „Highlights“ auf (Standardfilter, ~20 Stück). Russische Texte in `SHOTS` (`tools/build-ru.py`) ergänzen, dann das Skript laufen lassen.
 
@@ -54,7 +66,11 @@ und einen `.shot`-Button im `#track` ergänzen — `data-c` ist die Filterkatego
 
 **Karte lädt erst nach Klick** („Karte laden“) — vorher keine Verbindung zu OpenStreetMap. So steht es auch in der Datenschutzerklärung; nicht auf automatisches Laden umstellen, ohne die Erklärung anzupassen.
 
-**Hero-Video** wird erst nach `load` gesetzt (nicht bei `prefers-reduced-motion` oder Datensparmodus), pausiert außerhalb des Viewports. Kann der Browser nicht autoplayen, bleibt das Poster stehen.
+**Hero-Video** wird erst nach `load` gesetzt, pausiert außerhalb des Viewports. Kein Video (`lightMode` in `js/site.js`, nur das Poster) bei `prefers-reduced-motion`, Datensparmodus, 2G/3G oder weniger als 4 GB Gerätespeicher (`deviceMemory`, nur Chromium) — viele Kundinnen haben keine Highend-Handys. Kann der Browser nicht autoplayen, bleibt das Poster stehen.
+
+**Größter Text auf dem Handy ist der Hero-Absatz `.lede`** (= LCP): er wird nicht eingeblendet, sondern ist ab dem ersten Bild da. Keine Opacity-Animation darauf legen, sonst steigt LCP auf schwachen Geräten um ~2 s (Test `perf.spec.ts`).
+
+**Schriftgrößen ≥ 12 px, Tippziele ≥ 44 × 44 px** — auch für kleine Versal-Labels; der Sprachumschalter vergrößert seine Trefferfläche per `::before`. Lange russische Wochentage („Понедельник“) mit „сегодня“-Markierung brechen die Markierung in die nächste Zeile um, die Uhrzeit bleibt stehen.
 
 **Scroll-Szenen** (`js/site.js`, ein rAF-Loop): `[data-speed]` = Parallaxe relativ zum Elternelement (auf Mobil gedämpft), `#studio` = sticky Bild-Zoom per `clip-path`, `#statement` = Wörter leuchten beim Scrollen auf, `#galerie` = ab 900px Breite gepinnte Horizontal-Galerie in zwei Reihen (Höhe per JS, wird nach Filterwechsel neu berechnet), darunter native Swipe-Leiste. Alles ist unter `prefers-reduced-motion` abgeschaltet.
 

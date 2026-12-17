@@ -5,7 +5,12 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(pointer: fine)').matches;
 const narrowMQ = matchMedia('(max-width: 900px)');
-const saveData = navigator.connection?.saveData === true;
+const MIN_VIDEO_MEMORY_GB = 4;
+// The hero loop is ~1 MB: skip it when the visitor asked to save data, is on a slow connection,
+// or the phone reports little memory (deviceMemory is Chromium-only; Safari never reports it).
+const lightMode = navigator.connection?.saveData === true
+  || /2g|3g/.test(navigator.connection?.effectiveType || '')
+  || (navigator.deviceMemory || MIN_VIDEO_MEMORY_GB) < MIN_VIDEO_MEMORY_GB;
 
 /* UI strings; the page language comes from <html lang> (index.html = de, ru/index.html = ru) */
 const STRINGS = {
@@ -123,7 +128,7 @@ const playVideo = () => video.play().catch(err => {
   video.remove();
 });
 const startVideo = () => {
-  if (reduced || saveData || video.getAttribute('src')) return;
+  if (reduced || lightMode || video.getAttribute('src')) return;
   video.src = narrowMQ.matches ? video.dataset.srcNarrow : video.dataset.srcWide;
   video.addEventListener('playing', () => video.classList.add('on'), { once: true });
   video.addEventListener('error', () => video.remove(), { once: true });

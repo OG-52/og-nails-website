@@ -1,0 +1,5 @@
+# Nur die Website ausliefern, nicht Werkzeuge, Tests und Projektnotizen
+/tests
+/tools
+/CLAUDE.md
+/README.md

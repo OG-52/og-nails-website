@@ -59,10 +59,27 @@ Das Skript bricht ab und nennt die Stelle, wenn ein deutscher Text keine russisc
 
 Farben und Schriften werden in `css/site.css` über CSS Custom Properties (`:root`) gesteuert, Verhalten in `js/site.js`.
 
+## Tests
+
+```bash
+cd tests && npm install && npx playwright install chromium webkit
+npm test              # Layout, Buchung, Galerie, Menü/Sprache, Performance, Bewegung auf 7 Geräten
+npm run lighthouse    # Berichte in tests/reports/
+```
+
+## Russische Texte gegenlesen
+
+```bash
+python3 tools/build-ru-review.py
+```
+
+erzeugt `tools/out/ru-review.html`: alle russischen Texte mit deutschem Original zum Abhaken, Korrekturen gehen per WhatsApp zurück. Am einfachsten als Link teilen; die Datei funktioniert auch direkt im Browser.
+
 ## Technik
 
 - HTML5 + CSS3 + Vanilla JavaScript, keine Frameworks, keine Build-Tools
-- Mobile-first, getestet bei 375/390px und 1440px
+- Mobile-first, getestet von 320 px (iPhone SE 1) bis 1440 px
+- Leicht für schwache Handys: kein Video bei Datensparmodus, 2G/3G oder wenig Gerätespeicher; Text sofort sichtbar (LCP < 1 s auf gedrosseltem Moto G4)
 - Zweisprachig: Deutsch (`/`) und Russisch (`/ru/`), Umschalter im Header, Wahl wird lokal gemerkt; bei russischer Browsersprache ein dezenter Hinweis
 - Terminanfragen ausschließlich per WhatsApp (vorformulierte Nachricht aus der Preisliste, QR-Code für Desktop)
 - Schriften selbst gehostet (Cormorant Garamond + Manrope) — keine Verbindung zu Google
@@ -70,4 +87,5 @@ Farben und Schriften werden in `css/site.css` über CSS Custom Properties (`:roo
 - Hero-Video als nahtloser Loop (Breit- und Hochformat), Poster als Fallback
 - Scroll-Animationen (Parallaxe, Bild-Zoom, Wort-Highlight, gepinnte Galerie mit Filter) mit `prefers-reduced-motion`-Fallback
 - Bilder als WebP in zwei Größen (`assets/web/`), Stimmungsbilder in `assets/ai/`
-- Kundenfotos aus Facebook/Instagram werden mit `tools/retouch.py` aufbereitet (Zuschnitt, Tonwert, Schärfe — ohne KI, das Design bleibt unverändert)
+- Kundenfotos aus Facebook/Instagram: Zuschnitt/Tonwert mit `tools/retouch.py`, dann Studio-Fassung mit Nano Banana Pro (nur Licht und Hintergrund, jede Retusche per `tools/fidelity.py` gegen das Original geprüft — Ablauf in `tools/studio-prompts.md`). Unter der Galerie steht offen, dass die Fotos nachbearbeitet sind
+- Getestet mit Playwright auf 7 Geräten (iPhone SE 1 bis Desktop, gedrosseltes Einsteiger-Android) und Lighthouse (lokal gemessen: alle Kategorien 100 auf DE- und RU-Startseite) — siehe „Tests“

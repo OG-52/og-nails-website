@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Проверка русских текстов</title>
+<meta name="claude:search" content="Checklist for proofreading the Russian texts of a nail studio website. Each text sits beside its German original with buttons to mark it correct or type a correction; gallery photos appear next to their captions. A progress bar counts what is checked and one button sends all corrections as a WhatsApp message. Dark brown header, cream cards, serif headline. Also: translation review, proofreading sheet.">
+<meta name="robots" content="noindex">
+<style>/*__FONTS__*/</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf6f1,#14100d);--card:light-dark(#fffdf9,#201914);--ink:light-dark(#2a201a,#f1e9e0);--soft:light-dark(#6b5e55,#b9aca1);--line:light-dark(#2a201a24,#f1e9e026);--acc:light-dark(#89603f,#e2c9a0);--ok:light-dark(#2f6b45,#8fd0a5);--fix:light-dark(#a1442f,#f0a08c);--band:#1b1410;--on-band:#f3ece4;--champ:#e2c9a0;--gold:#c9a25e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{background:var(--band);color:var(--on-band);padding:calc(28px + env(safe-area-inset-top,0px)) max(5vw,16px) 26px}
+.top>*{max-width:780px;margin-inline:auto}
+.wm{display:block;width:78px;height:52px;color:var(--on-band);--mark-spark:var(--gold)}
+h1{font:500 clamp(38px,9vw,52px)/1.05 'Cormorant Garamond',Georgia,serif;margin:18px auto 12px}
+.lede{color:#d9cdc1;margin-bottom:22px}
+.prog{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+#done{font:500 clamp(48px,12vw,68px)/1 'Cormorant Garamond',Georgia,serif;color:var(--champ)}
+#fixes{flex-basis:100%;color:#d9cdc1;font-size:15px}
+.bar{height:8px;border-radius:99px;background:#ffffff1f;margin:14px auto 18px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--champ));transition:width .4s}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid #f3ece455;background:none;color:var(--on-band);font-weight:700;font-size:15px}
+.filters button[aria-pressed=true]{background:var(--champ);border-color:var(--champ);color:var(--band)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.toc a{flex:none;padding:9px 14px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.toc a b{color:var(--acc);margin-left:6px}
+.toc a.done b{color:var(--ok)}
+main{max-width:780px;margin:0 auto;padding:4px 16px 40px}
+section{padding-top:30px}
+.gh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+h2{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;margin:0}
+.all{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--acc);font-weight:700;font-size:14px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px;margin-bottom:10px}
+.it[data-s=ok]{border-color:color-mix(in srgb,var(--ok) 50%,transparent)}
+.it[data-s=fix]{border-color:var(--fix);box-shadow:inset 0 0 0 1px var(--fix)}
+.hd{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;font-weight:700;color:var(--soft)}
+.ru{font-size:17px;margin:6px 0 4px}
+.de{font-size:14px;color:var(--soft);margin:0 0 12px}
+.de span{font-weight:700}
+.ph{display:inline-block;padding:0 8px;border-radius:99px;background:color-mix(in srgb,var(--gold) 26%,transparent);font-size:.92em}
+.act{display:flex;gap:8px}
+.act button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:700;font-size:15px}
+.act .ok[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.act .fx[aria-pressed=true]{background:var(--fix);border-color:var(--fix);color:var(--card)}
+.ed{display:block;margin-top:12px;font-size:14px;font-weight:700;color:var(--fix)}
+textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;resize:vertical}
+.pc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start}
+.pc img{width:96px;height:96px;object-fit:cover;border-radius:14px;position:sticky;top:12px}
+@media(min-width:640px){.pc{grid-template-columns:150px minmax(0,1fr)}.pc img{width:150px;height:150px}}
+main[data-f=open] .it[data-s=ok],main[data-f=fix] .it:not([data-s=fix]){display:none}
+main[data-f=open] .pc:not(:has(.it:not([data-s=ok]))),main[data-f=fix] .pc:not(:has(.it[data-s=fix])){display:none}
+main[data-f=open] section:not(:has(.it:not([data-s=ok]))),main[data-f=fix] section:not(:has(.it[data-s=fix])){display:none}
+#empty{text-align:center;color:var(--soft);padding:48px 0}
+.note{max-width:780px;margin:0 auto;padding:0 16px 40px;font-size:14px;color:var(--soft)}
+.note p{margin:0}
+.send{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));background:var(--band);color:var(--on-band)}
+.send>*{max-width:780px}
+#mini{position:absolute;top:0;left:0;height:3px;width:0;background:var(--champ);transition:width .4s}
+#st{flex-basis:100%;font-size:14px;font-weight:600;color:var(--champ)}
+#st:empty{display:none}
+.wa{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:99px;background:#25d366;color:#0b2a17;font-weight:800;text-decoration:none;white-space:nowrap}
+#copy{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid #f3ece455;background:none;color:var(--on-band)}
+#copy svg{width:20px;height:20px}
+#out{flex-basis:100%;min-height:120px;background:#2a201a;color:var(--on-band);border-color:#f3ece433}
+#reset{min-height:44px;margin-top:12px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--soft);font-weight:700;font-size:14px}
+@media(prefers-reduced-motion:reduce){.bar i,#mini{transition:none}}
+</style>
+</head>
+<body>
+<!--__LOGO__-->
+<header class="top">
+  <svg class="wm" viewBox="0 0 208.4 138.7" role="img" aria-label="OG Nails"><use href="#og-wordmark"/></svg>
+  <h1>Русские тексты сайта</h1>
+  <p class="lede">Ольга, здесь все русские тексты сайта по разделам. Прочитайте каждый: если всё правильно, нажмите «Верно», если нет — «Исправить» и напишите, как правильно. Отметки сохраняются в этом браузере, можно прерваться и продолжить позже. В конце отправьте замечания одной кнопкой через WhatsApp.</p>
+  <div class="prog"><span id="done">0</span><span>из <b id="total">0</b> проверено</span><span id="fixes">Исправлений пока нет</span></div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="filters" role="group" aria-label="Показать">
+    <button type="button" data-f="all" aria-pressed="true">Все</button>
+    <button type="button" data-f="open" aria-pressed="false">Непроверенные</button>
+    <button type="button" data-f="fix" aria-pressed="false">Исправления</button>
+  </div>
+</header>
+<nav class="toc" id="toc" aria-label="Разделы"></nav>
+<main id="list" data-f="all"></main>
+<p id="empty" hidden>Здесь пусто — в этом фильтре нет текстов.</p>
+<div class="note">
+  <p>Мелким шрифтом показан немецкий оригинал для сравнения. Выделенные слова вроде «выбранная услуга» сайт подставляет сам.</p>
+  <button type="button" id="reset">Сбросить все отметки</button>
+</div>
+<div class="send">
+  <i id="mini"></i>
+  <span id="st" aria-live="polite"></span>
+  <a class="wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Отправить через WhatsApp</a>
+  <button type="button" id="copy" aria-label="Скопировать замечания"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+  <textarea id="out" readonly hidden aria-label="Текст замечаний"></textarea>
+</div>
+<script>
+{
+  const DATA = /*__DATA__*/[];
+  const KEY = 'og-ru-review';
+  const PH = { txt: 'выбранная услуга', when: 'день' };
+  const RESET_ARM_MS = 4000;
+  const FLASH_MS = 3000;
+  const $ = id => document.getElementById(id);
+  const list = $('list');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const human = s => s.replace(/\$\{(\w+)\}/g, (_, k) => `«${PH[k] || k}»`);
+  const rich = s => esc(s).replace(/\$\{(\w+)\}/g, (_, k) => `<span class="ph">${esc(PH[k] || k)}</span>`);
+  const short = name => name.replace(/\s*\(.*\)$/, '').replace(/:.*$/, '');
+
+  let n = 0;
+  const groups = DATA.map(g => ({
+    name: g.name,
+    items: (g.items || []).map(it => ({ ...it, group: g.name, n: ++n })),
+    photos: (g.photos || []).map(p => ({ ...p, items: p.items.map(it => ({ ...it, group: g.name, n: ++n })) })),
+  }));
+  const all = groups.flatMap(g => [...g.items, ...g.photos.flatMap(p => p.items)]);
+  const byId = new Map(all.map(it => [it.id, it]));
+  const inGroup = gi => [...groups[gi].items, ...groups[gi].photos.flatMap(p => p.items)];
+
+  let state = { marks: {}, f: 'all' };
+
+  const stored = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private mode: marks live until the tab closes */ } };
+  // a mark only counts for the exact text it was made on; changed texts must be read again
+  const valid = marks => Object.fromEntries(Object.entries(marks || {}).filter(([id, m]) => byId.has(id) && m && (m.s === 'ok' || m.s === 'fix') && m.h === byId.get(id).ru));
+
+  const setMark = (id, mark) => {
+    const marks = { ...state.marks };
+    if (mark) marks[id] = { ...mark, h: byId.get(id).ru };
+    else delete marks[id];
+    state = { ...state, marks };
+  };
+
+  const itemHtml = it => {
+    const m = state.marks[it.id] || {};
+    return `<article class="it" data-id="${esc(it.id)}" data-s="${m.s || ''}">
+      <div class="hd"><span>№ ${it.n}</span>${it.label ? `<span>${esc(it.label)}</span>` : ''}</div>
+      <p class="ru" lang="ru">${rich(it.ru)}</p>
+      ${it.de ? `<p class="de" lang="de"><span>Оригинал:</span> ${rich(it.de)}</p>` : ''}
+      <div class="act"><button type="button" class="ok" aria-pressed="${m.s === 'ok'}">Верно</button><button type="button" class="fx" aria-pressed="${m.s === 'fix'}">Исправить</button></div>
+      <label class="ed"${m.s === 'fix' ? '' : ' hidden'}>Как правильно<textarea id="t-${it.n}" rows="3">${esc(m.t ?? human(it.ru))}</textarea></label>
+    </article>`;
+  };
+
+  const render = () => {
+    list.innerHTML = groups.map((g, gi) => `<section id="g${gi + 1}" aria-labelledby="h${gi + 1}">
+      <div class="gh"><h2 id="h${gi + 1}">${esc(g.name)}</h2><button type="button" class="all" data-g="${gi}">Всё в разделе верно</button></div>
+      ${g.items.map(itemHtml).join('')}
+      ${g.photos.map(p => `<div class="pc"><img src="${p.img}" alt="Фото № ${esc(p.num)} из галереи" width="150" height="150" loading="lazy"><div>${p.items.map(itemHtml).join('')}</div></div>`).join('')}
+    </section>`).join('');
+    $('toc').innerHTML = groups.map((g, gi) => `<a href="#g${gi + 1}" data-g="${gi}">${esc(short(g.name))}<b></b></a>`).join('');
+    $('total').textContent = all.length;
+    setFilter(state.f);
+  };
+
+  const paint = id => {
+    const el = list.querySelector(`[data-id="${CSS.escape(id)}"]`);
+    const m = state.marks[id] || {};
+    el.dataset.s = m.s || '';
+    el.querySelector('.ok').setAttribute('aria-pressed', m.s === 'ok');
+    el.querySelector('.fx').setAttribute('aria-pressed', m.s === 'fix');
+    el.querySelector('.ed').hidden = m.s !== 'fix';
+  };
+
+  const fixes = () => all.filter(it => state.marks[it.id]?.s === 'fix');
+
+  const message = () => {
+    const done = all.filter(it => state.marks[it.id]).length;
+    const head = [`OG Nails — проверка русских текстов`, `Проверено: ${done} из ${all.length}`, ''];
+    const wrong = fixes();
+    if (!wrong.length) return [...head, done === all.length ? 'Всё верно, исправлений нет.' : 'Исправлений пока нет.'].join('\n');
+    return [...head, 'Исправить:', '', ...wrong.flatMap(it => [
+      `№ ${it.n} · ${short(it.group)}`,
+      `Сейчас: ${human(it.ru)}`,
+      `Правильно: ${state.marks[it.id].t}`,
+      '',
+    ])].join('\n').trim();
+  };
+
+  const plural = (k, one, few, many) => {
+    const d = k % 10, h = k % 100;
+    return d === 1 && h !== 11 ? one : d >= 2 && d <= 4 && (h < 12 || h > 14) ? few : many;
+  };
+
+  const summary = () => {
+    const done = all.filter(it => state.marks[it.id]).length;
+    const k = fixes().length;
+    $('done').textContent = done;
+    $('fill').style.width = `${(done / all.length) * 100}%`;
+    $('fixes').textContent = k ? `${k} ${plural(k, 'исправление', 'исправления', 'исправлений')}` : 'Исправлений пока нет';
+    $('mini').style.width = `${(done / all.length) * 100}%`;
+    $('wa').href = `https://wa.me/?text=${encodeURIComponent(message())}`;
+    if (!$('out').hidden) $('out').value = message();
+    $('toc').querySelectorAll('a').forEach(a => {
+      const open = inGroup(+a.dataset.g).filter(it => !state.marks[it.id]).length;
+      a.classList.toggle('done', !open);
+      a.querySelector('b').textContent = open ? open : '✓';
+    });
+    const shown = it => state.f === 'all' || (state.f === 'fix' ? state.marks[it.id]?.s === 'fix' : state.marks[it.id]?.s !== 'ok');
+    $('empty').hidden = all.some(shown);
+  };
+
+  const commit = () => { save(); summary(); };
+
+  const setFilter = f => {
+    state = { ...state, f };
+    list.dataset.f = f;
+    document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+  };
+
+  list.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.classList.contains('all')) {
+      inGroup(+b.dataset.g).filter(it => !state.marks[it.id]).forEach(it => { setMark(it.id, { s: 'ok' }); paint(it.id); });
+      commit();
+      return;
+    }
+    const art = b.closest('.it');
+    if (!art) return;
+    const id = art.dataset.id;
+    const cur = state.marks[id];
+    if (b.classList.contains('ok')) setMark(id, cur?.s === 'ok' ? null : { s: 'ok' });
+    if (b.classList.contains('fx')) setMark(id, cur?.s === 'fix' ? null : { s: 'fix', t: art.querySelector('textarea').value });
+    paint(id);
+    commit();
+    if (state.marks[id]?.s === 'fix') art.querySelector('textarea').focus();
+  });
+
+  list.addEventListener('input', e => {
+    if (e.target.tagName !== 'TEXTAREA') return;
+    setMark(e.target.closest('.it').dataset.id, { s: 'fix', t: e.target.value });
+    commit();
+  });
+
+  document.querySelector('.filters').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    setFilter(b.dataset.f);
+    commit();
+  });
+
+  $('copy').addEventListener('click', () => {
+    const text = message();
+    // navigator.clipboard fehlt ohne HTTPS und in manchen In-App-Browsern; so landet auch das im Fallback
+    Promise.resolve().then(() => navigator.clipboard.writeText(text))
+      .then(() => flash('Скопировано — вставьте в любой чат'))
+      .catch(() => {
+        $('out').hidden = false;
+        $('out').value = text;
+        $('out').select();
+        flash('Скопируйте текст из поля ниже');
+      });
+  });
+
+  let flashTimer = 0;
+  const flash = text => {
+    $('st').textContent = text;
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(() => { $('st').textContent = ''; }, FLASH_MS);
+  };
+
+  let resetTimer = 0;
+  $('reset').addEventListener('click', e => {
+    if (!resetTimer) {
+      e.target.textContent = 'Точно сбросить все отметки?';
+      resetTimer = setTimeout(() => { e.target.textContent = 'Сбросить все отметки'; resetTimer = 0; }, RESET_ARM_MS);
+      return;
+    }
+    clearTimeout(resetTimer);
+    resetTimer = 0;
+    e.target.textContent = 'Сбросить все отметки';
+    state = { marks: {}, f: 'all' };
+    render();
+    commit();
+  });
+
+  const start = data => {
+    const src = data && data.marks ? data : stored();
+    state = { marks: valid(src.marks), f: ['all', 'open', 'fix'].includes(src.f) ? src.f : 'all' };
+    render();
+    summary();
+  };
+
+  const hot = window.claude?.hot;
+  hot?.snapshot?.(() => state);
+  if (hot?.ready) hot.ready(start); else start(hot?.data ?? null);
+}
+</script>
+</body>
+</html>

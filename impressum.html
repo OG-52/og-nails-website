@@ -9,6 +9,7 @@
 <meta name="robots" content="noindex, follow" />
 <meta name="description" content="Impressum von OG Nails — Nageldesign in Simbach am Inn, Inhaberin Olga Görzen." />
 <link rel="preload" href="assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/fonts/cormorant-garamond.woff2) format('woff2')}
   @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400 600;font-display:swap;src:url(assets/fonts/cormorant-garamond-italic.woff2) format('woff2')}
@@ -17,7 +18,7 @@
     --cream:#faf6f1;
     --cream-2:#f3ede6;
     --rose:#c9a88c;
-    --rose-deep:#8d6446;
+    --rose-deep:#89603f;
     --mocha:#2a201a;
     --mocha-soft:#6c5f55;
     --gold:#c9a25e;
@@ -39,7 +40,7 @@
   header.site .bar{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
   .brand{display:flex;align-items:center;gap:14px;color:var(--mocha)}
   .brand .wm{height:48px;width:auto;flex:none;overflow:visible;--mark-spark:#c9a25e}
-  .brand .loc{padding-left:14px;border-left:1px solid currentColor;line-height:1.6;font-size:9.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--mocha-soft);font-weight:600}
+  .brand .loc{padding-left:14px;border-left:1px solid currentColor;line-height:1.6;font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--mocha-soft);font-weight:600}
   .back{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--mocha);font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid var(--line-strong);transition:background .2s, border-color .2s}
   .back:hover{background:#3d30270a;border-color:var(--mocha)}
   .back svg{transition:transform .2s}
@@ -48,7 +49,7 @@
   /* ===== HERO ===== */
   .legal-hero{padding:calc(var(--header-h) + 90px) 0 60px;text-align:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
   .legal-hero .glow{position:absolute;width:560px;height:560px;border-radius:50%;filter:blur(80px);opacity:.45;background:radial-gradient(circle,#e6d5c4 0%,transparent 70%);top:-260px;left:50%;transform:translateX(-50%);pointer-events:none}
-  .eyebrow{font-family:'Manrope';font-size:11px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--rose-deep);display:inline-flex;align-items:center;gap:10px;position:relative;z-index:1}
+  .eyebrow{font-family:'Manrope';font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--rose-deep);display:inline-flex;align-items:center;gap:10px;position:relative;z-index:1}
   .eyebrow::before,.eyebrow::after{content:"";width:22px;height:1px;background:var(--rose)}
   h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.012em;font-size:clamp(44px,6.2vw,80px);line-height:1.02;margin:18px 0 14px;position:relative;z-index:1}
   h1 em{font-style:italic;color:var(--rose-deep)}
@@ -73,7 +74,7 @@
   footer.site .top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid #cdbfb226}
   footer.site .brand{color:var(--cream)}
   footer.site .brand .loc{color:#cdbfb2}
-  footer.site h5{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:20px;margin:0 0 18px;color:var(--cream)}
+  footer.site h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:20px;margin:0 0 18px;color:var(--cream)}
   footer.site ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
   footer.site ul a{font-size:14px;color:#cdbfb2;transition:color .2s}
   footer.site ul a:hover{color:var(--rose)}
@@ -106,8 +107,8 @@
       <svg class="wm" viewBox="0 0 208.4 138.7" role="img" aria-label="OG Nails"><use href="#og-wordmark"/></svg>
         <span class="loc">Simbach am Inn</span>
     </a>
-    <a href="index.html" class="back">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    <a href="index.html" class="back" aria-label="Zurück zur Startseite">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
       <span class="lbl">Zurück zur Startseite</span>
     </a>
   </div>
@@ -193,7 +194,7 @@
         </div>
       </div>
       <div>
-        <h5>Studio</h5>
+        <h2>Studio</h2>
         <ul>
           <li><a href="index.html#preise">Preise</a></li>
           <li><a href="index.html#ueber-mich">Über mich</a></li>
@@ -202,7 +203,7 @@
         </ul>
       </div>
       <div>
-        <h5>Rechtliches</h5>
+        <h2>Rechtliches</h2>
         <ul>
           <li><a href="impressum.html">Impressum</a></li>
           <li><a href="datenschutz.html">Datenschutz</a></li>
