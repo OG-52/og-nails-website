@@ -2,7 +2,7 @@
 
 Offizielle Website für **OG Nails** — Nagelstudio von Olga Görzen in Simbach am Inn.
 
-**Live:** https://ognails-simbach.vercel.app (eigene Domain noch nicht verbunden — Wunsch: `ognails.de`, Stand 16.12.2026 frei)
+**Live:** https://ognails-simbach.pages.dev (Cloudflare Pages; eigene Domain noch nicht verbunden — Wunsch: `ognails.de`, Stand 16.12.2026 frei)
 
 ## Lokal starten
 

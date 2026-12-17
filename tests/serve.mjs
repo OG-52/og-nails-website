@@ -17,6 +17,8 @@ const TYPES = {
 };
 const COMPRESS = new Set(['.html', '.css', '.js', '.svg', '.json', '.xml', '.txt']);
 const DEFAULT_CACHE = 'public, max-age=0, must-revalidate';
+// Gemessen an ognails-simbach.pages.dev: die 404-Seite kommt mit no-store.
+const NOT_FOUND_CACHE = 'no-store';
 
 execFileSync('python3', ['-I', join(REPO, 'tools', 'build-site.py')], { stdio: ['ignore', 'ignore', 'inherit'] });
 
@@ -77,7 +79,7 @@ async function route(pathname) {
 async function respond(req, res, status, file, pathname) {
   const ext = extname(file);
   let body = await readFile(file);
-  const headers = { 'Content-Type': TYPES[ext] ?? 'application/octet-stream', 'Cache-Control': DEFAULT_CACHE };
+  const headers = { 'Content-Type': TYPES[ext] ?? 'application/octet-stream', 'Cache-Control': status === 404 ? NOT_FOUND_CACHE : DEFAULT_CACHE };
   for (const rule of headerRules) if (matches(rule.pattern, pathname)) Object.assign(headers, rule.headers);
   if (COMPRESS.has(ext) && /\bgzip\b/.test(req.headers['accept-encoding'] ?? '')) {
     body = gzipSync(body);

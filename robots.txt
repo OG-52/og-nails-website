@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ognails-simbach.vercel.app/sitemap.xml
+Sitemap: https://ognails-simbach.pages.dev/sitemap.xml

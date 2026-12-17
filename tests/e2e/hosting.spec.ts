@@ -58,6 +58,7 @@ test.describe('404-Seite', () => {
   test('unbekannte Adresse: Status 404, eigene Seite, Wege zurück auf DE und RU', async ({ page }) => {
     const res = await page.goto('/gibt-es-nicht/seite');
     expect(res?.status()).toBe(404);
+    expect(res?.headers()['cache-control']).toBe('no-store');
     await expect(page.locator('h1')).toHaveText('Diese Seite gibt es nicht.');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
     await expect(page.locator('main a[href="/"]').last()).toBeVisible();
