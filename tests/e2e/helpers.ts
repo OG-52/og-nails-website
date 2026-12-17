@@ -3,8 +3,8 @@ import { expect, type Page } from '@playwright/test';
 export const PAGES = [
   { path: '/', lang: 'de' },
   { path: '/ru/', lang: 'ru' },
-  { path: '/impressum.html', lang: 'de' },
-  { path: '/datenschutz.html', lang: 'de' },
+  { path: '/impressum', lang: 'de' },
+  { path: '/datenschutz', lang: 'de' },
 ] as const;
 
 export const PHONE = '4915238931238';
@@ -29,12 +29,18 @@ export function watchProblems(page: Page): PageProblems {
 export async function scrollThrough(page: Page, stepFactor = 0.8): Promise<void> {
   await page.evaluate(async factor => {
     const pause = (ms: number) => new Promise(r => setTimeout(r, ms));
+    // Die Seite scrollt weich (scroll-behavior: smooth): ohne 'instant' wird jeder Schritt zur abgebrochenen Animation,
+    // und der letzte lange Zug überspringt unter Last ganze Abschnitte. IntersectionObserver rechnet nur beim Zeichnen,
+    // deshalb pro Schritt auf ein gezeichnetes Bild warten, sonst gelten Elemente fälschlich als nie eingeblendet.
+    const jump = (top: number) => scrollTo({ top, behavior: 'instant' });
+    const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     const step = Math.round(innerHeight * factor);
     for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
-      scrollTo(0, y);
+      jump(y);
+      await frame();
       await pause(60);
     }
-    scrollTo(0, document.documentElement.scrollHeight);
+    jump(document.documentElement.scrollHeight);
     await pause(200);
   }, stepFactor);
 }

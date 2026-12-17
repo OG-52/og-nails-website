@@ -16,27 +16,23 @@ npx serve .
 
 Dann http://localhost:8000 öffnen. Ein lokaler Server ist nötig, damit Video und Schriften laden.
 
-## Auf Vercel deployen
+## Online stellen (Cloudflare Pages)
 
-### Option 1: GitHub verbinden
+Jeder Push auf `master` geht automatisch online. Cloudflare baut dabei mit `python3 tools/build-site.py` den Ordner `dist/`: die Website ohne `tests/`, `tools/` und Projektnotizen. Weiterleitungen stehen in `_redirects`, Cache-Regeln in `_headers`.
 
-1. Repository auf GitHub pushen
-2. [vercel.com](https://vercel.com) → „New Project" → GitHub-Repo auswählen
-3. Deploy — fertig
+Einrichtung (einmalig):
 
-### Option 2: CLI
+1. [dash.cloudflare.com](https://dash.cloudflare.com) → Workers & Pages → Pages → „Mit Git verbinden“ → Repository `og-nails-website`.
+2. Produktions-Branch `master`, Framework „Keines“, Build-Befehl `python3 tools/build-site.py`, Ausgabeverzeichnis `dist`.
+3. Speichern und bereitstellen. Die Seite ist dann unter `https://<projektname>.pages.dev` erreichbar.
 
-```bash
-npm i -g vercel
-vercel
-```
+Lokal genau so prüfen wie online: `cd tests && npm test` (der Testserver baut `dist/` und verhält sich wie Cloudflare Pages).
 
 ### Domain verbinden
 
-1. Domain beim Anbieter (z. B. STRATO) bestellen.
-2. Vercel → Projekt → Settings → Domains: `ognails.de` und `www.ognails.de` hinzufügen. Vercel zeigt die nötigen DNS-Werte an.
-3. Beim Anbieter eintragen (STRATO: Domainverwaltung → Zahnrad → DNS): A-Record der Hauptdomain → „Eigene IP-Adresse“ mit der IP von Vercel, für `www` den CNAME von Vercel. MX-Einträge (E-Mail) nicht anfassen.
-4. Sobald Vercel die Domain als gültig anzeigt: `python3 tools/set-domain.py https://ognails.de` — stellt canonical, hreflang, Link-Vorschau-Bild, JSON-LD, Sitemap und robots.txt um und baut die russische Seite neu. Dann committen und pushen.
+1. Domain bestellen (z. B. STRATO oder direkt bei Cloudflare).
+2. Cloudflare → Pages-Projekt → Benutzerdefinierte Domains: `ognails.de` und `www.ognails.de` hinzufügen. Für die Hauptdomain ohne `www` verlangt Cloudflare, dass die Domain als Zone bei Cloudflare liegt (Nameserver beim Anbieter auf Cloudflare umstellen oder die Domain bei Cloudflare registrieren); für `www` genügt ein CNAME auf `<projektname>.pages.dev`. Vorhandene MX-Einträge (E-Mail) beim Umzug der Nameserver mit übernehmen.
+3. Sobald Cloudflare die Domain als aktiv anzeigt: `python3 tools/set-domain.py https://ognails.de` — stellt canonical, hreflang, Link-Vorschau-Bild, JSON-LD, Sitemap und robots.txt um und baut die russische Seite neu. Dann committen und pushen.
 
 ## Inhalte anpassen
 

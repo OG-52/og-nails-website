@@ -27,3 +27,6 @@ tests/playwright-report/
 tests/reports/
 tests/screenshots/
 tools/out/
+
+# Cloudflare-Pages-Build (tools/build-site.py)
+dist/

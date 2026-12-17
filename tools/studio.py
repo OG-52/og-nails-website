@@ -9,7 +9,7 @@ optional auf einen Ausschnitt in Original-Pixeln (--box, z. B. um schwarze Balke
 wegzulassen). Wurde schon der Ausschnitt statt des ganzen Originals retuschiert,
 zeigt --box-only das an: dann wird nur auf das Seitenverhältnis der Box zugeschnitten.
 Ergebnis: assets/studio/nails-XX.jpg und in assets/web/ 640/1080 WebP. Die Bild-Adressen in index.html bekommen eine neue ?v=-Nummer, sonst
-zeigen Browser bis zu 30 Tage das alte Foto aus dem Cache (vercel.json).
+zeigen Browser bis zu 30 Tage das alte Foto aus dem Cache (_headers).
 Breite/Höhe für das <img> stehen in der Ausgabe; danach tools/build-ru.py.
 
 Benötigt: pip install pillow; cwebp (brew install webp).

@@ -21,18 +21,4 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ognails-simbach.vercel.app/"/>
   </url>
 
-  <url>
-    <loc>https://ognails-simbach.vercel.app/impressum.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-
-  <url>
-    <loc>https://ognails-simbach.vercel.app/datenschutz.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-
 </urlset>

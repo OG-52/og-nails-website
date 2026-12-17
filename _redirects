@@ -1,0 +1,5 @@
+# Cloudflare Pages: Weiterleitungen. tests/serve.mjs liest diese Datei, damit die Tests dasselbe sehen.
+# Alte Danke-Seite des früheren Kontaktformulars
+/danke.html  /     301
+# Ohne Schrägstrich zeigen die relativen Links der RU-Seite ins Leere
+/ru          /ru/  301

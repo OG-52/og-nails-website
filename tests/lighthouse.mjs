@@ -1,4 +1,4 @@
-// Lighthouse im Mobilprofil (simuliertes Mittelklasse-Android, Slow 4G) gegen den lokalen Vercel-Nachbau.
+// Lighthouse im Mobilprofil (simuliertes Mittelklasse-Android, Slow 4G) gegen den lokalen Cloudflare-Pages-Nachbau.
 // npm run lighthouse  →  Berichte in tests/reports/, Exit-Code 1 bei Unterschreiten der Mindestwerte.
 import { mkdir, writeFile } from 'node:fs/promises';
 import lighthouse from 'lighthouse';
@@ -7,9 +7,9 @@ import { chromium } from '@playwright/test';
 import { startServer } from './serve.mjs';
 
 const PORT = 8092;
-const PAGES = [['de', '/'], ['ru', '/ru/'], ['impressum', '/impressum.html'], ['datenschutz', '/datenschutz.html']];
+const PAGES = [['de', '/'], ['ru', '/ru/'], ['impressum', '/impressum'], ['datenschutz', '/datenschutz']];
 // Impressum und Datenschutz tragen bewusst noindex: sie sollen nicht statt der Startseite in Suchergebnissen stehen.
-const INTENDED = { '/impressum.html': ['is-crawlable'], '/datenschutz.html': ['is-crawlable'] };
+const INTENDED = { '/impressum': ['is-crawlable'], '/datenschutz': ['is-crawlable'] };
 const OUT = new URL('./reports/', import.meta.url);
 const MIN_SCORE = { performance: 0.9, accessibility: 0.95, 'best-practices': 0.95, seo: 0.9 };
 const RETRIES = 2; // Performance schwankt pro Lauf um einige Punkte: knapp darunter wird nachgemessen, es zählt der Median

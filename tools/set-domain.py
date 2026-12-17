@@ -4,7 +4,7 @@
     python3 tools/set-domain.py https://ognails.de
 
 Die bisherige Adresse wird aus dem canonical-Link in index.html gelesen und überall ersetzt;
-danach wird ru/index.html neu gebaut. Erst ausführen, wenn die Domain in Vercel verbunden ist —
+danach wird ru/index.html neu gebaut. Erst ausführen, wenn die Domain in Cloudflare Pages verbunden ist —
 sonst zeigen Link-Vorschauen (WhatsApp, Facebook) und Google auf eine Adresse, die nicht antwortet.
 """
 import re

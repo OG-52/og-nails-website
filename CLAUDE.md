@@ -3,10 +3,10 @@
 ```bash
 # Lokal
 python3 -m http.server 8000   # oder: npx serve .
-# Kein Build-Schritt. Direkt im Browser öffnen reicht (Video/Fonts brauchen aber einen Server).
+# Direkt im Browser öffnen reicht (Video/Fonts brauchen aber einen Server).
 
 # Deploy
-git push   # → Vercel auto-deploy (kein Build-Command konfiguriert)
+git push   # master → Cloudflare Pages baut mit `python3 tools/build-site.py` und liefert dist/ aus
 ```
 
 ### Tests (`tests/`, Playwright + Lighthouse)
@@ -18,12 +18,12 @@ SCREENSHOTS=1 npx playwright test screens  # ganzseitige Screenshots → tests/s
 npm run lighthouse                         # Mobil-Lighthouse für /, /ru/, Impressum, Datenschutz → tests/reports/, Exit 1 unter Mindestwert
 ```
 
-Ein eigener kleiner Server (`tests/serve.mjs`) bildet `vercel.json` nach (Redirects, Header). Die Specs prüfen: keine Konsolenfehler, kein seitliches Scrollen, kein Inhalt, der aus seiner Box ragt, Schrift ≥ 12 px, Tippziele ≥ 44 × 44 px (gemessen an der echten Trefferfläche), Preise und Uhrzeiten ohne Umbruch, WhatsApp-Texte DE/RU, Preis-Leiste, Galerie-Filter, Lightbox-Wischen, Wisch-Leisten nur seitlich, Menü und Sprachwahl, reduzierte Bewegung. Auf dem gedrosselten Moto G4 (4× CPU, Slow 4G/3G): LCP < 2,5 s, CLS < 0,1, kein Video auf 3G, flüssiges Scrollen. Nach Layout-Änderungen immer laufen lassen. `tests/`, `tools/`, `CLAUDE.md` und `README.md` werden per `.vercelignore` nicht ausgeliefert.
+Ein eigener kleiner Server (`tests/serve.mjs`) baut `dist/` wie Cloudflare und bildet Cloudflare Pages nach (`_redirects`, `_headers`, `/seite.html` → `/seite`, 404-Seite); `hosting.spec.ts` prüft Weiterleitungen, Cache-Header, 404 und dass Werkzeuge/Notizen nicht online gehen. Die Specs prüfen: keine Konsolenfehler, kein seitliches Scrollen, kein Inhalt, der aus seiner Box ragt, Schrift ≥ 12 px, Tippziele ≥ 44 × 44 px (gemessen an der echten Trefferfläche), Preise und Uhrzeiten ohne Umbruch, WhatsApp-Texte DE/RU, Preis-Leiste, Galerie-Filter, Lightbox-Wischen, Wisch-Leisten nur seitlich, Menü und Sprachwahl, reduzierte Bewegung. Auf dem gedrosselten Moto G4 (4× CPU, Slow 4G/3G): LCP < 2,5 s, CLS < 0,1, kein Video auf 3G, flüssiges Scrollen. Nach Layout-Änderungen immer laufen lassen. `tests/`, `tools/`, `CLAUDE.md` und `README.md` werden per `.vercelignore` nicht ausgeliefert.
 
 ## Stack
 
 - **Kein Framework, kein Build-Tool** — HTML5 + CSS3 + Vanilla JS
-- **Vercel** (static hosting). `vercel.json`: Redirect `/danke.html` → `/`, Cache-Header für `assets/fonts|web|ai|video`
+- **Cloudflare Pages** (statisch, kostenlos; Cloudflares Vertrag beschränkt den Gratis-Tarif nicht auf private Nutzung, Vercel Hobby schon — darum der Umzug im Dezember 2026). Build-Befehl `python3 tools/build-site.py`, Ausgabe `dist/` = alles außer `tests/`, `tools/`, `CLAUDE.md`, `README.md`, `vercel.json` und Punkt-Dateien. `_redirects`: `/danke.html` → `/`, `/ru` → `/ru/`. `_headers`: Cache für `assets/fonts|web|ai|video`. Cloudflare leitet `/impressum.html` selbst auf `/impressum` um; unbekannte Adressen bekommen `404.html` (nur absolute Pfade, sonst Status 200 mit Startseite). `vercel.json`/`.vercelignore` bleiben nur, bis das Vercel-Projekt gelöscht ist.
 - Schriften **selbst gehostet** (DSGVO, keine Google-Verbindung): Cormorant Garamond (Headlines, Preise) + Manrope (Text) in `assets/fonts/`
 - **Mobile-first**: Der Großteil der Besucher kommt per Handy — jede Änderung zuerst bei 375–390px prüfen
 
@@ -35,7 +35,7 @@ Markup in `index.html`, Styles in `css/site.css` (Tokens in `:root`), Logik in `
 
 Bilder:
 - `assets/nails-XX.jpg` — Originalfotos (01–14 alt, 15–28 vom Instagram-Account, 29–54 vom Facebook-Profil, aufbereitet mit `tools/retouch.py`: Zuschnitt, Tonwert, Schärfe). Nie überschreiben: sie sind die Referenz.
-- `assets/studio/nails-XX.jpg` — dieselben Fotos als Studio-Fassung: mit Nano Banana 3 nachbearbeitet (Licht, Hintergrund → cremefarbenes Papier/Leinen, Ärmel → cremefarbener Strick, Schärfe), Nägel/Design/Hände/Tattoos/Schmuck und Requisiten (Blume, Goldkette, Armreif …) unverändert. Jede Retusche wurde mit `tools/fidelity.py` und vergrößert Nagel für Nagel gegen das Original geprüft; Prompts, Einstellungen und Ablauf in `tools/studio-prompts.md`. Foto 08 ist ohne die schwarzen Balken des Originals retuschiert (`--box … --box-only`). Ausgeliefert als `assets/web/nails-XX-{640,1080}.webp?v=N` (aus `assets/studio/`, sonst aus dem Original); Galerie lädt 640, die Lightbox tauscht auf 1080. `?v=` hochzählen, wenn ein Foto unter gleichem Namen ersetzt wird — `vercel.json` cacht `assets/web` 30 Tage, sonst sehen wiederkehrende Besucher das alte Bild (`tools/studio.py` macht das automatisch). Der Hinweis `.gal-note` unter der Galerie („Fotos nachbearbeitet (Licht, Hintergrund, Ärmel) …“) gehört dazu, bleibt und muss nennen, was die Retusche ändert. Link-Vorschaubild (og:image, JSON-LD) = `assets/studio/nails-03.jpg`.
+- `assets/studio/nails-XX.jpg` — dieselben Fotos als Studio-Fassung: mit Nano Banana 3 nachbearbeitet (Licht, Hintergrund → cremefarbenes Papier/Leinen, Ärmel → cremefarbener Strick, Schärfe), Nägel/Design/Hände/Tattoos/Schmuck und Requisiten (Blume, Goldkette, Armreif …) unverändert. Jede Retusche wurde mit `tools/fidelity.py` und vergrößert Nagel für Nagel gegen das Original geprüft; Prompts, Einstellungen und Ablauf in `tools/studio-prompts.md`. Foto 08 ist ohne die schwarzen Balken des Originals retuschiert (`--box … --box-only`). Ausgeliefert als `assets/web/nails-XX-{640,1080}.webp?v=N` (aus `assets/studio/`, sonst aus dem Original); Galerie lädt 640, die Lightbox tauscht auf 1080. `?v=` hochzählen, wenn ein Foto unter gleichem Namen ersetzt wird — `_headers` cacht `assets/web` 30 Tage, sonst sehen wiederkehrende Besucher das alte Bild (`tools/studio.py` macht das automatisch). Der Hinweis `.gal-note` unter der Galerie („Fotos nachbearbeitet (Licht, Hintergrund, Ärmel) …“) gehört dazu, bleibt und muss nennen, was die Retusche ändert. Link-Vorschaubild (og:image, JSON-LD) = `assets/studio/nails-03.jpg`.
 - `assets/ai/` — KI-generierte Stimmungsbilder (Higgsfield, Nano Banana Pro): Seide (Preise), Maniküre-Tisch mit Goldwerkzeug (Szene „Fünf Jahre“, `studio-table-*`, Hochformat für ≤900px), Espresso/Blattgold (Bewertungen), Nagellack-Stillleben (Termin). Keine Nägel/Kundinnen — die Arbeiten sind ausschließlich echte Fotos.
 - `assets/video/hero-{wide,portrait}.mp4` — Hero-Loop (Higgsfield Happy Wan, nahtlos per 1-s-Crossfade), Poster `assets/ai/hero-poster-*.webp` = erstes Video-Frame. Portrait-Version für ≤900px.
 - `assets/qr-whatsapp.svg` / `qr-whatsapp-ru.svg` — QR-Code auf den WhatsApp-Chat mit deutscher bzw. russischer Startnachricht (nur Desktop sichtbar). Erzeugt von `tools/build-qr.py` aus `PHONE` und `STRINGS.*.waDefault` in `js/site.js` — nach Änderung der Nummer oder Startnachricht neu laufen lassen (`pip install segno`).
@@ -74,6 +74,6 @@ und einen `.shot`-Button im `#track` ergänzen — `data-c` ist die Filterkatego
 
 **Scroll-Szenen** (`js/site.js`, ein rAF-Loop): `[data-speed]` = Parallaxe relativ zum Elternelement (auf Mobil gedämpft), `#studio` = sticky Bild-Zoom per `clip-path`, `#statement` = Wörter leuchten beim Scrollen auf, `#galerie` = ab 900px Breite gepinnte Horizontal-Galerie in zwei Reihen (Höhe per JS, wird nach Filterwechsel neu berechnet), darunter native Swipe-Leiste. Alles ist unter `prefers-reduced-motion` abgeschaltet.
 
-**Sprachwahl:** Umschalter `.lang` im Header. Ein Klick merkt die Wahl in `localStorage` (`og-lang`) und hängt die aktuelle Sektion als Hash an. Der Hinweis `#langHint` (nur auf der DE-Seite) erscheint nur, wenn noch nichts gemerkt ist und die erste Browsersprache Russisch ist — so steht es auch in der Datenschutzerklärung (§ 25 Abs. 2 Nr. 2 TDDDG). Vercel leitet `/ru` auf `/ru/` um, sonst zeigen die relativen Links der RU-Seite falsch.
+**Sprachwahl:** Umschalter `.lang` im Header. Ein Klick merkt die Wahl in `localStorage` (`og-lang`) und hängt die aktuelle Sektion als Hash an. Der Hinweis `#langHint` (nur auf der DE-Seite) erscheint nur, wenn noch nichts gemerkt ist und die erste Browsersprache Russisch ist — so steht es auch in der Datenschutzerklärung (§ 25 Abs. 2 Nr. 2 TDDDG). `_redirects` leitet `/ru` auf `/ru/` um, sonst zeigen die relativen Links der RU-Seite falsch.
 
 **Touch:** Galerie-Bildunterschriften sind auf Touch-Geräten (`hover:none`) immer sichtbar; die Lightbox lässt sich wischen (links/rechts blättern, nach unten schließen).

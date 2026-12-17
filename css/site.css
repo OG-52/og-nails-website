@@ -122,8 +122,10 @@ body.menu-open header.site{color:var(--on-dark);background:transparent;box-shado
 .hero-copy{will-change:transform,opacity}
 .hero .eyebrow{color:var(--champagne)}
 .hero-title{font-size:clamp(56px,7.6vw,124px);line-height:.92;letter-spacing:-.02em;margin-bottom:30px}
-.hero-title .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
-.hero-title .ln>span{display:block;transform:translateY(108%);transition:transform 1.3s var(--ease-out)}
+/* Unterlängen (g, р, д) reichen bei line-height .92 bis ~1.06em: der Maskenrand muss darüber liegen,
+   und der Startversatz muss die Zeile ganz unter diesen Rand schieben, sonst blitzen Oberlängen vorher durch. */
+.hero-title .ln{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.2em}
+.hero-title .ln>span{display:block;transform:translateY(125%);transition:transform 1.3s var(--ease-out)}
 .hero-title .ln:nth-child(2)>span{transition-delay:.1s}
 .hero-title .ln:nth-child(3)>span{transition-delay:.2s}
 .hero-title em{color:var(--champagne)}

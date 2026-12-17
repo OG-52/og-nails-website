@@ -1,0 +1,14 @@
+# Cloudflare Pages: Cache-Regeln. tests/serve.mjs liest diese Datei, damit die Tests dasselbe sehen.
+# Schriften ändern sich nie unter gleichem Namen.
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Bilder und Video: 30 Tage. Wird ein Bild unter gleichem Namen ersetzt, ?v= hochzählen (tools/studio.py macht das).
+/assets/web/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/assets/ai/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/assets/video/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
